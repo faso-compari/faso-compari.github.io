@@ -17,7 +17,7 @@ export const jma = (jour, sep = '') => jour.split('-').reverse().join(sep);
 export const sansAccent = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const cle = s => sansAccent(s).toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
 const PETITS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'sur', 'au', 'aux']);
-export const titre = s => String(s || '').toLowerCase().split(/(\s+|-|')/).map((m, i) => i && PETITS.has(m) || i && /^[dl]$/.test(m) ? m : m.charAt(0).toUpperCase() + m.slice(1)).join('');
+export const titre = s => String(s || '').toLowerCase().split(/(\s+|-|'|\()/).map((m, i) => i && PETITS.has(m) || i && /^[dl]$/.test(m) ? m : m.charAt(0).toUpperCase() + m.slice(1)).join('');
 
 // Une requête à la fois, une par seconde au plus, trois essais, 20 secondes de patience.
 const AGENT = `faso-compari/1.0 (site gratuit${process.env.GITHUB_REPOSITORY ? '; https://github.com/' + process.env.GITHUB_REPOSITORY : ''})`;

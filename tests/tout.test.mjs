@@ -32,6 +32,7 @@ test('le journal et la feuille de résultats se lisent', () => {
   const r = L.lireResultat(FEUILLE, JOUR); assert.deepEqual(r.arrivee, ARRIVEE); assert.equal(r.ordre.gain, 9000000); assert.equal(r.ordre.gagnants, 8); assert.equal(r.c.gain, 4000); assert.equal(L.lireResultat(FEUILLE, '2027-01-07'), null);
   assert.match(L.lienDuJour('<a href="/f/JH_PMU_DU_06-12-2026.pdf">', '2026-12-06', 'JH_PMU'), /lonab\.bf\/f\/JH_PMU_DU/);
 });
+test('les noms en capitales deviennent lisibles', () => { assert.equal(O.titre('PRIX TEKIDE (PRIX GEORGES PASTRE)'), 'Prix Tekide (Prix Georges Pastre)'); assert.equal(O.titre("PRIX DE L'ELEVAGE"), "Prix de l'Elevage"); assert.equal(O.titre('CAGNES-SUR-MER'), 'Cagnes-sur-Mer'); });
 test('un gagnant monte, un dernier descend', () => {
   const f = { chevaux: {}, drivers: {}, att: new Map() }; F.apprendre(f, [1, 2, 3, 4].map(k => ({ nom: 'C' + k, place: k, cote: 5, driver: 'D' })), JOUR); assert.ok(f.chevaux.C1[0] > 0 && f.chevaux.C4[0] < 0); assert.deepEqual(F.musique('1aDa(26)0a2m'), ['1', 'D', '0', '2']);
 });
