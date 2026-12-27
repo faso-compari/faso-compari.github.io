@@ -1,10 +1,20 @@
 {
- "passage": "2026-12-27T17:10:00Z",
+ "passage": "2026-12-27T17:15:11.768Z",
  "sources": [
   {
-   "nom": "Course du 27/12",
+   "nom": "Journal LONAB",
    "ok": true,
-   "detail": "saisie à la main, en attendant le premier passage du robot"
+   "detail": "Quarté, 18 partants"
+  },
+  {
+   "nom": "Programme PMU",
+   "ok": true,
+   "detail": "R1C5, 45 courses au programme"
+  },
+  {
+   "nom": "Cotes PMU",
+   "ok": false,
+   "detail": "pas encore ouvertes, cotes du journal utilisées"
   }
  ]
 }

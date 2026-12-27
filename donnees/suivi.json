@@ -1,0 +1,305 @@
+{
+ "2026-12-28": {
+  "releve": "2026-12-27T17:15:11.768Z",
+  "course": {
+   "date": "2026-12-28",
+   "type": "Quarté",
+   "typeSur": true,
+   "R": 1,
+   "C": 5,
+   "nom": "Prix Tekide (prix Georges Pastre)",
+   "hippodrome": "Pau",
+   "distance": 3500,
+   "disc": "obstacle",
+   "monte": false,
+   "depart": "2026-12-28T12:55:00.000Z",
+   "arret": "12:45",
+   "cagO": 0,
+   "cagD": 0,
+   "origine": "journal",
+   "journaux": [
+    [
+     3,
+     4,
+     26,
+     6,
+     27,
+     8,
+     33,
+     5,
+     23,
+     38,
+     24,
+     21,
+     7,
+     12,
+     19,
+     43,
+     37,
+     31
+    ],
+    [
+     6,
+     7,
+     28,
+     9,
+     25,
+     11,
+     30,
+     8,
+     20,
+     39,
+     22,
+     19,
+     10,
+     15,
+     18,
+     41,
+     35,
+     29
+    ]
+   ],
+   "chevaux": [
+    {
+     "num": 1,
+     "nom": "Brulon de Mix",
+     "pmu": 4.2,
+     "journal": 4.2,
+     "fiche": "4 fois dans les 5 premiers sur ses 5 dernières courses. 1 victoire en 5 courses."
+    },
+    {
+     "num": 2,
+     "nom": "Eh Man",
+     "pmu": 5.3,
+     "journal": 5.3,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fois sans terminer. 3 victoires en 10 courses."
+    },
+    {
+     "num": 3,
+     "nom": "Miatchu",
+     "pmu": 27,
+     "journal": 27,
+     "fiche": "2 fois dans les 5 premiers sur ses 5 dernières courses. 1 victoire en 4 courses."
+    },
+    {
+     "num": 4,
+     "nom": "Gemma Dodville",
+     "pmu": 7.3,
+     "journal": 7.3,
+     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 2 victoires en 6 courses."
+    },
+    {
+     "num": 5,
+     "nom": "Morpho",
+     "pmu": 26,
+     "journal": 26,
+     "fiche": "2 fois dans les 5 premiers sur ses 5 dernières courses. 1 fois sans terminer. 2 victoires en 4 courses."
+    },
+    {
+     "num": 6,
+     "nom": "Raffles Prince",
+     "pmu": 9.4,
+     "journal": 9.4,
+     "fiche": "4 fois dans les 5 premiers sur ses 4 dernières courses. 1 victoire en 4 courses."
+    },
+    {
+     "num": 7,
+     "nom": "Mr Raffles",
+     "pmu": 31.5,
+     "journal": 31.5,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 12 courses."
+    },
+    {
+     "num": 8,
+     "nom": "Chateau Esquiule",
+     "pmu": 6.3,
+     "journal": 6.3,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 1 victoire en 8 courses."
+    },
+    {
+     "num": 9,
+     "nom": "Elle A Tout Ca",
+     "pmu": 21.4,
+     "journal": 21.4,
+     "fiche": "3 fois dans les 5 premiers sur ses 6 dernières courses. 1 victoire en 5 courses."
+    },
+    {
+     "num": 10,
+     "nom": "Maestranzo",
+     "pmu": 38.5,
+     "journal": 38.5,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fois sans terminer. 1 victoire en 7 courses."
+    },
+    {
+     "num": 11,
+     "nom": "Kavik",
+     "pmu": 23,
+     "journal": 23,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 1 fois sans terminer. 1 victoire en 10 courses."
+    },
+    {
+     "num": 12,
+     "nom": "Mr Nobody",
+     "pmu": 20,
+     "journal": 20,
+     "fiche": "5 fois dans les 5 premiers sur ses 7 dernières courses. 1 fois sans terminer. 0 victoire en 7 courses."
+    },
+    {
+     "num": 13,
+     "nom": "Ovalie",
+     "pmu": 8.4,
+     "journal": 8.4,
+     "fiche": "6 fois dans les 5 premiers sur ses 7 dernières courses. 1 fois sans terminer. 1 victoire en 7 courses."
+    },
+    {
+     "num": 14,
+     "nom": "Mayka du Reponet",
+     "pmu": 13.4,
+     "journal": 13.4,
+     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 1 victoire en 8 courses."
+    },
+    {
+     "num": 15,
+     "nom": "Mon Coeur du Nord",
+     "pmu": 18.5,
+     "journal": 18.5,
+     "fiche": "2 fois dans les 5 premiers sur ses 3 dernières courses. 1 fois sans terminer. 1 victoire en 3 courses."
+    },
+    {
+     "num": 16,
+     "nom": "Sud Africaine",
+     "pmu": 42,
+     "journal": 42,
+     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 1 fois sans terminer. 3 victoires en 6 courses."
+    },
+    {
+     "num": 17,
+     "nom": "Emsilord",
+     "pmu": 36,
+     "journal": 36,
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 fois sans terminer. 0 victoire en 13 courses."
+    },
+    {
+     "num": 18,
+     "nom": "Marquis Marine",
+     "pmu": 30,
+     "journal": 30,
+     "fiche": "3 fois dans les 5 premiers sur ses 5 dernières courses. 1 fois sans terminer. 1 victoire en 5 courses."
+    }
+   ]
+  },
+  "plans": [
+   {
+    "but": "souvent",
+    "mise": 1500,
+    "pGain": 0.25,
+    "pMise": 0.222,
+    "retour": 773,
+    "jeux": [
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "mise",
+    "mise": 1500,
+    "pGain": 0.25,
+    "pMise": 0.222,
+    "retour": 773,
+    "jeux": [
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "gros",
+    "mise": 1400,
+    "pGain": 0.032,
+    "pMise": 0.032,
+    "retour": 454,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "champ",
+      "combinaisons": [
+       [
+        1,
+        2,
+        8,
+        4
+       ],
+       [
+        1,
+        2,
+        8,
+        13
+       ],
+       [
+        1,
+        2,
+        8,
+        6
+       ],
+       [
+        1,
+        2,
+        8,
+        14
+       ],
+       [
+        1,
+        2,
+        8,
+        15
+       ],
+       [
+        1,
+        2,
+        8,
+        12
+       ],
+       [
+        1,
+        2,
+        8,
+        9
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
