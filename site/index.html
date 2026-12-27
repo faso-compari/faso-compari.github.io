@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Faso ComPari-DomClaude</title>
+<meta name="description" content="Calculateur gratuit et indépendant pour la course du jour du PMU'B : couplés, tiercé, quarté, 4+1 et champs, avec les vraies chances et la perte moyenne.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3h26v18l-4 8H7l-4-8z' fill='%230b6b3a'/%3E%3Ctext x='16' y='21' font-size='17' font-weight='700' font-family='Arial' text-anchor='middle' fill='%23fff'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="band turf"><div class="in">
+<p class="marque">Faso ComPari-DomClaude</p>
+<h1 id="titre">Course du jour</h1>
+<p id="resume">Chargement de la course...</p>
+<div class="etat"><span id="horloge"></span><span id="fraicheur"></span><a href="#modifier" id="versCotes">Saisir mes propres cotes</a></div>
+<div class="jeu">
+<form id="formMise" autocomplete="off">
+<div><label for="montant">Combien veux-tu miser ?</label><div class="montant"><input id="montant" type="number" inputmode="numeric" min="200" max="10000" step="100" value="1500"><span>F CFA</span></div>
+<div class="puces" id="puces"></div><p class="hint" id="aideMontant" style="color:#dcefe2"></p></div>
+<fieldset><legend>Ton but</legend><div class="buts">
+<label><input type="radio" name="but" value="mise" id="but-mise" checked><span>Récupérer ma mise<small>La meilleure chance de toucher au moins ce que tu mises.</small></span></label>
+<label><input type="radio" name="but" value="souvent" id="but-souvent"><span>Toucher souvent<small>Plus de petits gains, souvent inférieurs à la mise.</small></span></label>
+<label><input type="radio" name="but" value="gros" id="but-gros"><span>Viser gros<small>Rarement gagnant, mais au moins dix fois la mise.</small></span></label>
+</div></fieldset></form>
+<div><div class="bon" id="bon" aria-live="polite"><p>Calcul en cours...</p></div><div class="autres" id="autres"></div></div>
+</div></div></header>
+
+<main>
+<section class="band"><div class="in"><h2 id="titreJeux">Ta mise, jeu par jeu</h2><p style="margin-top:8px">La même somme placée dans chaque jeu, du ticket simple au champ total. Choisis une ligne pour la voir en grand.</p>
+<div class="scroll choix" id="parJeu" style="margin-top:14px"></div>
+<p class="hint">Retour moyen : ce qui revient en moyenne pour 100 F joués, à 30 % près. Au-dessus de 100 %, c'est un calcul sur le papier, pas une promesse.</p>
+<h3 style="margin-top:34px">Explorer un jeu</h3>
+<div class="onglets" id="onglets"></div><div class="scroll combi" id="jeux"></div><p class="hint" id="aideJeu"></p></div></section>
+
+<section class="band tint"><div class="in"><h2>Ma grille sur mesure</h2><p style="margin-top:8px">Choisis toi-même le nombre de tickets et de champs.</p>
+<div class="regl"><div><label for="nb">Tickets</label><input id="nb" type="number" min="0" max="30" value="5"></div>
+<div><label for="nch">Champs réduits</label><select id="nch"><option value="0">Aucun</option><option value="1" selected>1 champ</option><option value="2">2 champs</option></select></div>
+<div><label for="tX">Chevaux pour X</label><select id="tX"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></div>
+<div><label for="style">Style</label><select id="style"><option value="mixte">Équilibré</option><option value="frequence">Plus de chances</option><option value="valeur">Plus gros gains</option></select></div></div>
+<label class="check" for="regles"><input id="regles" type="checkbox"><div>Grille variée (règles v3.12)<span>Un cheval dans 60 % des tickets au plus, chevaux communs limités, premiers chevaux différents, un ticket sans les favoris 2, 3 et 4. Elle baisse un peu les chances de gain.</span></div></label>
+<div class="combi" id="grille" style="margin-top:18px"></div></div></section>
+
+<section class="band"><div class="in"><h2>Cheval par cheval</h2><p style="margin:8px 0 14px">Un cheval sous-joué arrive plus souvent que le public ne le croit : il fait monter les gains. Un cheval surjoué les fait baisser.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Cheval</th><th scope="col">Cote PMU</th><th scope="col">Cote journal</th><th scope="col" id="thTop">Dans les 5</th><th scope="col">Jeu du public</th></tr></thead><tbody id="chevaux"></tbody></table></div>
+<details id="modifier" style="margin-top:18px"><summary>Changer les cotes moi-même</summary>
+<div class="regl"><div style="grid-column:1/-1"><label for="pmu">Cotes PMU, dans l'ordre des numéros</label><textarea id="pmu" inputmode="decimal"></textarea><p class="hint">Séparées par des espaces. NP pour un non-partant.</p></div>
+<div style="grid-column:1/-1"><label for="journal">Cotes du journal LONAB</label><textarea id="journal"></textarea><p class="hint">Une ligne Paris Turf, une ligne Tiercé Magazine. Elles servent à deviner ce que joue le public.</p></div>
+<div><label for="type">Pari du jour</label><select id="type"><option>4+1</option><option>Quarté</option><option>Tiercé</option></select></div>
+<div><label for="disc">Discipline</label><select id="disc"><option value="trot">Trot</option><option value="plat">Plat</option><option value="obstacle">Obstacle</option></select></div>
+<div><label for="cagO">Cagnotte ordre (millions F)</label><input id="cagO" type="number" min="0" value="0"></div>
+<div><label for="cagD">Cagnotte désordre (millions F)</label><input id="cagD" type="number" min="0" value="0"></div></div>
+<p class="err" id="err" role="status"></p><button type="button" id="remettre">Revenir aux cotes du site</button></details></div></section>
+
+<section class="band tint"><div class="in"><h2>Le bilan du site, gains et pertes</h2><p style="margin-top:8px">Chaque jour, le robot fige avant l'arrêt des jeux trois propositions à 1 500 F, puis note ce qu'elles ont rendu. Rien n'est retiré après coup.</p><div class="scroll" id="bilan" style="margin-top:14px"></div></div></section>
+
+<section class="band"><div class="in"><h2>Avant de miser</h2><div class="g3">
+<div><h3>Jouer coûte de l'argent</h3><p>La LONAB ne redistribue qu'une partie des mises. Sur la durée, presque tout le monde perd. Aucun modèle ne change cela, celui-ci non plus.</p></div>
+<div><h3>Ce que fait le calcul</h3><ul><li>Il transforme les cotes en chances d'arrivée, apprises sur deux ans de courses françaises.</li><li>Au trot, il ajoute le niveau du cheval, son driver, ses fautes et son repos.</li><li>Il estime ce que joue le public burkinabè pour prévoir les gains.</li><li>Sur 2 800 courses passées, les chances annoncées et observées se tiennent à 3 points près.</li></ul></div>
+<div><h3>Ce qu'il ne sait pas</h3><ul><li>Sur une course donnée, le vrai gain peut être deux à trois fois plus haut ou plus bas que prévu.</li><li>Le jeu du public est estimé sur 21 courses LONAB seulement.</li><li>Les cotes du matin sont fragiles. Reviens 15 minutes avant l'arrêt des jeux.</li></ul></div>
+<div><h3>Fixe ta limite</h3><p>Décide de ta mise avant de regarder la course et ne la change plus. N'essaie jamais de te refaire. Le jeu est interdit aux moins de 18 ans.</p></div>
+</div></div></section>
+</main>
+<footer class="band turf"><div class="in"><p>Site indépendant et gratuit, sans lien avec la LONAB, le PMU ni Anthropic, l'éditeur de Claude. Il ne prend aucune mise et ne vend aucun pronostic. Les seuls résultats qui comptent sont ceux publiés par la LONAB.</p><p id="sources"></p></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>

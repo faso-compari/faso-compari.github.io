@@ -1,0 +1,47 @@
+// lonab.mjs : journal hippique (pari du jour, course, cotes imprimées) et feuilles de résultats (gains réels).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { telecharger, sansAccent, jma } from './outils.mjs';
+
+const SITE = 'https://lonab.bf', MOIS = ['JANVIER', 'FEVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOUT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DECEMBRE'], TYPES = { '4+1': '4+1', QUARTE: 'Quarté', TIERCE: 'Tiercé' };
+
+// Le PDF est lu par pdftotext (paquet poppler-utils), qui garde la mise en page.
+function texteDuPdf(octets) {
+  if (octets.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error('document reçu illisible');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'lonab-')), f = path.join(d, 'x.pdf');
+  try { fs.writeFileSync(f, octets); return execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] }); } finally { fs.rmSync(d, { recursive: true, force: true }); }
+}
+// Cherche dans la page le lien dont le nom contient la date, avec tolérance sur la forme du nom.
+export function lienDuJour(html, jour, debut) {
+  const [a, m, j] = jour.split('-'), re = new RegExp(`href="([^"]*/${debut}[^"/]*${j}[-_ ]${m}[-_ ]${a}[^"/]*\\.pdf)"`, 'i'), x = html.match(re);
+  return x ? new URL(x[1].replace(/&amp;/g, '&'), SITE).href : null;
+}
+async function document(page, jour, debut, secours) {
+  const html = await telecharger(SITE + page, 'texte', 2), lien = html && lienDuJour(html, jour, debut) || secours; if (!lien) return null;
+  const pdf = await telecharger(lien, 'octets', 2); return pdf ? texteDuPdf(pdf) : null;
+}
+export async function journal(jour) {
+  const t = await document('/programme-pmub', jour, 'JH_PMU', `${SITE}/sites/default/files/${jour.slice(0, 7)}/JH_PMUB_DU_${jma(jour, '-')}.pdf`); return t ? lireJournal(t, jour) : null;
+}
+export async function resultat(jour) { const t = await document('/resultats-gains-pmub', jour, 'Res', null); return t ? lireResultat(t, jour) : null; }
+
+/* ---------- lecture du journal ---------- */
+export function lireJournal(texte, jour) {
+  const t = sansAccent(texte).replace(/[“”«»]/g, '"').replace(/[’‘]/g, "'"), [a, m, j] = jour.split('-').map(Number); let type = null, fin = 0;
+  for (const x of t.matchAll(/"\s*(4\s*\+\s*1|QUARTE|TIERCE)\s*"\s*DU\s+[A-Z]+\s+(\d{1,2})(?:ER)?\s+([A-Z]+)\s+(\d{4})/g)) if (+x[2] === j && MOIS.indexOf(x[3]) + 1 === m && +x[4] === a) { type = TYPES[x[1].replace(/\s/g, '')]; fin = x.index + x[0].length; break; }
+  const n = t.match(/(\d{1,2})\s+CONCURRENTS/), c = t.match(/CONCURRENTS[^\n]*?(\d{1,2})\s*(?:ERE|EME|E)\s+COURSE/i); if (!type || !n) return null;
+  const tete = t.slice(fin, fin + 2500), nom = tete.match(/-\s*((?:GRAND )?PRIX [A-Z0-9' .()-]+?|CRITERIUM [A-Z0-9' .()-]+?)(?:\s+-\s+(?:ATTELE|MONTE|PLAT|HAIES?|STEEPLE|CROSS)|\s{2,}|\n)/), h = t.match(/ARRET DES JEUX EST FIXE\s*:\s*(\d{1,2})\s*H\s*(\d{2})/i);
+  const lignes = t.split('\n').map(l => [...l.matchAll(/(\d+)\/1\b|N\.\s?P\.?/g)].map(x => x[1] ? +x[1] : null)).filter(l => l.length >= 10).map(l => l.slice(-n[1])).filter(l => l.length === +n[1]);
+  return { type, partants: +n[1], C: c ? +c[1] : null, nom: nom ? nom[1].trim() : '', entete: tete.slice(0, 1200), arret: h ? `${h[1].padStart(2, '0')}:${h[2]}` : null, journaux: lignes.slice(0, 2) };
+}
+
+/* ---------- lecture d'une feuille de résultats ---------- */
+export function lireResultat(texte, jour) {
+  const t = sansAccent(texte), nb = s => +s.replace(/\D/g, ''), arr = t.match(/ARR\s*:\s*([\d\s-]+?)\s*NPO/), [a, m, j] = jour.split('-'); if (!arr || !t.includes(`${j}/${m}/${a}`)) return null;
+  const ligne = nom => { const x = t.match(new RegExp(`${nom}\\s*:\\s*(\\d[\\d ]*?)(?:\\s{2,}(\\d[\\d ]*))?\\s*$`, 'm')); return x ? { gain: nb(x[1]), gagnants: x[2] ? nb(x[2]) : 0 } : null; };
+  const c = ligne('PLACE C') || (() => { const x = t.match(/PLACE C[^\d\n]*(\d{1,3})\s*:\s*(\d{3})\s+(\d[\d ]*)/); return x ? { gain: nb(x[1] + x[2]), gagnants: nb(x[3]) } : null; })(); // une ligne parfois mal imprimée
+  const r = { arrivee: arr[1].match(/\d+/g).map(Number), ordre: ligne('(?:^|\\s)ORDRE'), desordre: ligne('DESORDRE'), bonus: ligne('BONUS'), gagnant: ligne('GAGNANT'), a: ligne('PLACE A'), b: ligne('PLACE B'), c };
+  return r.arrivee.length >= 3 && r.desordre && r.gagnant ? r : null;
+}

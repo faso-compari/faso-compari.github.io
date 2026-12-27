@@ -1,0 +1,47 @@
+// analyse.mjs : retrouve la course du jour, réunit les informations et écrit site/data/jour.json.
+import { cle, titre, lire } from './outils.mjs';
+import { passe, musique } from './forces.mjs';
+import { calculer, proposer, enNumeros, stadeSelon, BUTS } from '../site/moteur.js';
+
+const DISC = { ATTELE: 'trot', MONTE: 'trot', PLAT: 'plat', HAIE: 'obstacle', STEEPLECHASE: 'obstacle', CROSS: 'obstacle' };
+// Sans journal, le pari se déduit du jour de la semaine (habitude observée en décembre 2026, dimanche en premier)
+const SEMAINE = ['4+1', 'Quarté', 'Quarté', '4+1', 'Quarté', '4+1', 'Tiercé'];
+
+export function trouverCourse(prog, journal) {
+  const L = prog.filter(c => DISC[c.discipline] && !c.annulee); if (!L.length) return null; if (!journal) return L.find(c => c.quinte) || null;
+  const entete = ' ' + cle(journal.entete) + ' ', mots = new Set(cle(journal.nom).split(' ').filter(x => x.length > 2 && !['PRIX', 'GRAND', 'DES', 'LES'].includes(x)));
+  const note = c => { // nom, hippodrome, numéro de course, nombre de partants, course principale
+    const N = cle(c.nom).split(' ').filter(x => x.length > 2 && !['PRIX', 'GRAND', 'DES', 'LES'].includes(x)), communs = N.filter(x => mots.has(x)).length;
+    return 4 * communs / Math.max(1, Math.min(N.length, mots.size)) + (cle(c.hippodrome).split(' ').some(x => x.length > 3 && entete.includes(' ' + x + ' ')) ? 2 : 0) + (c.C === journal.C ? 1.5 : 0) + (Math.abs(c.partants - journal.partants) <= 1 ? 1 : 0) + (c.quinte ? 1.5 : 0);
+  };
+  const [a] = L.map(c => ({ c, s: note(c) })).sort((x, y) => y.s - x.s); return a.s >= 5 ? a.c : null;
+}
+
+const DEFERRE = { DEFERRE_ANTERIEURS_POSTERIEURS: 'Pieds nus', DEFERRE_ANTERIEURS: 'Déferré devant', DEFERRE_POSTERIEURS: 'Déferré derrière' };
+export function fiche(p, disc, forme) { // quelques faits, sans avis
+  const r = musique(p.musique).slice(0, 8), top = r.filter(x => +x >= 1 && +x <= 5).length, f = r.filter(x => !/\d/.test(x)).length, T = [], s = n => n > 1 ? 's' : '';
+  if (r.length) T.push(`${top} fois dans les 5 premiers sur ${r.length > 1 ? `ses ${r.length} dernières courses` : 'sa dernière course'}`); if (f) T.push(disc === 'trot' ? `${f} faute${s(f)}` : `${f} fois sans terminer`);
+  if (p.courses) T.push(`${p.victoires || 0} victoire${s(p.victoires)} en ${p.courses} course${s(p.courses)}`); if (disc === 'trot' && DEFERRE[p.deferre]) T.push(DEFERRE[p.deferre]);
+  if (forme && forme.driver > .03) T.push('Driver qui fait mieux que ses cotes'); if (forme && forme.driver < -.03) T.push('Driver qui fait moins bien que ses cotes'); if (forme && forme.repos) T.push('Reprend après plus de 90 jours');
+  if (p.avis === 'POSITIF') T.push('Entourage confiant'); if (p.avis === 'NEGATIF') T.push('Entourage réservé'); return T.length ? T.join('. ') + '.' : '';
+}
+
+export function construireCourse(jour, c, liste, journal, forces) {
+  const disc = DISC[c.discipline], monte = c.discipline === 'MONTE', cag = lire('donnees/reglages.json', {}).cagnotte?.[jour] || [0, 0], avecPasse = disc === 'trot' && !monte && !!forces;
+  const J = journal && journal.journaux.length ? journal.journaux : null, dep = new Date(c.depart);
+  const cj = num => { const x = J ? J.map(l => l[num - 1]).filter(v => v > 0) : []; return x.length ? Math.exp(x.reduce((s, v) => s + Math.log(v), 0) / x.length) : null; };
+  const vus = liste.filter(p => !p.np && p.cote).map(p => Math.log(p.cote)), moy = vus.length ? vus.reduce((a, b) => a + b, 0) / vus.length : 0, sansPmu = vus.length < .8 * liste.filter(p => !p.np).length;
+  const chevaux = liste.map(p => {
+    const f = avecPasse ? passe(forces, p, jour) : null, jn = cj(p.num), x = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
+    // sans journal, on devine ses cotes : le journal imprime des écarts plus serrés que le PMU
+    return { num: p.num, nom: titre(p.nom), pmu: sansPmu ? jn && x(jn, 1) : p.cote, journal: jn ? x(jn, 1) : p.cote && !sansPmu ? x(Math.exp(.73 * (Math.log(p.cote) - moy) + 2.9), 1) : null, ...(p.np ? { np: true } : {}), ...(f || {}), fiche: fiche(p, disc, f) };
+  });
+  return { date: jour, type: journal ? journal.type : SEMAINE[new Date(jour + 'T12:00:00Z').getUTCDay()], typeSur: !!journal, R: c.R, C: c.C, nom: titre(c.nom), hippodrome: titre(c.hippodrome), distance: c.distance, disc, monte,
+    depart: dep.toISOString(), arret: journal?.arret || new Date(dep - 6e5).toISOString().slice(11, 16), cagO: (cag[0] || 0) * 1e6, cagD: (cag[1] || 0) * 1e6, origine: sansPmu ? 'journal' : 'pmu', ...(J ? { journaux: J } : {}), chevaux };
+}
+
+// Les trois propositions de référence à 1 500 F, écrites en numéros pour être vérifiées après la course
+export function plansReference(course, releve, budget = 1500) {
+  const c = calculer(course, course.origine === 'journal' ? 'a' : stadeSelon((new Date(course.depart) - new Date(releve)) / 6e4)); if (!c) return null;
+  return BUTS.map(but => { const p = proposer(c, budget, but).choix; return { but, mise: p.mise, pGain: Math.round(1e3 * p.pGain) / 1e3, pMise: Math.round(1e3 * p.pMise) / 1e3, retour: Math.round(p.retour), jeux: p.blocs.map(b => ({ jeu: b.jeu, genre: b.genre, combinaisons: enNumeros(c, b) })) }; });
+}

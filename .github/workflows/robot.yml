@@ -1,0 +1,85 @@
+# Le robot : il collecte, il analyse, il publie le site. Rien à lancer à la main.
+name: Robot
+
+on:
+  schedule:                        # GitHub saute ou retarde beaucoup de ces départs : le relais, plus bas, prend la suite
+    - cron: '7,27,47 5-19 * * *'   # heure GMT, celle du Burkina Faso
+    - cron: '17 21 * * *'          # un dernier passage pour les résultats du soir
+  workflow_dispatch:               # bouton « Run workflow », utilisé aussi par le relais
+  push:
+    branches: [main]
+    paths: ['site/**', 'robot/**', 'donnees/reglages.json', '.github/workflows/robot.yml']
+
+permissions: {}                    # rien par défaut, chaque tâche demande ce qu'il lui faut
+
+jobs:
+  passage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:                   # un seul passage à la fois
+      group: robot
+      cancel-in-progress: false
+    permissions:
+      contents: write              # enregistrer les données dans le dépôt
+      pages: write                 # publier le site
+      id-token: write              # demandé par GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.publier.outputs.page_url }}
+    outputs:
+      attente: ${{ steps.robot.outputs.attente }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # la dernière version des données, même si ce passage a attendu son tour
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Installer le lecteur de PDF
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+
+      - name: Collecter et analyser
+        id: robot
+        run: node robot/principal.mjs
+
+      - name: Enregistrer les données
+        run: |
+          git config user.name 'robot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add donnees site/data
+          # rien de neuf à part l'heure du passage : pas d'enregistrement
+          git diff --cached --quiet -- donnees site/data/jour.json site/data/bilan.json && exit 0
+          git commit -q -m "Données du $(date -u +'%d/%m à %H h %M')"
+          git pull -q --rebase
+          git push -q
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: publier
+
+  # Chaque passage prépare le suivant jusqu'à l'arrêt des jeux. Un passage plus récent remplace l'attente en cours.
+  relais:
+    needs: passage
+    if: ${{ !cancelled() && needs.passage.outputs.attente > 0 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: relais
+      cancel-in-progress: true
+    permissions:
+      actions: write               # lancer le passage suivant
+    steps:
+      - name: Attendre, puis lancer le passage suivant
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ATTENTE: ${{ needs.passage.outputs.attente }}
+          BRANCHE: ${{ github.ref_name }}
+        run: |
+          sleep "$ATTENTE"
+          gh workflow run robot.yml --ref "$BRANCHE"

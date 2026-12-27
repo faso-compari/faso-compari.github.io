@@ -1,0 +1,9 @@
+{
+  "name": "faso-compari",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Calculateur indépendant pour la course du jour du PMU'B, mis à jour par un robot GitHub Actions",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/tout.test.mjs", "robot": "node robot/principal.mjs", "site": "npx --yes http-server site -p 8080" }
+}

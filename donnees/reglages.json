@@ -1,0 +1,6 @@
+{
+ "aide": "Cagnotte du jour en millions de francs : [ordre, désordre]. Ajoute une ligne par jour de cagnotte, avec une virgule entre les lignes.",
+ "cagnotte": {
+  "2026-12-27": [50, 25]
+ }
+}

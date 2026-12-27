@@ -1,0 +1,69 @@
+// Lancer : npm test
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'grille-')); process.env.GRILLE_DOSSIER = dossier; process.env.GRILLE_PAUSE = '0'; // les essais n'écrivent jamais dans le dépôt
+const { etat, fauxFetch, JOURNAL, FEUILLE, COTES, ARRIVEE, JOUR, DEPART } = await import('./faux.mjs'); globalThis.fetch = fauxFetch;
+const M = await import('../site/moteur.js'), L = await import('../robot/lonab.mjs'), F = await import('../robot/forces.mjs'), A = await import('../robot/analyse.mjs'), O = await import('../robot/outils.mjs'), { passage, attenteAvant } = await import('../robot/principal.mjs');
+const lireF = f => JSON.parse(fs.readFileSync(path.join(dossier, f), 'utf8')), proche = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} au lieu de ${b}`);
+const course = (type = '4+1', plus = {}) => ({ type, disc: 'trot', chevaux: COTES.map((pmu, i) => ({ num: i + 1, nom: 'C' + (i + 1), pmu, journal: pmu })), ...plus });
+
+test('les chances s\'additionnent à 100 %', () => {
+  for (const t of ['4+1', 'Quarté', 'Tiercé']) for (const disc of ['trot', 'plat', 'obstacle']) { const c = M.calculer(course(t, { disc })); let s = 0; for (const e of c.ens.values()) s += e.p; proche(s, 1); proche(c.couples.reduce((a, x) => a + x.pG, 0), 1); proche(c.couples.reduce((a, x) => a + x.pP, 0), 3); proche(c.top.reduce((a, b) => a + b, 0), c.m); }
+});
+test('le partage du 4+1 redonne la feuille officielle du 23/12/2026', () => { const r = M.partage41(182958500, 0, 0, 1, 98, 3776); assert.equal(r.b, 14500); assert.equal(r.d, 560500); proche(r.o, 73277500, 500); });
+test('aucune proposition ne dépasse la mise demandée', () => {
+  const c = M.calculer(course()); for (const b of [300, 500, 1500, 4000, 10000]) { for (const but of M.BUTS) { const p = M.proposer(c, b, but); assert.ok(p.choix.mise <= b); assert.equal(p.choix.mise, p.choix.blocs.reduce((s, x) => s + x.prix, 0)); } for (const j of M.parJeu(c, b, 'mise')) assert.ok(j.bloc ? j.bloc.prix <= b : j.mini > b, `${j.genre} à ${b}`); }
+  assert.equal(M.proposer(c, 200, 'mise'), null);
+});
+test('un champ total couvre tous les autres chevaux', () => { const c = M.calculer(course()), t = M.parJeu(c, 10000, 'mise').find(x => x.genre === 'total').bloc; assert.equal(t.X.length, 12); assert.equal(t.prix, 3600); proche(M.chance(c, t.Ms), M.chance(c, [...t.Ms, ...t.Ms])); });
+test('la grille variée respecte ses règles', () => { const c = M.calculer(course()), g = M.choisir(c, 5, 'mixte', true), n = {}; g.forEach(s => s.idx.forEach(i => n[i] = (n[i] || 0) + 1)); assert.equal(g.length, 5); assert.ok(Math.max(...Object.values(n)) <= 3); });
+test('les gains sont comptés comme au guichet', () => {
+  const r = { ordre: 1e6, desordre: 1e5, bonus: 5000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }, a = [6, 13, 5, 2, 12], t = (jeu, k) => M.encaisser([{ jeu, combinaisons: [k] }], a, 5, r);
+  assert.equal(t('principal', [6, 13, 5, 2, 12]), 1e6); assert.equal(t('principal', [13, 6, 5, 2, 12]), 1e5); assert.equal(t('principal', [6, 13, 5, 2, 9]), 5000); assert.equal(t('principal', [6, 13, 5, 12, 9]), 0);
+  assert.equal(t('gagnant', [13, 6]), 9000); assert.equal(t('gagnant', [6, 5]), 0); assert.equal(t('place', [6, 13]), 2500); assert.equal(t('place', [5, 6]), 3000); assert.equal(t('place', [5, 13]), 4000);
+});
+test('le journal et la feuille de résultats se lisent', () => {
+  const j = L.lireJournal(JOURNAL, JOUR); assert.equal(j.type, '4+1'); assert.equal(j.partants, 16); assert.equal(j.C, 4); assert.equal(j.nom, 'PRIX DES ESSAIS'); assert.equal(j.arret, '14:05'); assert.equal(j.journaux.length, 2); assert.equal(j.journaux[1][5], 4); assert.equal(L.lireJournal(JOURNAL, '2027-01-09'), null);
+  const r = L.lireResultat(FEUILLE, JOUR); assert.deepEqual(r.arrivee, ARRIVEE); assert.equal(r.ordre.gain, 9000000); assert.equal(r.ordre.gagnants, 8); assert.equal(r.c.gain, 4000); assert.equal(L.lireResultat(FEUILLE, '2027-01-07'), null);
+  assert.match(L.lienDuJour('<a href="/f/JH_PMU_DU_06-12-2026.pdf">', '2026-12-06', 'JH_PMU'), /lonab\.bf\/f\/JH_PMU_DU/);
+});
+test('un gagnant monte, un dernier descend', () => {
+  const f = { chevaux: {}, drivers: {}, att: new Map() }; F.apprendre(f, [1, 2, 3, 4].map(k => ({ nom: 'C' + k, place: k, cote: 5, driver: 'D' })), JOUR); assert.ok(f.chevaux.C1[0] > 0 && f.chevaux.C4[0] < 0); assert.deepEqual(F.musique('1aDa(26)0a2m'), ['1', 'D', '0', '2']);
+});
+
+test('le relais mène les passages jusqu\'à l\'arrêt des jeux, puis s\'arrête', () => {
+  let m = 478, n = 0; const vus = []; while (attenteAvant(m) > 0) { const a = attenteAvant(m); assert.ok(a >= 3 && a <= 33, `attente de ${a} min à ${m} min`); m -= a + 1.5; vus.push(Math.round(m)); assert.ok(++n < 40); } // 1 min 30 pour démarrer
+  assert.ok(m > 0 && m < 7, `dernier passage à ${m} min`); assert.equal(attenteAvant(-5), 0); assert.equal(attenteAvant(0), 0); assert.equal(attenteAvant(1100), 0);
+});
+test('une journée entière du robot', async t => {
+  let pdftotext = true; try { execFileSync('pdftotext', ['-v'], { stdio: 'ignore' }); } catch { pdftotext = false; } if (!pdftotext) return t.skip('pdftotext n\'est pas installé');
+  O.ecrire('donnees/forces.json', { maj: '2027-01-06', note: '', attente: [[4, 0, .6], [6, 0, .5]], chevaux: { 'ALPHA TEST': [1, 10, '260901'] }, drivers: {} }); O.ecrire('donnees/reglages.json', { cagnotte: { [JOUR]: [50, 25] } });
+  const matin = await passage(DEPART - 5 * 36e5), j = lireF('site/data/jour.json'); assert.ok(matin.sources.every(s => s.ok), JSON.stringify(matin.sources)); assert.equal(matin.attente, 20 * 60);
+  assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.type, '4+1'); assert.equal(j.course.arret, '14:05'); assert.equal(j.course.cagO, 5e7); assert.equal(j.course.chevaux.length, 16); assert.ok(j.course.chevaux.every(h => h.niveau != null && h.journal > 1)); assert.match(j.course.chevaux[0].fiche, /4 fois dans les 5 premiers sur ses 5 dernières courses\. 1 faute\./);
+  assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('donnees/forces.json').chevaux['ALPHA TEST'][1], 11);
+  // vingt minutes avant l'arrêt des jeux : une cote bouge, un cheval se retire, le relais s'enclenche
+  etat.cotes = COTES.map((x, i) => i === 5 ? 2.9 : x); etat.np = [16]; const tard = await passage(DEPART - 30 * 6e4), k = lireF('site/data/jour.json'); assert.equal(tard.attente, 8 * 60); assert.equal(k.course.chevaux[5].pmu, 2.9); assert.equal(k.course.chevaux[15].np, true);
+  const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 3); assert.ok(plans.every(p => p.mise <= 1500 && !p.jeux.some(x => x.combinaisons.flat().includes(16))));
+  // après l'arrêt des jeux, plus rien ne change dans les propositions figées
+  etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
+  // arrivée connue, gains estimés, puis feuille officielle
+  etat.finie = true; await passage(DEPART + 40 * 6e4); let b = lireF('site/data/bilan.json'); assert.equal(b[0].source, 'estimation'); assert.deepEqual(lireF('site/data/jour.json').arrivee, ARRIVEE);
+  etat.feuille = true; await passage(DEPART + 5 * 36e5); b = lireF('site/data/bilan.json'); assert.equal(b.length, 1); assert.equal(b[0].source, 'LONAB'); assert.deepEqual(lireF('donnees/suivi.json'), {});
+  const r = { ordre: 9e6, desordre: 6e4, bonus: 3000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }; b[0].plans.forEach((p, i) => assert.equal(p.rendu, M.encaisser(plans[i].jeux, ARRIVEE, 5, r)));
+});
+test('le soir, le site prépare la course du lendemain et garde le bilan', async () => {
+  etat.demain = true; const r = await passage(DEPART + 5.5 * 36e5), j = lireF('site/data/jour.json'); etat.demain = false;
+  assert.equal(j.course.date, '2027-01-09'); assert.equal(j.course.nom, 'Prix du Lendemain'); assert.equal(j.course.type, 'Tiercé'); assert.equal(j.course.typeSur, false); assert.equal(r.attente, 0);
+  assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('site/data/bilan.json').length, 1); assert.deepEqual(Object.keys(lireF('donnees/suivi.json')), ['2027-01-09']);
+});
+test('sources en panne : le site garde ses dernières données', async () => { const avant = lireF('site/data/jour.json'); etat.panne = true; const r = await passage(DEPART + 6 * 36e5); etat.panne = false; assert.ok(r.sources.some(s => !s.ok)); assert.deepEqual(lireF('site/data/jour.json'), avant); });
+test('sans journal : course principale et pari du jour de la semaine', async () => {
+  fs.rmSync(path.join(dossier, 'donnees/journal.json'), { force: true }); fs.rmSync(path.join(dossier, 'site/data/jour.json')); etat.journal = false; etat.finie = false; etat.np = []; etat.cotes = COTES; const r = await passage(DEPART - 3 * 36e5), j = lireF('site/data/jour.json'); etat.journal = true;
+  assert.equal(r.sources[0].ok, false); assert.equal(j.course.type, '4+1'); assert.equal(j.course.typeSur, false); assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.arret, '14:05'); assert.ok(j.course.chevaux.every(h => h.journal > 1));
+});
+test('sans cotes PMU : les cotes du journal servent en attendant', async () => { etat.cotes = COTES.map(() => 0); fs.rmSync(path.join(dossier, 'donnees/journal.json'), { force: true }); await passage(DEPART - 6 * 36e5); const j = lireF('site/data/jour.json'); etat.cotes = COTES; assert.equal(j.course.origine, 'journal'); proche(j.course.chevaux[5].pmu, 4.5, .05); });
