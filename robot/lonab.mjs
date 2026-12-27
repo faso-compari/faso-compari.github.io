@@ -8,7 +8,7 @@ import { telecharger, sansAccent, jma } from './outils.mjs';
 const SITE = 'https://lonab.bf', MOIS = ['JANVIER', 'FEVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOUT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DECEMBRE'], TYPES = { '4+1': '4+1', QUARTE: 'Quarté', TIERCE: 'Tiercé' };
 
 // Le PDF est lu par pdftotext (paquet poppler-utils), qui garde la mise en page.
-function texteDuPdf(octets) {
+export function texteDuPdf(octets) {
   if (octets.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error('document reçu illisible');
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'lonab-')), f = path.join(d, 'x.pdf');
   try { fs.writeFileSync(f, octets); return execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] }); } finally { fs.rmSync(d, { recursive: true, force: true }); }
