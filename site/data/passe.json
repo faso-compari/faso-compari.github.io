@@ -1,0 +1,79 @@
+{
+ "annee": 2026,
+ "courses": 346,
+ "note": "Propositions à 1 500 F, puis chaque jeu pour 1 800 F au plus. Cotes du PMU 30 minutes avant le départ, vrais gains de la LONAB.",
+ "lignes": [
+  {
+   "nom": "Récupérer ma mise",
+   "courses": 346,
+   "mise": 478000,
+   "rendu": 260000,
+   "marge": 5,
+   "sansPlusGros": 53
+  },
+  {
+   "nom": "Toucher souvent",
+   "courses": 346,
+   "mise": 519000,
+   "rendu": 265500,
+   "marge": 4,
+   "sansPlusGros": 50
+  },
+  {
+   "nom": "Viser gros",
+   "courses": 346,
+   "mise": 500200,
+   "rendu": 320500,
+   "marge": 14,
+   "sansPlusGros": 57
+  },
+  {
+   "nom": "Couplé gagnant",
+   "courses": 346,
+   "mise": 519000,
+   "rendu": 344000,
+   "marge": 9,
+   "sansPlusGros": 63
+  },
+  {
+   "nom": "Couplé placé",
+   "courses": 346,
+   "mise": 519000,
+   "rendu": 265500,
+   "marge": 4,
+   "sansPlusGros": 50
+  },
+  {
+   "nom": "Tickets simples",
+   "courses": 346,
+   "mise": 585800,
+   "rendu": 488500,
+   "marge": 50,
+   "sansPlusGros": 33
+  },
+  {
+   "nom": "Champ réduit",
+   "courses": 346,
+   "mise": 585800,
+   "rendu": 172000,
+   "marge": 8,
+   "sansPlusGros": 23
+  },
+  {
+   "nom": "Combinaison",
+   "courses": 346,
+   "mise": 465000,
+   "rendu": 125000,
+   "marge": 7,
+   "sansPlusGros": 22
+  },
+  {
+   "nom": "Champ à 2X",
+   "courses": 346,
+   "mise": 511800,
+   "rendu": 114500,
+   "marge": 7,
+   "sansPlusGros": 18
+  }
+ ]
+}

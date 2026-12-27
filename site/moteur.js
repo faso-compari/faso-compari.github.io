@@ -20,20 +20,26 @@ export const REG = {
       passe: [[0.413, -0.061, 0.868, 0.04], [-0.215, 0.103, 2.043, -0.069], [-0.496, 0.158, 2.07, -0.056], [-0.591, 0.214, 1.972, -0.201], [-0.806, 0.17, 2.115, -0.321]] }
   },
   matin: .9, // une cote du matin annonce mal la cote finale : on resserre les écarts (estimation, à recalibrer avec les relevés du robot)
+  // masse = gains distribués un jour ordinaire ; semaine et couples = la même chose selon le jour (0 = dimanche). parTicket = part distribuée d'une combinaison.
+  // Tout vient des 351 feuilles de résultats de la LONAB de 2026 : elle reverse environ 55 % des mises (163 F sur 300 au 4+1).
   type: {
-    '4+1':    { m: 5, prix: 300, masse: 181e6, parTicket: 195, ratio: 50, pMin: .0006, partOrdre: .018, commun: 3, masseCouple: 45e6 },
-    'Quarté': { m: 4, prix: 200, masse: 138e6, parTicket: 100, ratio: 12, pMin: .002,  partOrdre: .035, commun: 2, masseCouple: 39e6 },
-    'Tiercé': { m: 3, prix: 200, masse: 105e6, parTicket: 68,  ratio: 5,  pMin: .006,  partOrdre: .15,  commun: 1, masseCouple: 23e6 }
+    '4+1':    { m: 5, prix: 300, masse: 165e6, semaine: { 0: 180e6, 2: 157e6, 3: 161e6, 5: 215e6 }, parTicket: 163, ratio: 50, pMin: .0006, partOrdre: .018, commun: 3, masseCouple: 43e6 },
+    'Quarté': { m: 4, prix: 200, masse: 130e6, semaine: { 1: 120e6, 2: 131e6, 4: 137e6 }, parTicket: 114, ratio: 12, pMin: .002,  partOrdre: .05, commun: 2, masseCouple: 38e6 },
+    'Tiercé': { m: 3, prix: 200, masse: 112e6, semaine: {}, parTicket: 110, ratio: 5,  pMin: .006,  partOrdre: .2,  commun: 1, masseCouple: 24e6 }
   },
-  couple: { prix: 500, mini: 1000, gagnant: { puissance: 1.4, parTicket: 824 }, place: { puissance: .95, parTicket: 420 } },
-  public: [.35, .55],        // poids de la cote du journal et de la cote PMU dans le jeu du public
-  publicOrdre: 1.25,
-  hausseCagnotte: .28,       // mises en plus un jour de cagnotte de 75 millions (une seule observation, le 27/12/2026)
+  couplesSemaine: { 0: 44e6, 1: 36e6, 2: 41e6, 3: 37e6, 4: 39e6, 5: 47e6, 6: 24e6 },
+  couple: { prix: 500, mini: 500, gagnant: { puissance: 1.05, parTicket: 772 }, place: { puissance: .835, parTicket: 380 } },
+  public: [.35, .75],        // poids de la cote du journal et de la cote PMU dans le jeu du public
+  publicNumero: .02,         // les petits numéros sont plus joués que leurs cotes ne le justifient
+  publicOrdre: 1,
+  hausseCagnotte: .33,       // une cagnotte de 100 millions fait monter les mises de 39 % (seize jours de 2026)
+  report: .08,               // quand personne ne trouve l'ordre, le désordre reçoit 8 % de la masse et 32 % sont reportés
   bruit: Math.exp(.125),     // le jeu réel s'écarte du jeu prévu, ce qui augmente un peu le gain moyen
+  bruitCouple: 1.07,
   poids: { frequence: 1, mixte: .6, valeur: .15 }
 };
 
-const fl500 = x => 500 * Math.floor(x / 500 + 1e-9);
+const fl500 = x => 500 * Math.floor(x / 500 + 1e-9), pr500 = x => 500 * Math.floor(x / 500 + .5); // arrondi en dessous, arrondi au plus proche
 const somme = l => l.reduce((a, b) => a + b, 0);
 export const bits = M => { const r = []; for (let i = 0; M; i++, M >>= 1) if (M & 1) r.push(i); return r; };
 export const nbBits = M => { let c = 0; while (M) { M &= M - 1; c++; } return c; };
@@ -43,13 +49,15 @@ const hasard = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g 
 
 /* ---------- partage de la masse par la LONAB (règles déduites des résultats publiés) ---------- */
 
-export function partage41(T, cO, cD, No, Nd, Nb) {
+// Vérifié sur 113 feuilles de 2026 : bonus exact partout, désordre exact 100 fois et à 500 F près sinon.
+// vide = chance que personne n'ait trouvé l'ordre (1 ou 0 quand le nombre de gagnants est connu)
+export function partage41(T, cO, cD, No, Nd, Nb, vide = No > 0 ? 0 : 1) {
   Nd = Math.max(Nd, 1e-9); Nb = Math.max(Nb, 1e-9);
   // Les écarts minimaux (désordre = 20 bonus, ordre = 50 désordres) se calculent sans la cagnotte, ajoutée ensuite : feuille du 27/12/2026
   let b = .3 * T / Nb, d = .3 * T / Nd, o = .4 * T / (No > 0 ? No : 1);
   if (d < 20 * b) { b = .6 * T / (Nb + 20 * Nd); d = 20 * b; }
   if (No > 0 && o < 50 * d) { b = T / (Nb + 20 * Nd + 1000 * No); d = 20 * b; o = 50 * d; }
-  const fb = Math.max(500, fl500(b)), fd = fl500(d + (cD + (b - fb) * Nb * 3 / 7) / Nd);
+  const fb = Math.max(500, fl500(b)), fd = pr500(d + (cD + REG.report * T * vide + (b - fb) * Nb * 3 / 7) / Nd);
   if (No > 0) o = (T + cO + cD - fb * Nb - fd * Nd) / No;
   return { o, d: fd, b: fb };
 }
@@ -58,14 +66,14 @@ export function partageQT(T, cO, cD, No, Nd, k) {
   if (o < k * d) d = (T + cO + cD) / (Nd + k * No);
   return Math.max(500, fl500(d));
 }
-const payeCouple = (M, part, N) => Math.max(REG.couple.mini, fl500(part * M / Math.max(N, 1)));
+const payeCouple = (M, part, N) => Math.max(REG.couple.mini, pr500(part * M / Math.max(N, 1)));
 
 /* ---------- chances d'arrivée ---------- */
 
 // course : { type, disc, monte, cagO, cagD, chevaux: [{ num, nom, pmu, journal, np, faute, niveau, driver, repos }] }
 // stade : 'a' = matin, 'r' = environ 30 minutes avant le départ, 'm' = 10 à 15 minutes avant
 export function calculer(course, stade = 'm') {
-  const R = REG.type[course.type], m = R.m, cO = course.cagO || 0, cD = course.cagD || 0, T = R.masse * (1 + REG.hausseCagnotte * Math.min(1, (cO + cD) / 75e6));
+  const R = REG.type[course.type], m = R.m, cO = course.cagO || 0, cD = course.cagD || 0, js = course.date ? new Date(course.date + 'T12:00:00Z').getUTCDay() : -1, T = (R.semaine[js] || R.masse) * Math.exp(REG.hausseCagnotte * (cO + cD) / 1e8), MC = REG.couplesSemaine[js] || R.masseCouple;
   const chevaux = course.chevaux.filter(c => !c.np && c.pmu > 1).map(c => ({ ...c, journal: c.journal > 1 ? c.journal : c.pmu })), n = chevaux.length;
   if (n < m + 3) return null;
   const st = stade === 'm' ? 'm' : 'r', passe = course.disc === 'trot' && !course.monte && !course.sansPasse && chevaux.every(c => c.niveau != null);
@@ -77,7 +85,7 @@ export function calculer(course, stade = 'm') {
       + (H ? H[k][0] * c.faute + H[k][1] * (c.niveau - niv) + H[k][2] * c.driver + H[k][3] * (c.repos ? 1 : 0) : 0));
     const mx = Math.max(...u); w.push(u.map(x => Math.exp(x - mx)));
   }
-  const S = w.map(somme), v = chevaux.map(c => c.journal ** -REG.public[0] * c.pmu ** -REG.public[1]), V = somme(v), vo = v.map(x => x ** REG.publicOrdre);
+  const S = w.map(somme), vb = chevaux.map(c => c.journal ** -REG.public[0] * c.pmu ** -REG.public[1]), v = vb.map((x, i) => x * Math.exp(-REG.publicNumero * chevaux[i].num)), V = somme(v), vo = v.map(x => x ** REG.publicOrdre);
   // P[M] : chance que les |M| premiers soient exactement l'ensemble M, dans n'importe quel ordre
   const P = new Float64Array(1 << n), niveaux = [[0]]; P[0] = 1;
   for (let k = 0; k < m; k++) {
@@ -94,31 +102,31 @@ export function calculer(course, stade = 'm') {
   if (m === 5) for (const Q of niveaux[4]) {
     let z = S[4], sv = 0; const vq = prod(Q); for (let i = 0; i < n; i++) if (Q >> i & 1) { z -= w[4][i]; sv += v[i]; }
     for (let y = 0; y < n; y++) if (!(Q >> y & 1)) {
-      const p = P[Q] * w[4][y] / z, Nd = N * vq * v[y] / Z, Nb = N * vq * (V - sv - v[y]) / Z, g = partage41(T, cO, cD, Nd * R.partOrdre, Nd * (1 - R.partOrdre) + 1, Nb + 1);
+      const p = P[Q] * w[4][y] / z, Nd = N * vq * v[y] / Z, Nb = N * vq * (V - sv - v[y]) / Z, g = partage41(T, cO, cD, Nd * R.partOrdre, Nd * (1 - R.partOrdre) + 1, Nb + 1, Math.exp(-Nd * R.partOrdre));
       ens.get(Q | 1 << y).evD += p * g.d;
       for (let x = 0; x < n; x++) if (x !== y && !(Q >> x & 1)) { const s = ens.get(Q | 1 << x); s.evB += p * g.b; s.pB += p; }
     }
   } else for (const s of ens.values()) { const Nt = N * s.q; s.evD = s.p * partageQT(T, cO, cD, Nt * R.partOrdre, Nt * (1 - R.partOrdre) + 1, R.ratio); }
   for (const s of ens.values()) { s.ev = (s.evD + s.evB) * REG.bruit; s.gainD = s.p ? s.evD / s.p : 0; s.idx = bits(s.M); }
   const top = chevaux.map(() => 0), pub = chevaux.map(() => 0); for (const s of ens.values()) s.idx.forEach(i => { top[i] += s.p; pub[i] += s.q; });
-  const c = { course, chevaux, R, m, n, w, S, v, V, vo, Z, N, T, cO, cD, P, ens, niveaux, top, pub, stade, passe };
+  const c = { course, chevaux, R, m, n, w, S, v, vb, V, vo, Z, N, T, MC, cO, cD, P, ens, niveaux, top, pub, stade, passe };
   c.couples = couples(c); return c;
 }
 
 /* ---------- couplés ---------- */
 
 function couples(c) {
-  const { n, w, S, v } = c, M = c.R.masseCouple, K = REG.couple, p1 = w[0].map(x => x / S[0]), o12 = [], o13 = [], o23 = [];
+  const { n, w, S, vb } = c, M = c.MC, K = REG.couple, p1 = w[0].map(x => x / S[0]), o12 = [], o13 = [], o23 = [];
   for (let i = 0; i < n; i++) { o12.push(new Float64Array(n)); o13.push(new Float64Array(n)); o23.push(new Float64Array(n)); }
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (j !== i) {
     const p = p1[i] * w[1][j] / (S[1] - w[1][i]), z = S[2] - w[2][i] - w[2][j]; o12[i][j] += p;
     for (let k = 0; k < n; k++) if (k !== i && k !== j) { const q = p * w[2][k] / z; o13[i][k] += q; o23[j][k] += q; }
   }
-  const vg = v.map(x => x ** K.gagnant.puissance), vp = v.map(x => x ** K.place.puissance), paires = a => { const s = somme(a); return (s * s - somme(a.map(x => x * x))) / 2; }, zg = paires(vg), zp = paires(vp), L = [];
+  const vg = vb.map(x => x ** K.gagnant.puissance), vp = vb.map(x => x ** K.place.puissance), paires = a => { const s = somme(a); return (s * s - somme(a.map(x => x * x))) / 2; }, zg = paires(vg), zp = paires(vp), L = [];
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
     const p12 = o12[i][j] + o12[j][i], p13 = o13[i][j] + o13[j][i], p23 = o23[i][j] + o23[j][i];
     const gG = payeCouple(M, .4, M / K.gagnant.parTicket * vg[i] * vg[j] / zg + 1), gP = payeCouple(M, .2, M / K.place.parTicket * vp[i] * vp[j] / zp + 1);
-    L.push({ i, j, M: 1 << i | 1 << j, pG: p12, pP: p12 + p13 + p23, gG, gP, evG: p12 * gG * REG.bruit, evP: (p12 + p13 + p23) * gP * REG.bruit });
+    L.push({ i, j, M: 1 << i | 1 << j, pG: p12, pP: p12 + p13 + p23, gG, gP, evG: p12 * gG * REG.bruitCouple, evP: (p12 + p13 + p23) * gP * REG.bruitCouple });
   }
   return L;
 }
@@ -219,14 +227,14 @@ export function choisir(c, K, mode, regles, dejaPris = []) {
 export const recherche = c => c.sim = c.sim || simuler(c, 5000, 7);
 export const controle = c => c.sim2 = c.sim2 || simuler(c, 20000, 2027);
 function simuler(c, nb, graine) {
-  const rnd = hasard(graine), { n, w, S, v, V, Z, N, T, cO, cD, R, m } = c, K = REG.couple, MC = R.masseCouple, vg = v.map(x => x ** K.gagnant.puissance), vp = v.map(x => x ** K.place.puissance), zz = a => { const s = somme(a); return (s * s - somme(a.map(x => x * x))) / 2; }, zg = zz(vg), zp = zz(vp);
+  const rnd = hasard(graine), { n, w, S, v, vb, V, Z, N, T, MC, cO, cD, R, m } = c, K = REG.couple, vg = vb.map(x => x ** K.gagnant.puissance), vp = vb.map(x => x ** K.place.puissance), zz = a => { const s = somme(a); return (s * s - somme(a.map(x => x * x))) / 2; }, zg = zz(vg), zp = zz(vp);
   const normale = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
   const s = { nb, plein: new Int32Array(nb), quatre: new Int32Array(nb), d: new Float64Array(nb), b: new Float64Array(nb), p12: new Int32Array(nb), p13: new Int32Array(nb), p23: new Int32Array(nb), g: new Float64Array(nb), a: new Float64Array(nb), B: new Float64Array(nb), C: new Float64Array(nb) };
   for (let z = 0; z < nb; z++) {
     const a = []; let M = 0, M4 = 0;
     for (let k = 0; k < m; k++) { let r = S[k]; for (const i of a) r -= w[k][i]; r *= rnd(); let x = -1; for (let i = 0; i < n; i++) if (!(M >> i & 1)) { x = i; r -= w[k][i]; if (r <= 0) break; } a.push(x); M |= 1 << x; if (k === 3) M4 = M; }
-    const e = Math.exp(.5 * normale()), e2 = Math.exp(.5 * normale()), e3 = Math.exp(.45 * normale()); s.plein[z] = M; s.quatre[z] = M4;
-    if (m === 5) { let vq = 1, sv = 0; for (let k = 0; k < 4; k++) { vq *= v[a[k]]; sv += v[a[k]]; } const y = v[a[4]], Nd = N * vq * y / Z * e, g = partage41(T, cO, cD, Nd * R.partOrdre, Nd * (1 - R.partOrdre) + 1, N * vq * (V - sv - y) / Z * e + 1); s.d[z] = g.d; s.b[z] = g.b; }
+    const e = Math.exp(.5 * normale()), e2 = Math.exp(.38 * normale()), e3 = Math.exp(.37 * normale()); s.plein[z] = M; s.quatre[z] = M4;
+    if (m === 5) { let vq = 1, sv = 0; for (let k = 0; k < 4; k++) { vq *= v[a[k]]; sv += v[a[k]]; } const y = v[a[4]], Nd = N * vq * y / Z * e, g = partage41(T, cO, cD, Nd * R.partOrdre, Nd * (1 - R.partOrdre) + 1, N * vq * (V - sv - y) / Z * e + 1, Math.exp(-Nd * R.partOrdre)); s.d[z] = g.d; s.b[z] = g.b; }
     else { let q = 1; for (const i of a) q *= v[i]; const Nt = N * q / Z * e; s.d[z] = partageQT(T, cO, cD, Nt * R.partOrdre, Nt * (1 - R.partOrdre) + 1, R.ratio); }
     const f = (x, y, u, zu, par, part, ee) => payeCouple(MC, part, MC / par * u[x] * u[y] / zu * ee + 1); const [x, y, t] = a;
     s.p12[z] = 1 << x | 1 << y; s.p13[z] = 1 << x | 1 << t; s.p23[z] = 1 << y | 1 << t;
@@ -297,9 +305,9 @@ export function parJeu(c, budget, but) {
 // Gains attendus pour une arrivée connue, en attendant la feuille officielle de la LONAB
 export function rapportsEstimes(c, arrivee) {
   const a = arrivee.slice(0, c.m).map(n => c.chevaux.findIndex(h => h.num === n)); if (a.length < c.m || a.includes(-1)) return null;
-  const { v, V, Z, N, T, cO, cD, R, m } = c, K = REG.couple, part = R.partOrdre, q = a.reduce((x, i) => x * v[i], 1) / Z, u = (x, y, e, p, k) => { const w = v.map(z => z ** e), s = somme(w), z = (s * s - somme(w.map(t => t * t))) / 2; return payeCouple(R.masseCouple, p, R.masseCouple / k * w[x] * w[y] / z + 1); }, g = (x, y) => u(x, y, K.gagnant.puissance, .4, K.gagnant.parTicket), l = (x, y) => u(x, y, K.place.puissance, .2, K.place.parTicket);
+  const { v, vb, V, Z, N, T, MC, cO, cD, R, m } = c, K = REG.couple, part = R.partOrdre, q = a.reduce((x, i) => x * v[i], 1) / Z, u = (x, y, e, p, k) => { const w = vb.map(z => z ** e), s = somme(w), z = (s * s - somme(w.map(t => t * t))) / 2; return payeCouple(MC, p, MC / k * w[x] * w[y] / z + 1); }, g = (x, y) => u(x, y, K.gagnant.puissance, .4, K.gagnant.parTicket), l = (x, y) => u(x, y, K.place.puissance, .2, K.place.parTicket);
   const r = { gagnant: g(a[0], a[1]), a: l(a[0], a[1]), b: l(a[0], a[2]), c: l(a[1], a[2]), bonus: 0 }, Nt = N * q, No = Math.max(1, Nt * part), Nd = Nt * (1 - part) + 1;
-  if (m === 5) { const vq = a.slice(0, 4).reduce((x, i) => x * v[i], 1), sv = somme(a.map(i => v[i])), x = partage41(T, cO, cD, No, Nd, N * vq * (V - sv) / Z + 1); r.ordre = fl500(x.o); r.desordre = x.d; r.bonus = x.b; }
+  if (m === 5) { const vq = a.slice(0, 4).reduce((x, i) => x * v[i], 1), sv = somme(a.map(i => v[i])), x = partage41(T, cO, cD, No, Nd, N * vq * (V - sv) / Z + 1, Math.exp(-Nt * part)); r.ordre = fl500(x.o); r.desordre = x.d; r.bonus = x.b; }
   else { r.desordre = partageQT(T, cO, cD, No, Nd, R.ratio); r.ordre = Math.max(R.ratio * r.desordre, fl500((.4 * T + cO) / No)); }
   return r;
 }

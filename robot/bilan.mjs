@@ -16,7 +16,7 @@ export async function relever(maintenant) {
   const s = lire(SUIVI, {}), B = lire(BILAN, []), notes = [], jour = iso(maintenant); let change = false;
   for (const [d, x] of Object.entries(s)) {
     if (new Date(x.course.depart).getTime() + 9e5 > maintenant) continue; const m = REG.type[x.course.type].m; let r = null, arrivee = null, source = null, erreur = '';
-    try { const l = await resultat(d); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; } } catch (e) { erreur = e.message; }
+    try { const l = await resultat(d); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; if (l.report) ecrire('donnees/reports.json', { ...lire('donnees/reports.json', {}), [l.report.date]: l.report.montant }); } } catch (e) { erreur = e.message; }
     if (!r && !B.some(b => b.date === d)) try { // pas encore de feuille : arrivée du PMU et gains estimés
       const c = (await programme(d)).find(c => c.R === x.course.R && c.C === x.course.C); if (c && c.finie) { arrivee = c.arrivee || (await partants(d, c.R, c.C)).filter(p => p.place).sort((a, b) => a.place - b.place).map(p => p.num); const k = calculer(x.course, 'm'); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
     } catch (e) { erreur = e.message; }

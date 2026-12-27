@@ -62,10 +62,10 @@ N'utilise pas le glisser-déposer du site GitHub : il ignore les dossiers caché
 
 Le nom affiché se trouve à deux endroits de `site/index.html` : entre `<title>` et `</title>`, et dans la ligne `class="marque"`. L'adresse, elle, vient du nom de l'organisation.
 
-## Le seul réglage à la main : la cagnotte
+## Le seul réglage à la main : la cagnotte exceptionnelle
 
-Le montant de la cagnotte est une image dans le journal de la LONAB. Le robot ne peut pas le lire.
-Ouvre `donnees/reglages.json` sur GitHub, clique sur le crayon et ajoute une ligne, en millions de francs :
+- **Report de l'ordre.** Quand personne ne trouve l'ordre, la LONAB remet la somme en jeu un autre jour. Le robot lit le montant et la date sur la feuille de résultats : rien à faire.
+- **Cagnotte annoncée dans le journal.** Elle est imprimée en image, le robot ne peut pas la lire. Ouvre `donnees/reglages.json` sur GitHub, clique sur le crayon et ajoute une ligne, en millions de francs :
 
 ```json
 "2026-12-27": [50, 25]
@@ -113,7 +113,7 @@ Il faut Node 22 et `pdftotext` (paquet poppler).
 |---|---|
 | `site/` | la page. `moteur.js` contient tous les calculs, utilisés aussi par le robot |
 | `robot/` | la collecte, l'analyse et le bilan |
-| `donnees/` | niveau des chevaux, réglages, relevés de cotes, propositions figées |
+| `donnees/` | niveau des chevaux, réglages, relevés de cotes, propositions figées, résultats de la LONAB en 2026 |
 | `tests/` | les essais |
 | `.github/workflows/` | la programmation du robot |
 

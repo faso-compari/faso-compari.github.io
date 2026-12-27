@@ -27,7 +27,8 @@ export function fiche(p, disc, forme) { // quelques faits, sans avis
 }
 
 export function construireCourse(jour, c, liste, journal, forces) {
-  const disc = DISC[c.discipline], monte = c.discipline === 'MONTE', cag = lire('donnees/reglages.json', {}).cagnotte?.[jour] || [0, 0], avecPasse = disc === 'trot' && !monte && !!forces;
+  const disc = DISC[c.discipline], monte = c.discipline === 'MONTE', cag = lire('donnees/reglages.json', {}).cagnotte?.[jour] || [(lire('donnees/reports.json', {})[jour] || 0) / 1e6, 0], // réglage à la main, sinon report lu sur la dernière feuille
+     avecPasse = disc === 'trot' && !monte && !!forces;
   const J = journal && journal.journaux.length ? journal.journaux : null, dep = new Date(c.depart);
   const cj = num => { const x = J ? J.map(l => l[num - 1]).filter(v => v > 0) : []; return x.length ? Math.exp(x.reduce((s, v) => s + Math.log(v), 0) / x.length) : null; };
   const vus = liste.filter(p => !p.np && p.cote).map(p => Math.log(p.cote)), moy = vus.length ? vus.reduce((a, b) => a + b, 0) / vus.length : 0, sansPmu = vus.length < .8 * liste.filter(p => !p.np).length;

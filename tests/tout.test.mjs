@@ -16,7 +16,11 @@ test('les chances s\'additionnent à 100 %', () => {
   for (const t of ['4+1', 'Quarté', 'Tiercé']) for (const disc of ['trot', 'plat', 'obstacle']) { const c = M.calculer(course(t, { disc })); let s = 0; for (const e of c.ens.values()) s += e.p; proche(s, 1); proche(c.couples.reduce((a, x) => a + x.pG, 0), 1); proche(c.couples.reduce((a, x) => a + x.pP, 0), 3); proche(c.top.reduce((a, b) => a + b, 0), c.m); }
 });
 test('le partage du 4+1 redonne la feuille officielle du 23/12/2026', () => { const r = M.partage41(182958500, 0, 0, 1, 98, 3776); assert.equal(r.b, 14500); assert.equal(r.d, 560500); proche(r.o, 73277500, 500); });
-test('jour de cagnotte : le partage approche la feuille officielle du 27/12/2026', () => { const r = M.partage41(231349000, 5e7, 2.5e7, 24, 5922, 35252); assert.equal(r.b, 500); proche(r.d, 23500, 501); proche(r.o / 6231500, 1, .025); });
+test('jour de cagnotte : le partage approche la feuille officielle du 27/12/2026', () => { const r = M.partage41(231349000, 5e7, 2.5e7, 24, 5922, 35252); assert.equal(r.b, 500); assert.equal(r.d, 23500); proche(r.o / 6231500, 1, .01); });
+test('personne ne trouve l\'ordre : le désordre monte et le report est lu', () => {
+  const r = M.partage41(197047453, 0, 0, 0, 217, 3152); assert.equal(r.b, 15500); proche(r.d, 390500, 501);
+  const f = L.lireResultat(FEUILLE.replace('ORDRE :     9 000 000                    8', 'ORDRE :     -                    0\n REPORT ORD. "4+1" DU DIMANCHE 10/01/2027:                    63 452 953'), JOUR); assert.deepEqual(f.report, { date: '2027-01-10', montant: 63452953 }); assert.equal(f.ordre, null); assert.equal(f.desordre.gain, 60000); assert.equal(L.lireResultat(FEUILLE, JOUR).report, null);
+});
 test('aucune proposition ne dépasse la mise demandée', () => {
   const c = M.calculer(course()); for (const b of [300, 500, 1500, 4000, 10000]) { for (const but of M.BUTS) { const p = M.proposer(c, b, but); assert.ok(p.choix.mise <= b); assert.equal(p.choix.mise, p.choix.blocs.reduce((s, x) => s + x.prix, 0)); } for (const j of M.parJeu(c, b, 'mise')) assert.ok(j.bloc ? j.bloc.prix <= b : j.mini > b, `${j.genre} à ${b}`); }
   assert.equal(M.proposer(c, 200, 'mise'), null);

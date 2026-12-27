@@ -10,9 +10,22 @@
 
 ## 2. De la chance au gain
 
-- Les règles de partage de la LONAB ont été déduites de ses feuilles de résultats. Elles redonnent les gains publiés au franc près sur 14 courses.
-- Le jeu du public est estimé avec les cotes du journal et celles du PMU, sur 21 courses de la LONAB.
-- Un jour de cagnotte, plus de gens jouent. Le 27 décembre 2026 (75 millions), la masse dépassait d'environ 28 % celle d'un jour normal. Le calcul en tient compte, à partir de cette seule feuille.
+Tout vient des 351 feuilles de résultats publiées par la LONAB en 2026, réunies dans `donnees/lonab_2026.json`.
+
+**Le partage**
+
+- 4+1 : 40 % pour l'ordre, 30 % pour le désordre, 30 % pour le bonus. Le désordre vaut au moins 20 bonus et l'ordre au moins 50 désordres. La règle redonne le bonus exact sur 134 feuilles sur 135, et le désordre exact sur 100 feuilles sur 113, à 500 F près sinon.
+- Quand personne ne trouve l'ordre, 32 % de la masse sont remis en jeu un autre jour et 8 % vont au désordre.
+- Quarté : 40 % pour l'ordre, 60 % pour le désordre, l'ordre vaut au moins 12 désordres. Exact sur 97 feuilles sur 97.
+- Tiercé : même partage, l'ordre vaut au moins 5 désordres. Exact sur 34 feuilles sur 47.
+- Couplés : 40 % pour le gagnant, 20 % pour chacun des trois placés.
+- En tout, la LONAB reverse environ 55 % des mises.
+
+**Le jeu du public**
+
+- Il est mesuré sur 275 courses, en comparant le nombre de gagnants publié aux cotes du PMU. Les courses avec des rapports spéciaux de non-partants sont écartées.
+- Le public suit presque exactement les cotes (puissance 1,03, entre 0,99 et 1,06), avec une préférence pour les petits numéros.
+- Un jour de cagnotte, les mises montent : environ 39 % de plus pour 100 millions.
 - Gain prévu = part de la masse divisée par le nombre de gagnants attendus.
 
 ## 3. Les propositions
@@ -23,28 +36,42 @@
 
 ## 4. Contrôles
 
-Pour 1 500 F par course, sur 1 400 courses de trot et 1 400 courses de plat depuis septembre 2025, avec les règles du 4+1 et sans cagnotte :
+### Les vrais gains de 2026
 
-| Proposition | Un gain, annoncé | Un gain, observé | Mise récupérée, annoncé | Mise récupérée, observé | Retour annoncé | Retour observé |
-|---|---|---|---|---|---|---|
-| Trot, toucher souvent | 43,9 % | 41,6 % | 27,4 % | 26,5 % | 64 % | 58 % (± 3) |
-| Trot, récupérer ma mise | 36,9 % | 34,2 % | 35,3 % | 34,1 % | 64 % | 57 % (± 3) |
-| Trot, viser gros | 13,4 % | 14,6 % | 10,6 % | 11,8 % | 97 % | 103 % (± 11) |
-| Plat, toucher souvent | 31,9 % | 30,1 % | 27,6 % | 28,5 % | 70 % | 67 % (± 4) |
-| Plat, récupérer ma mise | 30,6 % | 28,7 % | 28,6 % | 28,7 % | 71 % | 67 % (± 4) |
-| Plat, viser gros | 12,4 % | 13,4 % | 10,5 % | 12,0 % | 86 % | 103 % (± 13) |
+346 courses de la LONAB rejouées, avec les cotes du PMU 30 minutes avant le départ et les gains publiés :
 
-Comment lire ce tableau :
+| Jeu | Misé | Rendu | Pour 100 F joués |
+|---|---|---|---|
+| Proposition « Récupérer ma mise » | 478 000 F | 260 000 F | 54 F (± 5) |
+| Proposition « Toucher souvent » | 519 000 F | 265 500 F | 51 F (± 4) |
+| Proposition « Viser gros » | 500 200 F | 320 500 F | 64 F (± 14) |
+| Couplé gagnant | 519 000 F | 344 000 F | 66 F (± 9) |
+| Couplé placé | 519 000 F | 265 500 F | 51 F (± 4) |
+| Tickets simples | 585 800 F | 488 500 F | 83 F (± 50), 33 F sans un seul ordre exact |
+| Champ réduit | 585 800 F | 172 000 F | 29 F (± 8) |
+| Combinaison | 465 000 F | 125 000 F | 27 F (± 7) |
+| Champ à 2X | 511 800 F | 114 500 F | 22 F (± 7) |
 
-- Les chances annoncées et observées se tiennent à 3 points près.
-- Le retour observé utilise de vraies arrivées, mais des gains estimés, car la LONAB n'a pas joué ces courses. Il ne prouve pas un bénéfice.
-- Une partie de ces courses a servi à apprendre les coefficients. Sur 1 113 courses jamais vues, dix tickets annonçaient 320 courses payantes, et 331 l'ont été.
-- Sur huit vraies courses de la LONAB rejouées avec ses vrais gains (17 au 24 décembre 2026), les trois propositions ont rendu 5 000 F pour 34 300 F joués. Le calcul en attendait environ 30 000. Huit courses ne suffisent pas pour juger, mais c'est une perte.
+Ce que cela dit :
+
+- **Les propositions ne battent pas le joueur moyen**, qui récupère environ 55 F pour 100 F.
+- **Le tri a quand même une valeur sur le couplé gagnant.** Acheter tous les couplés gagnants rend 48 F pour 100 F. Ceux que le calcul juge les meilleurs rendent 76 F (± 7). C'est mieux, et c'est toujours une perte.
+- **Au 4+1, jouer sans viser l'ordre coûte cher.** 40 % de la masse va à ceux qui trouvent l'ordre exact.
+- Les cotes PMU de ces 346 courses ne sont pas redistribuées ici. Les coefficients d'arrivée ont été appris en partie sur la même période.
+
+### Les chances
+
+- Sur ces 346 courses, « Récupérer ma mise » annonçait 29 % de mises récupérées, et 29 % l'ont été. « Toucher souvent » : 28 % annoncés, 27 % observés. « Viser gros » : 9 % annoncés, 11 % observés.
+- Sur 2 800 courses françaises passées, les chances annoncées et observées se tiennent à 3 points près.
+
+### Les gains prévus
+
+- Le gain publié tombe huit fois sur dix entre 0,6 et 1,7 fois le gain prévu.
+- Avant ce recalage du 27 décembre 2026, les gains du 4+1 étaient prévus environ 25 % trop haut.
 
 ## 5. Ce qui reste fragile
 
-- **Les gains.** Sur une course donnée, le gain réel peut être deux à trois fois plus haut ou plus bas que le gain prévu. Exemple : le 27 décembre 2026, le désordre était prévu à 56 500 F et a payé 23 500 F, car les favoris sont arrivés et 5 922 joueurs l'avaient trouvé.
-- **Le jeu du public.** Il est estimé sur 21 courses seulement. Le bilan du site montrera s'il faut le corriger.
 - **Les cotes du matin.** Elles annoncent mal les cotes finales. Le calcul resserre les écarts de 10 %, une estimation. Le fichier `donnees/releves.ndjson` garde chaque relevé pour mesurer cette correction après quelques semaines (réglage `matin` dans `site/moteur.js`).
+- **Les cotes du journal.** Leur poids dans le jeu du public est estimé sur dix courses seulement.
 - **Le plat et l'obstacle.** Seules les cotes comptent, le passé des chevaux n'est pas utilisé.
-- **L'avantage.** La LONAB garde une part des mises. Aucune méthode ne garantit un gain, celle-ci non plus.
+- **L'avenir.** Le public et la LONAB peuvent changer. Relancer le fichier `Archives` dans l'onglet Actions relit les feuilles, puis il faut refaire le calcul.

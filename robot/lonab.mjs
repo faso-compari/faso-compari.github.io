@@ -39,9 +39,11 @@ export function lireJournal(texte, jour) {
 
 /* ---------- lecture d'une feuille de résultats ---------- */
 export function lireResultat(texte, jour) {
-  const t = sansAccent(texte), nb = s => +s.replace(/\D/g, ''), arr = t.match(/ARR\s*:\s*([\d\s-]+?)\s*NPO/), [a, m, j] = jour.split('-'); if (!arr || !t.includes(`${j}/${m}/${a}`)) return null;
-  const ligne = nom => { const x = t.match(new RegExp(`${nom}\\s*:\\s*(\\d[\\d ]*?)(?:\\s{2,}(\\d[\\d ]*))?\\s*$`, 'm')); return x ? { gain: nb(x[1]), gagnants: x[2] ? nb(x[2]) : 0 } : null; };
-  const c = ligne('PLACE C') || (() => { const x = t.match(/PLACE C[^\d\n]*(\d{1,3})\s*:\s*(\d{3})\s+(\d[\d ]*)/); return x ? { gain: nb(x[1] + x[2]), gagnants: nb(x[3]) } : null; })(); // une ligne parfois mal imprimée
-  const r = { arrivee: arr[1].match(/\d+/g).map(Number), ordre: ligne('(?:^|\\s)ORDRE'), desordre: ligne('DESORDRE'), bonus: ligne('BONUS'), gagnant: ligne('GAGNANT'), a: ligne('PLACE A'), b: ligne('PLACE B'), c };
+  const t = sansAccent(texte).toUpperCase(), nb = s => +s.replace(/\D/g, ''), [a, m, j] = jour.split('-'), arr = t.match(/((?:\d{1,2}\s*[-/]\s*)+\d{1,2})[^\n]*?\s*NPO/); if (!arr || !t.includes(`${j}/${m}/${a}`)) return null;
+  const ligne = nom => { const x = t.match(new RegExp(`${nom}\\s*:\\s*(\\d[\\d ]*?)(?:\\s{2,}-?(\\d[\\d -]*))?\\s*$`, 'm')); return x ? { gain: nb(x[1]), gagnants: x[2] ? nb(x[2]) : 0 } : null; };
+  // sur les feuilles du tiercé, la ligne « PLACE C » est souvent mal imprimée : « PLACE C 5: 000   1 -084 » veut dire 5 000 F et 1 084 gagnants
+  const coupe = () => { const x = t.match(/PLACE C\s*(\d{1,3})\s*:\s*([\d ]*?)\s{2,}([\d -]+?)\s*$/m); return x ? { gain: nb(x[1] + x[2]), gagnants: nb(x[3]) } : null; }, egal = t.match(/PLACE B\s*=\s*PLACE C\s*:?\s*(\d[\d ]*?)\s{2,}(\d[\d ]*?)\s*$/m), bc = egal && { gain: nb(egal[1]), gagnants: nb(egal[2]) };
+  const q = t.match(/REPORT ORD[\s\S]{0,60}?(\d\d)\/(\d\d)\/(\d{4})\s*:?\s*(\d[\d ]{7,})/), report = q ? { date: `${q[3]}-${q[2]}-${q[1]}`, montant: nb(q[4]) } : null; // ordre introuvable : somme remise en jeu plus tard
+  const r = { report, arrivee: arr[1].split(/\s\/\s/)[0].match(/\d+/g).map(Number), ordre: ligne('(?:^|\\s)ORDRE'), desordre: ligne('DESORDRE'), bonus: ligne('BONUS'), gagnant: ligne('GAGNANT'), a: ligne('PLACE A'), b: bc || ligne('PLACE B'), c: bc || ligne('PLACE C') || coupe() };
   return r.arrivee.length >= 3 && r.desordre && r.gagnant ? r : null;
 }
