@@ -1,6 +1,6 @@
 {
  "2026-12-28": {
-  "releve": "2026-12-27T17:48:18.386Z",
+  "releve": "2026-12-27T18:07:43.995Z",
   "course": {
    "date": "2026-12-28",
    "type": "Quarté",
@@ -193,8 +193,8 @@
     "but": "souvent",
     "mise": 1500,
     "pGain": 0.25,
-    "pMise": 0.222,
-    "retour": 773,
+    "pMise": 0.23,
+    "retour": 678,
     "jeux": [
      {
       "jeu": "place",
@@ -220,8 +220,8 @@
     "but": "mise",
     "mise": 1500,
     "pGain": 0.25,
-    "pMise": 0.222,
-    "retour": 773,
+    "pMise": 0.23,
+    "retour": 678,
     "jeux": [
      {
       "jeu": "place",
@@ -245,56 +245,26 @@
    },
    {
     "but": "gros",
-    "mise": 1400,
-    "pGain": 0.032,
-    "pMise": 0.032,
-    "retour": 454,
+    "mise": 1500,
+    "pGain": 0.119,
+    "pMise": 0.119,
+    "retour": 802,
     "jeux": [
      {
-      "jeu": "principal",
-      "genre": "champ",
+      "jeu": "gagnant",
+      "genre": "gagnant",
       "combinaisons": [
        [
         1,
-        2,
-        8,
+        2
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
         4
-       ],
-       [
-        1,
-        2,
-        8,
-        13
-       ],
-       [
-        1,
-        2,
-        8,
-        6
-       ],
-       [
-        1,
-        2,
-        8,
-        14
-       ],
-       [
-        1,
-        2,
-        8,
-        15
-       ],
-       [
-        1,
-        2,
-        8,
-        12
-       ],
-       [
-        1,
-        2,
-        8,
-        9
        ]
       ]
      }
