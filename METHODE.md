@@ -12,6 +12,7 @@
 
 - Les règles de partage de la LONAB ont été déduites de ses feuilles de résultats. Elles redonnent les gains publiés au franc près sur 14 courses.
 - Le jeu du public est estimé avec les cotes du journal et celles du PMU, sur 21 courses de la LONAB.
+- Un jour de cagnotte, plus de gens jouent. Le 27 décembre 2026 (75 millions), la masse dépassait d'environ 28 % celle d'un jour normal. Le calcul en tient compte, à partir de cette seule feuille.
 - Gain prévu = part de la masse divisée par le nombre de gagnants attendus.
 
 ## 3. Les propositions
@@ -42,7 +43,7 @@ Comment lire ce tableau :
 
 ## 5. Ce qui reste fragile
 
-- **Les gains.** Sur une course donnée, le gain réel peut être deux à trois fois plus haut ou plus bas que le gain prévu.
+- **Les gains.** Sur une course donnée, le gain réel peut être deux à trois fois plus haut ou plus bas que le gain prévu. Exemple : le 27 décembre 2026, le désordre était prévu à 56 500 F et a payé 23 500 F, car les favoris sont arrivés et 5 922 joueurs l'avaient trouvé.
 - **Le jeu du public.** Il est estimé sur 21 courses seulement. Le bilan du site montrera s'il faut le corriger.
 - **Les cotes du matin.** Elles annoncent mal les cotes finales. Le calcul resserre les écarts de 10 %, une estimation. Le fichier `donnees/releves.ndjson` garde chaque relevé pour mesurer cette correction après quelques semaines (réglage `matin` dans `site/moteur.js`).
 - **Le plat et l'obstacle.** Seules les cotes comptent, le passé des chevaux n'est pas utilisé.

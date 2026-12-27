@@ -28,6 +28,7 @@ export const REG = {
   couple: { prix: 500, mini: 1000, gagnant: { puissance: 1.4, parTicket: 824 }, place: { puissance: .95, parTicket: 420 } },
   public: [.35, .55],        // poids de la cote du journal et de la cote PMU dans le jeu du public
   publicOrdre: 1.25,
+  hausseCagnotte: .28,       // mises en plus un jour de cagnotte de 75 millions (une seule observation, le 27/12/2026)
   bruit: Math.exp(.125),     // le jeu réel s'écarte du jeu prévu, ce qui augmente un peu le gain moyen
   poids: { frequence: 1, mixte: .6, valeur: .15 }
 };
@@ -44,10 +45,11 @@ const hasard = g => () => { g |= 0; g = g + 0x6D2B79F5 | 0; let t = Math.imul(g 
 
 export function partage41(T, cO, cD, No, Nd, Nb) {
   Nd = Math.max(Nd, 1e-9); Nb = Math.max(Nb, 1e-9);
-  let b = .3 * T / Nb, d = (.3 * T + cD) / Nd, o = (.4 * T + cO) / (No > 0 ? No : 1);
-  if (d < 20 * b) { b = (.6 * T + cD) / (Nb + 20 * Nd); d = 20 * b; }
-  if (No > 0 && o < 50 * d) { b = (T + cO + cD) / (Nb + 20 * Nd + 1000 * No); d = 20 * b; o = 50 * d; }
-  const fb = Math.max(500, fl500(b)), fd = fl500(d + (b - fb) * Nb * 3 / 7 / Nd);
+  // Les écarts minimaux (désordre = 20 bonus, ordre = 50 désordres) se calculent sans la cagnotte, ajoutée ensuite : feuille du 27/12/2026
+  let b = .3 * T / Nb, d = .3 * T / Nd, o = .4 * T / (No > 0 ? No : 1);
+  if (d < 20 * b) { b = .6 * T / (Nb + 20 * Nd); d = 20 * b; }
+  if (No > 0 && o < 50 * d) { b = T / (Nb + 20 * Nd + 1000 * No); d = 20 * b; o = 50 * d; }
+  const fb = Math.max(500, fl500(b)), fd = fl500(d + (cD + (b - fb) * Nb * 3 / 7) / Nd);
   if (No > 0) o = (T + cO + cD - fb * Nb - fd * Nd) / No;
   return { o, d: fd, b: fb };
 }
@@ -63,7 +65,7 @@ const payeCouple = (M, part, N) => Math.max(REG.couple.mini, fl500(part * M / Ma
 // course : { type, disc, monte, cagO, cagD, chevaux: [{ num, nom, pmu, journal, np, faute, niveau, driver, repos }] }
 // stade : 'a' = matin, 'r' = environ 30 minutes avant le départ, 'm' = 10 à 15 minutes avant
 export function calculer(course, stade = 'm') {
-  const R = REG.type[course.type], m = R.m, cO = course.cagO || 0, cD = course.cagD || 0, T = R.masse;
+  const R = REG.type[course.type], m = R.m, cO = course.cagO || 0, cD = course.cagD || 0, T = R.masse * (1 + REG.hausseCagnotte * Math.min(1, (cO + cD) / 75e6));
   const chevaux = course.chevaux.filter(c => !c.np && c.pmu > 1).map(c => ({ ...c, journal: c.journal > 1 ? c.journal : c.pmu })), n = chevaux.length;
   if (n < m + 3) return null;
   const st = stade === 'm' ? 'm' : 'r', passe = course.disc === 'trot' && !course.monte && !course.sansPasse && chevaux.every(c => c.niveau != null);
