@@ -86,6 +86,8 @@ Le premier nombre est la part de l'ordre, le second celle du désordre. Sans cet
 
 GitHub ne lance presque aucun des départs programmés : le matin du 28 décembre 2026, aucun des 21 départs prévus n'a eu lieu. Chaque passage lance donc lui-même le suivant, jour et nuit, toutes les 30 minutes environ.
 
+Si la LONAB ne répond pas, le robot prend la course principale du programme et déduit le pari du jour de la semaine. Le site le signale.
+
 ### Réglage conseillé : la pause
 
 Sans ce réglage, une machine de GitHub reste occupée à attendre entre deux passages, jour et nuit. C'est gratuit, mais les conditions de GitHub demandent de ne pas charger ses machines pour rien : à la longue, il pourrait bloquer le robot. Avec ce réglage, GitHub attend sans occuper de machine.
@@ -96,8 +98,6 @@ Sans ce réglage, une machine de GitHub reste occupée à attendre entre deux pa
 ### Arrêter le robot
 
 Onglet **Actions**, puis **Robot** à gauche, puis le bouton **...** à droite, puis **Disable workflow**. Pour le remettre en marche : **Enable workflow**, puis **Run workflow**.
-
-Si la LONAB ne répond pas, le robot prend la course principale du programme et déduit le pari du jour de la semaine. Le site le signale.
 
 ## En cas de problème
 
