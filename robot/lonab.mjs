@@ -30,11 +30,11 @@ export async function resultat(jour) { const t = await document('/resultats-gain
 /* ---------- lecture du journal ---------- */
 export function lireJournal(texte, jour) {
   const t = sansAccent(texte).replace(/[“”«»]/g, '"').replace(/[’‘]/g, "'"), [a, m, j] = jour.split('-').map(Number); let type = null, fin = 0;
-  for (const x of t.matchAll(/"\s*(4\s*\+\s*1|QUARTE|TIERCE)\s*"\s*DU\s+[A-Z]+\s+(\d{1,2})(?:ER)?\s+([A-Z]+)\s+(\d{4})/g)) if (+x[2] === j && MOIS.indexOf(x[3]) + 1 === m && +x[4] === a) { type = TYPES[x[1].replace(/\s/g, '')]; fin = x.index + x[0].length; break; }
+  for (const x of t.matchAll(/"\s*(4\s*\+\s*1|QUARTE|TIERCE)\s*"\s*(?:SPECIAL\s+)?DU\s+[A-Z]+\s+(\d{1,2})(?:ER)?\s+([A-Z]+)\s+(\d{4})/g)) if (+x[2] === j && MOIS.indexOf(x[3]) + 1 === m && +x[4] === a) { type = TYPES[x[1].replace(/\s/g, '')]; fin = x.index + x[0].length; break; }
   const n = t.match(/(\d{1,2})\s+CONCURRENTS/), c = t.match(/CONCURRENTS[^\n]*?(\d{1,2})\s*(?:ERE|EME|E)\s+COURSE/i); if (!type || !n) return null;
   const tete = t.slice(fin, fin + 2500), nom = tete.match(/-\s*((?:GRAND )?PRIX [A-Z0-9' .()-]+?|CRITERIUM [A-Z0-9' .()-]+?)(?:\s+-\s+(?:ATTELE|MONTE|PLAT|HAIES?|STEEPLE|CROSS)|\s{2,}|\n)/), h = t.match(/ARRET DES JEUX EST FIXE\s*:\s*(\d{1,2})\s*H\s*(\d{2})/i);
   const lignes = t.split('\n').map(l => [...l.matchAll(/(\d+)\/1\b|N\.\s?P\.?/g)].map(x => x[1] ? +x[1] : null)).filter(l => l.length >= 10).map(l => l.slice(-n[1])).filter(l => l.length === +n[1]);
-  return { type, partants: +n[1], C: c ? +c[1] : null, nom: nom ? nom[1].trim() : '', entete: tete.slice(0, 1200), arret: h ? `${h[1].padStart(2, '0')}:${h[2]}` : null, journaux: lignes.slice(0, 2) };
+  return { type, partants: +n[1], C: c ? +c[1] : null, nom: nom ? nom[1].trim() : '', entete: tete.slice(0, 1200), arret: h ? `${h[1].padStart(2, '0')}:${h[2]}` : null, journaux: lignes.slice(0, 2), classement: lireClassement(texte, +n[1]) };
 }
 
 // Ce que le journal conseille à ses lecteurs : favoris, secondes chances, outsiders, gros outsiders, listes de la presse. Le public de la LONAB joue avec cette page sous les yeux.

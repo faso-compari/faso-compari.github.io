@@ -21,7 +21,8 @@ export function lireProgramme(j) {
 const prix = x => x && x.rapport > 1 ? x.rapport : null;
 export function lirePartants(j) {
   return (j?.participants || []).map(p => ({
-    num: p.numPmu, nom: p.nom || '', driver: p.driver || '', musique: p.musique || '', np: p.statut !== 'PARTANT', cote: prix(p.dernierRapportDirect) || prix(p.dernierRapportReference),
+    num: p.numPmu, nom: p.nom || '', driver: p.driver || '', musique: p.musique || '', np: p.statut !== 'PARTANT', cote: prix(p.dernierRapportDirect) || prix(p.dernierRapportReference), ref: prix(p.dernierRapportReference), // ref : cote de 30 minutes avant le départ, celle que suit le public de la LONAB
+   
     place: p.ordreArrivee || null, courses: p.nombreCourses ?? null, victoires: p.nombreVictoires ?? null, deferre: p.deferre || '', avis: p.avisEntraineur || ''
   })).sort((a, b) => a.num - b.num);
 }

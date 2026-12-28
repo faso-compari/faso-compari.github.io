@@ -28,7 +28,14 @@ Des avis de la presse.                                   PARIS-VINCENNES - PRIX 
                                                          ARRIVEE DU "4+1" DU MERCREDI 6 JANVIER 2027 : 1 - 2 - 3 - 4 - 5 NPO : 0 NP : 0
 01 ALPHA TEST   22/1 25/1      ${ligne([24, 8, 16, 40, 11, 5, 55, 14, 28, 9, 70, 19, 7, 36, 25, 45])}
                                ${ligne([21, 7, 14, 44, 10, 4, 60, 12, 30, 8, 75, 17, 6, 38, 27, 50])}
+PARIS TURF                     13 - 6 - 2 - 10 - 5 - 8 - 1 - 3 - 12
+LE PARISIEN                    6 - 13 - 5 - 2 - 8 - 10 - 12 - 1 - 7
+FORME : 6 - 13 - 2 - 8 - 5                FAVORIS : 6 - 13 - 2 - 10 - 5 - 8 - 12
+                               SECONDES CHANCES              OUTSIDERS                     GROS OUTSIDERS
+                               3 - CHARLIE TEST              9 - INDIA TEST                4 - DELTA TEST
+                               1 - ALPHA TEST                15 - OSCAR TEST               7 - GOLF TEST
                  ARRET DES JEUX EST FIXE : 14h 05mn
+                                                             14 - NOVEMBER TEST            11 - KILO TEST
 HORAIRES         DEPART DE LA COURSE : 14h 15mn`;
 export const FEUILLE = `''4+1'' DU VENDREDI          08/01/2027
   ARR : 6 - 13 - 5 - 2 - 12 NPO : 0 NP:00

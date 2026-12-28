@@ -11,6 +11,7 @@
 <h1 id="titre">Course du jour</h1>
 <p id="resume">Chargement de la course...</p>
 <div class="etat"><span id="horloge"></span><span id="fraicheur"></span><a href="#modifier" id="versCotes">Saisir mes propres cotes</a></div>
+<p id="difficulte" hidden></p>
 <div class="jeu">
 <form id="formMise" autocomplete="off">
 <div><label for="montant">Combien veux-tu miser ?</label><div class="montant"><input id="montant" type="number" inputmode="numeric" min="200" max="10000" step="100" value="1500"><span>F CFA</span></div>
@@ -18,6 +19,7 @@
 <fieldset><legend>Ton but</legend><div class="buts">
 <label><input type="radio" name="but" value="mise" id="but-mise" checked><span>Récupérer ma mise<small>La meilleure chance de toucher au moins ce que tu mises.</small></span></label>
 <label><input type="radio" name="but" value="souvent" id="but-souvent"><span>Toucher souvent<small>Plus de petits gains, souvent inférieurs à la mise.</small></span></label>
+<label><input type="radio" name="but" value="perdre" id="but-perdre"><span>Perdre le moins<small>Le meilleur retour moyen, mais on touche moins souvent.</small></span></label>
 <label><input type="radio" name="but" value="gros" id="but-gros"><span>Viser gros<small>Rarement gagnant, mais au moins dix fois la mise.</small></span></label>
 </div></fieldset></form>
 <div><div class="bon" id="bon" aria-live="polite"><p>Calcul en cours...</p></div><div class="autres" id="autres"></div></div>
@@ -42,19 +44,19 @@
 <div class="scroll"><table><thead><tr><th scope="col">Cheval</th><th scope="col">Cote PMU</th><th scope="col">Cote journal</th><th scope="col" id="thTop">Dans les 5</th><th scope="col">Jeu du public</th></tr></thead><tbody id="chevaux"></tbody></table></div>
 <details id="modifier" style="margin-top:18px"><summary>Changer les cotes moi-même</summary>
 <div class="regl"><div style="grid-column:1/-1"><label for="pmu">Cotes PMU, dans l'ordre des numéros</label><textarea id="pmu" inputmode="decimal"></textarea><p class="hint">Séparées par des espaces. NP pour un non-partant.</p></div>
-<div style="grid-column:1/-1"><label for="journal">Cotes du journal LONAB</label><textarea id="journal"></textarea><p class="hint">Une ligne Paris Turf, une ligne Tiercé Magazine. Elles servent à deviner ce que joue le public.</p></div>
+<div style="grid-column:1/-1"><label for="journal">Cotes du journal LONAB</label><textarea id="journal"></textarea><p class="hint">Une ligne Paris Turf, une ligne Tiercé Magazine. Elles servent aux chances d'arrivée et à deviner ce que joue le public.</p></div>
 <div><label for="type">Pari du jour</label><select id="type"><option>4+1</option><option>Quarté</option><option>Tiercé</option></select></div>
 <div><label for="disc">Discipline</label><select id="disc"><option value="trot">Trot</option><option value="plat">Plat</option><option value="obstacle">Obstacle</option></select></div>
 <div><label for="cagO">Cagnotte ordre (millions F)</label><input id="cagO" type="number" min="0" value="0"></div>
 <div><label for="cagD">Cagnotte désordre (millions F)</label><input id="cagD" type="number" min="0" value="0"></div></div>
 <p class="err" id="err" role="status"></p><button type="button" id="remettre">Revenir aux cotes du site</button></details></div></section>
 
-<section class="band tint"><div class="in"><h2>Le bilan du site, gains et pertes</h2><h3 style="margin-top:22px">Rejoué sur toute l'année 2026</h3><p style="margin-top:6px">346 courses de la LONAB, avec les cotes du PMU 30 minutes avant le départ et les vrais gains publiés.</p><div class="scroll" id="passe" style="margin-top:10px"></div><h3 style="margin-top:34px">Jour après jour</h3><p style="margin-top:6px">Chaque jour, le robot fige avant l'arrêt des jeux trois propositions à 1 500 F, puis note ce qu'elles ont rendu. Rien n'est retiré après coup.</p><div class="scroll" id="bilan" style="margin-top:14px"></div></div></section>
+<section class="band tint"><div class="in"><h2>Le bilan du site, gains et pertes</h2><h3 style="margin-top:22px">Rejoué sur toute l'année 2026</h3><p style="margin-top:6px">346 courses de la LONAB, avec les cotes du PMU 30 minutes avant le départ et les vrais gains publiés. Chaque course est jouée avec des réglages appris sur d'autres courses.</p><div class="scroll" id="passe" style="margin-top:10px"></div><h3 style="margin-top:34px">Jour après jour</h3><p style="margin-top:6px">Chaque jour, le robot fige avant l'arrêt des jeux quatre propositions à 1 500 F, puis note ce qu'elles ont rendu. Rien n'est retiré après coup.</p><div class="scroll" id="bilan" style="margin-top:14px"></div></div></section>
 
 <section class="band"><div class="in"><h2>Avant de miser</h2><div class="g3">
-<div><h3>Jouer coûte de l'argent</h3><p>La LONAB reverse environ 55 F pour 100 F joués. En 2026, les propositions de ce site n'ont pas fait mieux : 51 à 64 F pour 100 F. Sur la durée, tu perds presque la moitié de tes mises.</p></div>
-<div><h3>Ce que fait le calcul</h3><ul><li>Il transforme les cotes en chances d'arrivée, apprises sur deux ans de courses françaises.</li><li>Au trot, il ajoute le niveau du cheval, son driver, ses fautes et son repos.</li><li>Il estime ce que joue le public burkinabè, d'après 275 courses de 2026, pour prévoir les gains.</li><li>Sur 2 800 courses passées, les chances annoncées et observées se tiennent à 3 points près.</li></ul></div>
-<div><h3>Ce qu'il ne sait pas</h3><ul><li>Il ne bat pas le joueur moyen. Il montre surtout quels jeux coûtent le plus cher.</li><li>Sur une course donnée, le vrai gain va le plus souvent de la moitié au double du gain prévu.</li><li>Les cotes du matin sont fragiles. Reviens 15 minutes avant l'arrêt des jeux.</li></ul></div>
+<div><h3>Jouer coûte de l'argent</h3><p>La LONAB reverse environ 55 F pour 100 F joués. Rejouées sur 2026, les propositions de ce site auraient rendu 54 à 84 F pour 100 F selon le but choisi. Toutes perdent de l'argent sur la durée.</p></div>
+<div><h3>Ce que fait le calcul</h3><ul><li>Il transforme les cotes en chances d'arrivée, apprises sur deux ans de courses françaises.</li><li>Au trot, il ajoute le niveau du cheval, son driver, ses fautes et son repos.</li><li>Il estime ce que joue le public burkinabè, d'après 270 courses de 2026. Ce public suit beaucoup les listes de la presse : le calcul cherche les couplés qu'il oublie.</li><li>Sur 2 800 courses passées, les chances annoncées et observées se tiennent à 3 points près.</li></ul></div>
+<div><h3>Ce qu'il ne sait pas</h3><ul><li>Il ne sait pas mieux que les cotes quels chevaux vont arriver. Il choisit des jeux qui paient mieux quand ils touchent.</li><li>Sur une course donnée, le vrai gain va le plus souvent de la moitié au double du gain prévu.</li><li>Les cotes du matin sont fragiles. Reviens 15 minutes avant l'arrêt des jeux.</li></ul></div>
 <div><h3>Fixe ta limite</h3><p>Décide de ta mise avant de regarder la course et ne la change plus. N'essaie jamais de te refaire. Le jeu est interdit aux moins de 18 ans.</p></div>
 </div></div></section>
 </main>

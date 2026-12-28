@@ -5,7 +5,7 @@ const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[
 const nf = (x, d = 0) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }), F = x => nf(Math.round(x / 100) * 100) + '\u00a0F', pc = x => (x > 0 && x < .0095 ? nf(100 * x, 1) : nf(100 * x)) + '\u00a0%', un = p => p > 0 ? '1 sur ' + nf(Math.max(1, Math.round(1 / p))) : 'jamais';
 const JEUX = { gagnant: 'Couplé gagnant', place: 'Couplé placé', tickets: 'Tickets simples', champ: 'Champ réduit', champ2: 'Champ à 2X', total: 'Champ total', combinaison: 'Combinaison' };
 const CLE = 'grille-du-jour', MAXI = 10000, PUCES = [500, 1000, 1500, 2500, 5000];
-let jour = null, bilan = [], etat = null, c = null, manuel = false, onglet = 'gagnant', dernier = '';
+let jour = null, bilan = [], etat = null, c = null, manuel = false, onglet = 'gagnant', dernier = '', journalSaisi = false;
 
 /* ---------- données ---------- */
 async function lire(nom, defaut) { try { const r = await fetch(`data/${nom}.json`, { cache: 'no-cache' }); return r.ok ? await r.json() : defaut; } catch (e) { return defaut; } }
@@ -21,7 +21,7 @@ function courseActive() {
   const pm = nombres($('pmu').value), lj = $('journal').value.split('\n').map(nombres).filter(x => x.length), jo = lj.length === 2 && lj[0].length === lj[1].length ? lj[0].map((x, i) => x && lj[1][i] ? Math.sqrt(x * lj[1][i]) : null) : lj.flat();
   let err = ''; if (!pm.length) err = 'Colle au moins les cotes PMU.'; else if (jo.length && jo.length !== pm.length) err = `${pm.length} cotes PMU pour ${jo.length} cotes du journal : il en faut le même nombre.`; else if (pm.length > 20) err = `${pm.length} cotes lues : 20 partants au maximum.`;
   if (err) return { err };
-  const base = jour && jour.course.chevaux.length === pm.length ? jour.course.chevaux : [], co = { ...(jour ? jour.course : {}), type: $('type').value, disc: $('disc').value, cagO: Math.max(0, +$('cagO').value || 0) * 1e6, cagD: Math.max(0, +$('cagD').value || 0) * 1e6, chevaux: pm.map((x, i) => ({ ...(base[i] || {}), num: i + 1, pmu: x, np: !x, journal: jo[i] || x })) };
+  const base = jour && jour.course.chevaux.length === pm.length ? jour.course.chevaux : [], co = { ...(jour ? jour.course : {}), type: $('type').value, disc: $('disc').value, cagO: Math.max(0, +$('cagO').value || 0) * 1e6, cagD: Math.max(0, +$('cagD').value || 0) * 1e6, origine: 'main', journaux: jo.length && (journalSaisi || jour?.course.journaux) ? [jo] : null, chevaux: pm.map((x, i) => ({ ...(base[i] || {}), num: i + 1, pmu: x, np: !x, journal: jo[i] || x })) };
   const reste = (depart() - Date.now()) / 6e4; return { co, stade: reste > 0 && reste < 1440 ? stadeSelon(reste) : 'm' };
 }
 
@@ -51,6 +51,14 @@ function temps() {
   $('horloge').innerHTML = passee && !jour.arrivee ? `<b>Course du ${jour.course.date.split('-').reverse().join('/')}</b>` : r > 0 ? min < 2880 ? `Arrêt des jeux dans <b>${h ? h + ' h ' + String(min % 60).padStart(2, '0') : min + ' min'}</b>` : '' : jour.arrivee ? `Arrivée : <b>${esc(jour.arrivee.join(' - '))}</b>` : '<b>Jeux arrêtés pour cette course</b>';
   $('fraicheur').textContent = manuel ? 'Cotes saisies par toi' : passee ? 'La course du jour paraîtra au prochain passage du robot' : (jour.course.origine === 'journal' ? 'Cotes du journal, en attendant celles du PMU' : `Cotes de ${hh(d)}`) + (r > 45 * 6e4 ? ', provisoires : reviens 15 minutes avant l\'arrêt' : '') + (jour.course.typeSur === false ? '. Pari déduit du jour, à vérifier dans le journal' : '')
     + (silence > 75 ? `. Attention : le robot n'est pas passé depuis ${silence < 120 ? silence + ' minutes' : Math.floor(silence / 60) + ' heures'}${passee ? '' : ', vérifie les cotes et saisis-les plus bas'}` : '');
+}
+// La course est-elle facile ou difficile ? Même calcul chaque jour : la chance de toucher un gain avec 1 500 F. Seuils et résultats réels : 346 courses de 2026.
+const DIFFICULTE = [[.33, 'Course difficile', 33], [.47, 'Course moyenne', 37], [2, 'Course favorable', 56]], MOYENNE = 40;
+const pertes = x => [[4, 5], [3, 4], [2, 3], [3, 5], [1, 2], [2, 5], [1, 3]].reduce((a, b) => Math.abs(b[0] / b[1] - x) < Math.abs(a[0] / a[1] - x) ? b : a);
+function difficulte() {
+  const p = proposer(c, 1500, 'souvent'), e = $('difficulte'); e.hidden = !p; if (!p) return; const x = p.choix.pGain, [, nom, touche] = DIFFICULTE.find(d => x < d[0]), [a, b] = pertes(1 - x);
+  e.innerHTML = `<b>${nom}.</b> Avec 1 500\u00a0F, ${pc(x)} de chances de toucher un gain, même petit. La moyenne de 2026 est de ${MOYENNE}\u00a0%. Attends-toi à perdre environ ${a} fois sur ${b}. `
+    + (touche === 33 ? 'Mise peu, ou garde ton argent pour une autre course.' : touche === 56 ? 'On gagne plus souvent un jour comme celui-ci, mais moins gros : à la longue, on perd autant.' : '');
 }
 const budget = () => Math.min(MAXI, Math.floor(+$('montant').value || 0)), but = () => document.querySelector('[name=but]:checked').value;
 function carte(e, p) { // e : { blocs, mise, pGain, pMise, median, retour, reste } ; p : la recherche d'où vient la proposition, ou null si la ligne est choisie à la main
@@ -96,19 +104,19 @@ function chevaux() {
 }
 function leBilan() {
   if (!bilan.length) { $('bilan').innerHTML = '<p>Le bilan commence avec la première course suivie par le robot.</p>'; return; }
-  const but = { mise: 'Récupérer', souvent: 'Souvent', gros: 'Gros' }, K = Object.keys(but), tot = k => bilan.reduce((t, x) => { const p = x.plans.find(y => y.but === k); return p ? [t[0] + p.mise, t[1] + p.rendu] : t; }, [0, 0]);
-  $('bilan').innerHTML = `<table><thead><tr><th scope="col">Course</th><th scope="col">Arrivée</th>${K.map(k => `<th scope="col">${but[k]}</th>`).join('')}</tr></thead><tbody><tr><td class="nom"><b>Total de ${bilan.length} course${bilan.length > 1 ? 's' : ''}</b></td><td></td>${K.map(k => { const [a, b] = tot(k); return `<td><b class="${b < a ? 'sur' : 'sous'}">${nf(b)} sur ${nf(a)}</b></td>`; }).join('')}</tr>${[...bilan].reverse().slice(0, 30).map(x => `<tr><td>${esc(x.date.split('-').reverse().slice(0, 2).join('/'))} ${esc(x.nom)}</td><td>${esc(x.arrivee.join('-'))}</td>${K.map(k => { const p = x.plans.find(y => y.but === k); return `<td>${p ? nf(p.rendu) + (x.source === 'LONAB' ? '' : '*') : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table><p class="hint">En francs, pour 1 500 F au plus par proposition. L'étoile signale un gain estimé, en attendant la feuille officielle de la LONAB.</p>`;
+  const but = { perdre: 'Perdre moins', mise: 'Récupérer', souvent: 'Souvent', gros: 'Gros' }, K = Object.keys(but), tot = k => bilan.reduce((t, x) => { const p = x.plans.find(y => y.but === k); return p ? [t[0] + p.mise, t[1] + p.rendu] : t; }, [0, 0]);
+  $('bilan').innerHTML = `<table><thead><tr><th scope="col">Course</th><th scope="col">Arrivée</th>${K.map(k => `<th scope="col">${but[k]}</th>`).join('')}</tr></thead><tbody><tr><td class="nom"><b>Total de ${bilan.length} course${bilan.length > 1 ? 's' : ''}</b></td><td></td>${K.map(k => { const [a, b] = tot(k); return a ? `<td><b class="${b < a ? 'sur' : 'sous'}">${nf(b)} sur ${nf(a)}</b></td>` : '<td></td>'; }).join('')}</tr>${[...bilan].reverse().slice(0, 30).map(x => `<tr><td>${esc(x.date.split('-').reverse().slice(0, 2).join('/'))} ${esc(x.nom)}</td><td>${esc(x.arrivee.join('-'))}</td>${K.map(k => { const p = x.plans.find(y => y.but === k); return `<td>${p ? nf(p.rendu) + (x.source === 'LONAB' ? '' : '*') : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table><p class="hint">En francs, pour 1 500 F au plus par proposition. L'étoile signale un gain estimé, en attendant la feuille officielle de la LONAB.</p>`;
 }
 function lePasse(p) { // l'année rejouée : mêmes calculs, vrais gains
   if (!p) return; const L = p.lignes.map(x => ({ ...x, r: 100 * x.rendu / x.mise })), chance = L.find(x => x.r - x.sansPlusGros > 20);
-  $('passe').innerHTML = `<table><thead><tr><th scope="col">Jeu</th><th scope="col">Misé</th><th scope="col">Rendu</th><th scope="col">Pour 100\u00a0F joués</th></tr></thead><tbody>${L.map((x, i) => `${i === 0 || i === 3 ? `<tr><td colspan="4" class="hint">${i ? 'Un seul jeu, 1 800 F au plus par course' : 'Les trois propositions du site, 1 500 F au plus par course'}</td></tr>` : ''}<tr><td>${esc(x.nom)}</td><td>${nf(x.mise)}\u00a0F</td><td>${nf(x.rendu)}\u00a0F</td><td><b class="${x.r < 100 ? 'sur' : 'sous'}">${nf(x.r)}\u00a0F</b> <span class="hint">± ${nf(x.marge)}</span></td></tr>`).join('')}</tbody></table>${chance ? `<p class="hint">${esc(chance.nom)} : un seul gain exceptionnel fait ce résultat. Sans lui, ${nf(chance.sansPlusGros)}\u00a0F pour 100\u00a0F.</p>` : ''}`;
+  $('passe').innerHTML = `<table><thead><tr><th scope="col">Jeu</th><th scope="col">Misé</th><th scope="col">Rendu</th><th scope="col">Pour 100\u00a0F joués</th></tr></thead><tbody>${L.map((x, i) => `${i === 0 || i === p.propositions ? `<tr><td colspan="4" class="hint">${i ? 'Un seul jeu, 1 800 F au plus par course' : 'Les quatre propositions du site, 1 500 F au plus par course'}</td></tr>` : ''}<tr><td>${esc(x.nom)}</td><td>${nf(x.mise)}\u00a0F</td><td>${nf(x.rendu)}\u00a0F</td><td><b class="${x.r < 100 ? 'sur' : 'sous'}">${nf(x.r)}\u00a0F</b> <span class="hint">± ${nf(x.marge)}</span></td></tr>`).join('')}</tbody></table>${chance ? `<p class="hint">${esc(chance.nom)} : un seul gain exceptionnel fait ce résultat. Sans lui, ${nf(chance.sansPlusGros)}\u00a0F pour 100\u00a0F.</p>` : ''}`;
 }
 function sources() { const h = x => x ? new Date(x).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' GMT' : ''; $('sources').textContent = etat ? `Dernier passage du robot : ${h(etat.passage)}. ` + etat.sources.map(s => `${s.nom} : ${s.ok ? 'reçu' : 'indisponible'}${s.detail ? ' (' + s.detail + ')' : ''}`).join('. ') + '.' : ''; }
 
 function tout() {
   const a = courseActive(); $('err').textContent = a.err || ''; if (a.err) return; const k = calculer(a.co, a.stade);
   if (!k) { $('bon').innerHTML = '<p>Pas assez de cotes pour calculer. Reviens plus tard ou saisis-les plus bas.</p>'; return; }
-  c = k; fav = favoris(); entete(); bon(); chevaux(); setTimeout(() => { jeux(); grille(); }, 20);
+  c = k; fav = favoris(); entete(); difficulte(); bon(); chevaux(); setTimeout(() => { jeux(); grille(); }, 20);
 }
 /* ---------- mémoire de l'appareil et événements ---------- */
 const REGL = ['montant', 'nb', 'nch', 'tX', 'style', 'regles'], garder = () => { try { localStorage.setItem(CLE, JSON.stringify({ but: document.querySelector('[name=but]:checked').value, v: REGL.map(i => $(i).type === 'checkbox' ? $(i).checked : $(i).value) })); } catch (e) {} };
@@ -118,7 +126,8 @@ const plusTard = (f, ms) => { let t; return () => { clearTimeout(t); t = setTime
 $('formMise').addEventListener('submit', e => e.preventDefault()); $('formMise').addEventListener('input', () => { garder(); refaireBon(); });
 ['nb', 'nch', 'tX', 'style', 'regles'].forEach(i => $(i).addEventListener('input', () => { garder(); refaireGrille(); })); ['pmu', 'journal', 'type', 'disc', 'cagO', 'cagD'].forEach(i => $(i).addEventListener('input', () => { manuel = true; refaireTout(); }));
 $('versCotes').onclick = () => { $('modifier').open = true; };
-$('remettre').onclick = () => { manuel = false; remplirChamps(); tout(); };
+$('journal').addEventListener('input', () => { journalSaisi = true; });
+$('remettre').onclick = () => { manuel = journalSaisi = false; remplirChamps(); tout(); };
 async function charger() {
   const [j, b, e] = await Promise.all([lire('jour', null), lire('bilan', []), lire('etat', null)]); bilan = b; etat = e; leBilan(); sources(); if (!j) { if (!jour) $('bon').innerHTML = '<p>La course du jour n\'est pas encore publiée. Tu peux saisir les cotes toi-même plus bas.</p>'; return; }
   const neuf = !jour || j.genere !== jour.genere; jour = j; if (neuf && !manuel) { remplirChamps(); tout(); } else temps();

@@ -1,79 +1,98 @@
 {
  "annee": 2026,
  "courses": 346,
- "note": "Propositions à 1 500 F, puis chaque jeu pour 1 800 F au plus. Cotes du PMU 30 minutes avant le départ, vrais gains de la LONAB.",
+ "propositions": 4,
+ "note": "Propositions à 1 500 F, puis chaque jeu pour 1 800 F au plus. Cotes du PMU 30 minutes avant le départ, vrais gains de la LONAB. Réglages appris sur une moitié des courses et essayés sur l'autre, moyenne de deux découpages.",
  "lignes": [
+  {
+   "nom": "Perdre le moins",
+   "courses": 346,
+   "mise": 519000,
+   "rendu": 417500,
+   "marge": 15,
+   "touche": 23,
+   "sansPlusGros": 73
+  },
   {
    "nom": "Récupérer ma mise",
    "courses": 346,
-   "mise": 478000,
-   "rendu": 260000,
+   "mise": 464300,
+   "rendu": 276000,
    "marge": 5,
-   "sansPlusGros": 53
+   "touche": 36,
+   "sansPlusGros": 58
   },
   {
    "nom": "Toucher souvent",
    "courses": 346,
    "mise": 519000,
-   "rendu": 265500,
+   "rendu": 279800,
    "marge": 4,
-   "sansPlusGros": 50
+   "touche": 40,
+   "sansPlusGros": 53
   },
   {
    "nom": "Viser gros",
    "courses": 346,
-   "mise": 500200,
-   "rendu": 320500,
-   "marge": 14,
-   "sansPlusGros": 57
+   "mise": 513100,
+   "rendu": 431000,
+   "marge": 18,
+   "touche": 12,
+   "sansPlusGros": 77
   },
   {
    "nom": "Couplé gagnant",
    "courses": 346,
    "mise": 519000,
-   "rendu": 344000,
+   "rendu": 374800,
    "marge": 9,
-   "sansPlusGros": 63
+   "touche": 20,
+   "sansPlusGros": 69
   },
   {
    "nom": "Couplé placé",
    "courses": 346,
    "mise": 519000,
-   "rendu": 265500,
+   "rendu": 279800,
    "marge": 4,
-   "sansPlusGros": 50
+   "touche": 40,
+   "sansPlusGros": 53
   },
   {
    "nom": "Tickets simples",
    "courses": 346,
    "mise": 585800,
-   "rendu": 488500,
-   "marge": 50,
-   "sansPlusGros": 33
+   "rendu": 575300,
+   "marge": 51,
+   "touche": 14,
+   "sansPlusGros": 48
   },
   {
    "nom": "Champ réduit",
    "courses": 346,
    "mise": 585800,
-   "rendu": 172000,
-   "marge": 8,
-   "sansPlusGros": 23
+   "rendu": 262000,
+   "marge": 15,
+   "touche": 16,
+   "sansPlusGros": 32
   },
   {
    "nom": "Combinaison",
    "courses": 346,
    "mise": 465000,
-   "rendu": 125000,
-   "marge": 7,
-   "sansPlusGros": 22
+   "rendu": 158500,
+   "marge": 12,
+   "touche": 9,
+   "sansPlusGros": 25
   },
   {
    "nom": "Champ à 2X",
    "courses": 346,
    "mise": 511800,
-   "rendu": 114500,
-   "marge": 7,
-   "sansPlusGros": 18
+   "rendu": 138500,
+   "marge": 10,
+   "touche": 6,
+   "sansPlusGros": 20
   }
  ]
 }

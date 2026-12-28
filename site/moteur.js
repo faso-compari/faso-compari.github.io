@@ -3,7 +3,7 @@
 
 export const REG = {
   // Chance de chaque cheval à chaque place selon sa cote : [puissance, correction au-delà de 40/1, correction sous 5/1].
-  // r = cotes relevées 30 minutes avant le départ, m = 10 à 15 minutes avant. Appris sur deux ans de courses françaises.
+  // r = cotes relevées 30 minutes avant le départ (elles bougent très peu jusqu'à l'arrêt des jeux), m = dans les dernières minutes. Appris sur deux ans de courses françaises.
   courbe: {
     trot: { r: [[1.337, -0.656, -0.796], [1.046, -0.651, -1.01], [0.733, -0.837, -0.973], [0.556, -0.933, -1.308], [0.369, -0.834, -1.138]],
       m: [[1.239, -0.635, -0.403], [0.942, -0.838, -0.732], [0.626, -0.961, -0.753], [0.435, -1.007, -1.039], [0.251, -0.942, -0.978]] },
@@ -28,14 +28,22 @@ export const REG = {
     'Tiercé': { m: 3, prix: 200, masse: 112e6, semaine: {}, parTicket: 110, ratio: 5,  pMin: .006,  partOrdre: .2,  commun: 1, masseCouple: 24e6 }
   },
   couplesSemaine: { 0: 44e6, 1: 36e6, 2: 41e6, 3: 37e6, 4: 39e6, 5: 47e6, 6: 24e6 },
-  couple: { prix: 500, mini: 500, gagnant: { puissance: 1.05, parTicket: 772 }, place: { puissance: .835, parTicket: 380 } },
-  public: [.35, .75],        // poids de la cote du journal et de la cote PMU dans le jeu du public
-  publicNumero: .02,         // les petits numéros sont plus joués que leurs cotes ne le justifient
-  publicOrdre: 1,
+  couple: { prix: 500, mini: 500 },
+  // Le jeu du public de la LONAB, mesuré sur 270 courses de 2026 (cotes, journal et nombre de gagnants). Il suit la cote PMU de 30 minutes avant le départ,
+  // un peu la cote du journal, beaucoup les listes de la presse imprimées dans le journal, et il joue trop les « secondes chances ».
+  // poids : [cote PMU, courbure autour de 12/1, cote du journal, numéro, presse, seconde chance]. presse = avec le journal du jour, cotes = sans lui.
+  public: {
+    principal: { presse: { poids: [.645, 0, .212, .114, .536, 0] }, cotes: { poids: [1.029, 0, 0, .195, 0, 0] } },
+    gagnant: { presse: { poids: [.684, -.338, .119, 0, .761, .218], parTicket: 739 }, cotes: { poids: [1.038, -.326, 0, 0, 0, 0], parTicket: 746 } },
+    place: { presse: { poids: [.567, -.193, 0, 0, .877, .222], parTicket: 395 }, cotes: { poids: [.844, -.154, 0, 0, 0, 0], parTicket: 398 } }
+  },
+  paires: [-.06, .07],       // correction des paires, mesurée sur les mêmes 270 courses
+  journalChance: .13,        // la cote du journal ajoute un peu à la cote PMU pour prévoir l'arrivée (270 courses de 2026) ; la presse, rien de mesurable
+  perdre: 1,                 // « Perdre le moins » : poids du retour moyen face à la chance de toucher
   hausseCagnotte: .33,       // une cagnotte de 100 millions fait monter les mises de 39 % (seize jours de 2026)
   report: .08,               // quand personne ne trouve l'ordre, le désordre reçoit 8 % de la masse et 32 % sont reportés
-  bruit: Math.exp(.125),     // le jeu réel s'écarte du jeu prévu, ce qui augmente un peu le gain moyen
-  bruitCouple: 1.07,
+  bruit: Math.exp(.43 ** 2 / 2), // le jeu réel s'écarte du jeu prévu, ce qui augmente un peu le gain moyen
+  bruitCouple: .95,          // calage : sur 346 courses, les couplés rendent un peu moins que le calcul brut (partants retirés tard, choix trop optimistes)
   poids: { frequence: 1, mixte: .6, valeur: .15 }
 };
 
@@ -67,6 +75,11 @@ export function partageQT(T, cO, cD, No, Nd, k) {
   return Math.max(500, fl500(d));
 }
 const payeCouple = (M, part, N) => Math.max(REG.couple.mini, pr500(part * M / Math.max(N, 1)));
+// Part de chaque cheval dans le jeu du public (somme 1). ref : cote PMU de 30 minutes avant le départ, si le robot l'a lue
+function partsPublic(chevaux, jeu) {
+  const { poids: p, parTicket } = REG.public[jeu][chevaux.some(c => c.presse > 0) ? 'presse' : 'cotes'], v = chevaux.map(c => { const l = Math.log(c.ref > 1 ? c.ref : c.pmu); return Math.exp(-p[0] * l - p[1] * (l - Math.log(12)) ** 2 / 2 - p[2] * Math.log(c.journal) - p[3] * c.num / 10 + p[4] * (c.presse || 0) + p[5] * (c.rang === 'seconde' ? 1 : 0)); }), t = somme(v), u = v.map(x => x / t);
+  return { v: u, z: (1 - somme(u.map(x => x * x))) / 2, parTicket };
+}
 
 /* ---------- chances d'arrivée ---------- */
 
@@ -79,13 +92,13 @@ export function calculer(course, stade = 'm') {
   const st = stade === 'm' ? 'm' : 'r', passe = course.disc === 'trot' && !course.monte && !course.sansPasse && chevaux.every(c => c.niveau != null);
   const B = passe ? REG.courbePasse[st].courbe : REG.courbe[course.disc][st], H = passe && REG.courbePasse[st].passe;
   let L = chevaux.map(c => Math.log(c.pmu)); if (stade === 'a') { const moy = somme(L) / n; L = L.map(x => moy + REG.matin * (x - moy)); }
-  const niv = passe ? somme(chevaux.map(c => c.niveau)) / n : 0, w = [];
+  const niv = passe ? somme(chevaux.map(c => c.niveau)) / n : 0, w = [], kj = course.journaux && course.journaux.length && course.origine !== 'journal' ? REG.journalChance : 0;
   for (let k = 0; k < 5; k++) {
     const u = chevaux.map((c, i) => -B[k][0] * L[i] + B[k][1] * Math.max(0, L[i] - Math.log(40)) + B[k][2] * Math.max(0, Math.log(5) - L[i])
-      + (H ? H[k][0] * c.faute + H[k][1] * (c.niveau - niv) + H[k][2] * c.driver + H[k][3] * (c.repos ? 1 : 0) : 0));
+      + (H ? H[k][0] * c.faute + H[k][1] * (c.niveau - niv) + H[k][2] * c.driver + H[k][3] * (c.repos ? 1 : 0) : 0) - kj * Math.log(c.journal));
     const mx = Math.max(...u); w.push(u.map(x => Math.exp(x - mx)));
   }
-  const S = w.map(somme), vb = chevaux.map(c => c.journal ** -REG.public[0] * c.pmu ** -REG.public[1]), v = vb.map((x, i) => x * Math.exp(-REG.publicNumero * chevaux[i].num)), V = somme(v), vo = v.map(x => x ** REG.publicOrdre);
+  const S = w.map(somme), v = partsPublic(chevaux, 'principal').v, V = 1, vo = v, pubG = partsPublic(chevaux, 'gagnant'), pubP = partsPublic(chevaux, 'place');
   // P[M] : chance que les |M| premiers soient exactement l'ensemble M, dans n'importe quel ordre
   const P = new Float64Array(1 << n), niveaux = [[0]]; P[0] = 1;
   for (let k = 0; k < m; k++) {
@@ -109,23 +122,25 @@ export function calculer(course, stade = 'm') {
   } else for (const s of ens.values()) { const Nt = N * s.q; s.evD = s.p * partageQT(T, cO, cD, Nt * R.partOrdre, Nt * (1 - R.partOrdre) + 1, R.ratio); }
   for (const s of ens.values()) { s.ev = (s.evD + s.evB) * REG.bruit; s.gainD = s.p ? s.evD / s.p : 0; s.idx = bits(s.M); }
   const top = chevaux.map(() => 0), pub = chevaux.map(() => 0); for (const s of ens.values()) s.idx.forEach(i => { top[i] += s.p; pub[i] += s.q; });
-  const c = { course, chevaux, R, m, n, w, S, v, vb, V, vo, Z, N, T, MC, cO, cD, P, ens, niveaux, top, pub, stade, passe };
+  const c = { course, chevaux, R, m, n, w, S, v, V, vo, pubG, pubP, Z, N, T, MC, cO, cD, P, ens, niveaux, top, pub, stade, passe };
   c.couples = couples(c); return c;
 }
 
 /* ---------- couplés ---------- */
 
+// Nombre de tickets que le public met sur une paire. Les paires de favoris et les paires d'outsiders sont un peu plus jouées que chaque cheval pris à part ne le dit.
+const joueurs = (M, u, i, j) => { const q = u.v[i] * u.v[j] / u.z; return M / u.parTicket * q * Math.exp(REG.paires[0] + REG.paires[1] * Math.min(3, Math.log(q / .015) ** 2)); };
+
 function couples(c) {
-  const { n, w, S, vb } = c, M = c.MC, K = REG.couple, p1 = w[0].map(x => x / S[0]), o12 = [], o13 = [], o23 = [];
+  const { n, w, S } = c, M = c.MC, p1 = w[0].map(x => x / S[0]), o12 = [], o13 = [], o23 = [], L = [];
   for (let i = 0; i < n; i++) { o12.push(new Float64Array(n)); o13.push(new Float64Array(n)); o23.push(new Float64Array(n)); }
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (j !== i) {
     const p = p1[i] * w[1][j] / (S[1] - w[1][i]), z = S[2] - w[2][i] - w[2][j]; o12[i][j] += p;
     for (let k = 0; k < n; k++) if (k !== i && k !== j) { const q = p * w[2][k] / z; o13[i][k] += q; o23[j][k] += q; }
   }
-  const vg = vb.map(x => x ** K.gagnant.puissance), vp = vb.map(x => x ** K.place.puissance), paires = a => { const s = somme(a); return (s * s - somme(a.map(x => x * x))) / 2; }, zg = paires(vg), zp = paires(vp), L = [];
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
     const p12 = o12[i][j] + o12[j][i], p13 = o13[i][j] + o13[j][i], p23 = o23[i][j] + o23[j][i];
-    const gG = payeCouple(M, .4, M / K.gagnant.parTicket * vg[i] * vg[j] / zg + 1), gP = payeCouple(M, .2, M / K.place.parTicket * vp[i] * vp[j] / zp + 1);
+    const gG = payeCouple(M, .4, joueurs(M, c.pubG, i, j) + 1), gP = payeCouple(M, .2, joueurs(M, c.pubP, i, j) + 1);
     L.push({ i, j, M: 1 << i | 1 << j, pG: p12, pP: p12 + p13 + p23, gG, gP, evG: p12 * gG * REG.bruitCouple, evP: (p12 + p13 + p23) * gP * REG.bruitCouple });
   }
   return L;
@@ -227,18 +242,18 @@ export function choisir(c, K, mode, regles, dejaPris = []) {
 export const recherche = c => c.sim = c.sim || simuler(c, 5000, 7);
 export const controle = c => c.sim2 = c.sim2 || simuler(c, 20000, 2027);
 function simuler(c, nb, graine) {
-  const rnd = hasard(graine), { n, w, S, v, vb, V, Z, N, T, MC, cO, cD, R, m } = c, K = REG.couple, vg = vb.map(x => x ** K.gagnant.puissance), vp = vb.map(x => x ** K.place.puissance), zz = a => { const s = somme(a); return (s * s - somme(a.map(x => x * x))) / 2; }, zg = zz(vg), zp = zz(vp);
+  const rnd = hasard(graine), { n, w, S, v, V, Z, N, T, MC, cO, cD, R, m, pubG, pubP } = c;
   const normale = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
   const s = { nb, plein: new Int32Array(nb), quatre: new Int32Array(nb), d: new Float64Array(nb), b: new Float64Array(nb), p12: new Int32Array(nb), p13: new Int32Array(nb), p23: new Int32Array(nb), g: new Float64Array(nb), a: new Float64Array(nb), B: new Float64Array(nb), C: new Float64Array(nb) };
   for (let z = 0; z < nb; z++) {
     const a = []; let M = 0, M4 = 0;
     for (let k = 0; k < m; k++) { let r = S[k]; for (const i of a) r -= w[k][i]; r *= rnd(); let x = -1; for (let i = 0; i < n; i++) if (!(M >> i & 1)) { x = i; r -= w[k][i]; if (r <= 0) break; } a.push(x); M |= 1 << x; if (k === 3) M4 = M; }
-    const e = Math.exp(.5 * normale()), e2 = Math.exp(.38 * normale()), e3 = Math.exp(.37 * normale()); s.plein[z] = M; s.quatre[z] = M4;
+    const e = Math.exp(.43 * normale()), e2 = Math.exp(.32 * normale()), e3 = Math.exp(.31 * normale()); s.plein[z] = M; s.quatre[z] = M4;
     if (m === 5) { let vq = 1, sv = 0; for (let k = 0; k < 4; k++) { vq *= v[a[k]]; sv += v[a[k]]; } const y = v[a[4]], Nd = N * vq * y / Z * e, g = partage41(T, cO, cD, Nd * R.partOrdre, Nd * (1 - R.partOrdre) + 1, N * vq * (V - sv - y) / Z * e + 1, Math.exp(-Nd * R.partOrdre)); s.d[z] = g.d; s.b[z] = g.b; }
     else { let q = 1; for (const i of a) q *= v[i]; const Nt = N * q / Z * e; s.d[z] = partageQT(T, cO, cD, Nt * R.partOrdre, Nt * (1 - R.partOrdre) + 1, R.ratio); }
-    const f = (x, y, u, zu, par, part, ee) => payeCouple(MC, part, MC / par * u[x] * u[y] / zu * ee + 1); const [x, y, t] = a;
+    const f = (x, y, u, part, ee) => payeCouple(MC, part, joueurs(MC, u, x, y) * ee + 1); const [x, y, t] = a;
     s.p12[z] = 1 << x | 1 << y; s.p13[z] = 1 << x | 1 << t; s.p23[z] = 1 << y | 1 << t;
-    s.g[z] = f(x, y, vg, zg, K.gagnant.parTicket, .4, e2); s.a[z] = f(x, y, vp, zp, K.place.parTicket, .2, e3); s.B[z] = f(x, t, vp, zp, K.place.parTicket, .2, e3); s.C[z] = f(y, t, vp, zp, K.place.parTicket, .2, e3);
+    s.g[z] = f(x, y, pubG, .4, e2); s.a[z] = f(x, y, pubP, .2, e3); s.B[z] = f(x, t, pubP, .2, e3); s.C[z] = f(y, t, pubP, .2, e3);
   }
   return s;
 }
@@ -279,22 +294,35 @@ export function blocsCouples(c, jeu, budget = Infinity, parValeur = false) {
 
 /* ---------- « je saisis ma mise » ---------- */
 
-export const BUTS = ['souvent', 'mise', 'gros'];
+export const BUTS = ['perdre', 'souvent', 'mise', 'gros'];
+// « Perdre le moins » : des couplés ajoutés un par un, selon leur retour moyen et les chances nouvelles qu'ils apportent. Le public joue la presse, ces couplés s'en écartent.
+function couplesRentables(c, budget, jeu) {
+  const s = recherche(c), k = Math.floor(budget / REG.couple.prix), lam = REG.perdre / Math.max(1, k), cand = c.couples.flatMap(x => [{ jeu: 'gagnant', M: x.M, p: x.pG, ev: x.evG / 500 }, { jeu: 'place', M: x.M, p: x.pP, ev: x.evP / 500 }]).filter(x => x.p > .004 && (!jeu || x.jeu === jeu)).sort((a, b) => b.p + REG.perdre * b.ev / 3 - a.p - REG.perdre * a.ev / 3).slice(0, 24 + k);
+  for (const x of cand) x.g = gainBloc(c, s, { jeu: x.jeu, Ms: [x.M] }); const vu = new Int16Array(s.nb), pris = [];
+  const apport = x => { let q = 0; for (let z = 0; z < s.nb; z++) if (x.g[z] > 0 && !vu[z]) q++; return q / s.nb + lam * x.ev; }, compter = (x, d) => { for (let z = 0; z < s.nb; z++) if (x.g[z] > 0) vu[z] += d; }, meilleur = () => cand.filter(x => !pris.includes(x)).reduce((a, x) => { const v = apport(x); return !a || v > a[0] ? [v, x] : a; }, null);
+  while (pris.length < k) { const b = meilleur(); if (!b) break; pris.push(b[1]); compter(b[1], 1); }
+  for (let tour = 0; tour < 2; tour++) for (let i = 0; i < pris.length; i++) { const [x] = pris.splice(i, 1); compter(x, -1); const b = meilleur(); pris.splice(i, 0, b[1]); compter(b[1], 1); } // un choix peut être remplacé par un meilleur
+  return ['gagnant', 'place'].map(j => pris.filter(x => x.jeu === j).sort((a, b) => b.p - a.p)).filter(l => l.length).map(l => ({ jeu: l[0].jeu, genre: l[0].jeu, Ms: l.map(x => x.M), prix: l.length * REG.couple.prix }));
+}
 // Cherche la meilleure façon de placer un montant, selon le but choisi. Peut conseiller de miser moins.
 export function proposer(c, budget, but) {
+  if (but === 'perdre' && budget >= REG.couple.prix) {
+    const seuil = Math.max(20000, 10 * budget), net = b => { const e = evaluer(c, b, seuil, controle(c)); return { blocs: b, ...e, reste: budget - e.mise }; }, L = [couplesRentables(c, budget), couplesRentables(c, budget, 'gagnant'), couplesRentables(c, budget, 'place')].filter(b => b.length), signe = b => b.map(x => x.genre).join('+');
+    return L.length ? { but, budget, gros: seuil, choix: net(L[0]), autres: L.slice(1).filter(b => signe(b) !== signe(L[0])).map(net) } : null;
+  }
   const gros = Math.max(20000, 10 * budget), P = [null, ...blocsPrincipaux(c, budget)], val = but === 'gros', G = [null, ...blocsCouples(c, 'gagnant', budget, val)], L = [null, ...blocsCouples(c, 'place', budget, val)], R = [];
   for (const p of P) for (const g of G) for (const l of L) {
     const b = [p, g, l].filter(Boolean), mise = somme(b.map(x => x.prix)); if (!b.length || mise > budget || (p && g && l && mise < .8 * budget)) continue;
     const e = evaluer(c, b, gros); R.push({ blocs: b, ...e, reste: budget - e.mise });
   }
   if (!R.length) return null;
-  const plein = r => r.mise / budget, note = { souvent: r => r.pGain + .15 * r.pMise + .02 * plein(r), mise: r => r.pMise + .1 * r.retour / r.mise, gros: r => 3 * r.pGros + .04 * r.retour / r.mise + .02 * plein(r) }[but];
+  const plein = r => r.mise / budget, note = { souvent: r => r.pGain + .15 * r.pMise + .02 * plein(r), mise: r => r.pMise + .1 * r.retour / r.mise, gros: r => 3 * r.pGros + .04 * r.retour / r.mise + .02 * plein(r), perdre: r => r.retour / r.mise + r.pGain }[but];
   R.sort((a, b) => note(b) - note(a)); const premier = R[0], signe = r => r.blocs.map(b => b.genre).join('+'), autres = []; for (const r of R) { if (autres.length === 2) break; if ([premier, ...autres].every(x => signe(x) !== signe(r))) autres.push(r); }
   const net = r => ({ ...r, ...evaluer(c, r.blocs, gros, controle(c)) }); return { but, budget, gros, choix: net(premier), autres: autres.map(net) };
 }
 // Le même budget placé dans chaque jeu, du ticket simple au champ total. mini = prix d'entrée quand le budget ne suffit pas
 export function parJeu(c, budget, but) {
-  const pr = c.R.prix, nX = c.n - c.m + 1, P = blocsPrincipaux(c, budget), val = but === 'gros', dernier = l => l[l.length - 1] || null, plus = g => dernier(P.filter(b => b.genre === g).sort((a, b) => a.prix - b.prix));
+  const pr = c.R.prix, nX = c.n - c.m + 1, P = blocsPrincipaux(c, budget), val = but === 'gros' || but === 'perdre', dernier = l => l[l.length - 1] || null, plus = g => dernier(P.filter(b => b.genre === g).sort((a, b) => a.prix - b.prix));
   const L = [['gagnant', dernier(blocsCouples(c, 'gagnant', budget, val)), 500], ['place', dernier(blocsCouples(c, 'place', budget, val)), 500], ['tickets', plus('tickets'), pr], ['champ', plus('champ'), 2 * pr],
     ['champ2', plus('champ2'), 6 * pr], ['total', plus('total'), nX * pr], ['combinaison', plus('combinaison'), combinaison(c, c.m + 1).Ms.length * pr]];
   return L.map(([genre, bloc, mini]) => ({ genre, bloc, mini, ...(bloc ? evaluer(c, [bloc], 1e12, controle(c)) : {}) }));
@@ -305,7 +333,7 @@ export function parJeu(c, budget, but) {
 // Gains attendus pour une arrivée connue, en attendant la feuille officielle de la LONAB
 export function rapportsEstimes(c, arrivee) {
   const a = arrivee.slice(0, c.m).map(n => c.chevaux.findIndex(h => h.num === n)); if (a.length < c.m || a.includes(-1)) return null;
-  const { v, vb, V, Z, N, T, MC, cO, cD, R, m } = c, K = REG.couple, part = R.partOrdre, q = a.reduce((x, i) => x * v[i], 1) / Z, u = (x, y, e, p, k) => { const w = vb.map(z => z ** e), s = somme(w), z = (s * s - somme(w.map(t => t * t))) / 2; return payeCouple(MC, p, MC / k * w[x] * w[y] / z + 1); }, g = (x, y) => u(x, y, K.gagnant.puissance, .4, K.gagnant.parTicket), l = (x, y) => u(x, y, K.place.puissance, .2, K.place.parTicket);
+  const { v, V, Z, N, T, MC, cO, cD, R, m } = c, part = R.partOrdre, q = a.reduce((x, i) => x * v[i], 1) / Z, g = (x, y) => payeCouple(MC, .4, joueurs(MC, c.pubG, x, y) + 1), l = (x, y) => payeCouple(MC, .2, joueurs(MC, c.pubP, x, y) + 1);
   const r = { gagnant: g(a[0], a[1]), a: l(a[0], a[1]), b: l(a[0], a[2]), c: l(a[1], a[2]), bonus: 0 }, Nt = N * q, No = Math.max(1, Nt * part), Nd = Nt * (1 - part) + 1;
   if (m === 5) { const vq = a.slice(0, 4).reduce((x, i) => x * v[i], 1), sv = somme(a.map(i => v[i])), x = partage41(T, cO, cD, No, Nd, N * vq * (V - sv) / Z + 1, Math.exp(-Nt * part)); r.ordre = fl500(x.o); r.desordre = x.d; r.bonus = x.b; }
   else { r.desordre = partageQT(T, cO, cD, No, Nd, R.ratio); r.ordre = Math.max(R.ratio * r.desordre, fl500((.4 * T + cO) / No)); }
@@ -331,5 +359,5 @@ export function enNumeros(c, b) {
   if (b.genre === 'champ2') { const o = parCote(b.B).map(num), X = b.X.map(num); return X.flatMap(x => X.filter(y => y !== x).map(y => [...o, x, y])); }
   const o = ordreBases(c, b.B, b.X).bases.map(num); return b.X.map(x => [...o, num(x)]);
 }
-// Stade des cotes selon le temps qui reste avant le départ
-export const stadeSelon = minutes => minutes > 75 ? 'a' : minutes > 20 ? 'r' : 'm';
+// Stade des cotes selon le temps qui reste avant le départ. Le 28/12/2026, les cotes ont bougé de 2 % entre 30 et 15 minutes avant le départ : même courbe.
+export const stadeSelon = minutes => minutes > 75 ? 'a' : minutes > 8 ? 'r' : 'm';

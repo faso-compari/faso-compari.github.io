@@ -31,17 +31,19 @@ export function construireCourse(jour, c, liste, journal, forces) {
      avecPasse = disc === 'trot' && !monte && !!forces;
   const J = journal && journal.journaux.length ? journal.journaux : null, dep = new Date(c.depart);
   const cj = num => { const x = J ? J.map(l => l[num - 1]).filter(v => v > 0) : []; return x.length ? Math.exp(x.reduce((s, v) => s + Math.log(v), 0) / x.length) : null; };
+  // Ce que le journal conseille : note de presse de 0 (cité nulle part) à 1 (premier de toutes les listes), et groupe du classement
+  const K = journal && journal.classement, note = num => K && K.presse.length ? Math.round(1e3 * K.presse.reduce((s, l) => { const k = l.slice(0, 9).indexOf(num); return s + (k < 0 ? 0 : (10 - k) / 10); }, 0) / K.presse.length) / 1e3 : null, rang = num => K ? ['favoris', 'secondes', 'outsiders', 'gros'].find(g => K[g].includes(num)) : null, GROUPE = { favoris: 'favori', secondes: 'seconde', outsiders: 'outsider', gros: 'gros' };
   const vus = liste.filter(p => !p.np && p.cote).map(p => Math.log(p.cote)), moy = vus.length ? vus.reduce((a, b) => a + b, 0) / vus.length : 0, sansPmu = vus.length < .8 * liste.filter(p => !p.np).length;
   const chevaux = liste.map(p => {
     const f = avecPasse ? passe(forces, p, jour) : null, jn = cj(p.num), x = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
     // sans journal, on devine ses cotes : le journal imprime des écarts plus serrés que le PMU
-    return { num: p.num, nom: titre(p.nom), pmu: sansPmu ? jn && x(jn, 1) : p.cote, journal: jn ? x(jn, 1) : p.cote && !sansPmu ? x(Math.exp(.73 * (Math.log(p.cote) - moy) + 2.9), 1) : null, ...(p.np ? { np: true } : {}), ...(f || {}), fiche: fiche(p, disc, f) };
+    return { num: p.num, nom: titre(p.nom), pmu: sansPmu ? jn && x(jn, 1) : p.cote, journal: jn ? x(jn, 1) : p.cote && !sansPmu ? x(Math.exp(.73 * (Math.log(p.cote) - moy) + 2.9), 1) : null, ...(p.ref && !sansPmu ? { ref: p.ref } : {}), ...(note(p.num) != null ? { presse: note(p.num) } : {}), ...(rang(p.num) ? { rang: GROUPE[rang(p.num)] } : {}), ...(p.np ? { np: true } : {}), ...(f || {}), fiche: fiche(p, disc, f) };
   });
   return { date: jour, type: journal ? journal.type : SEMAINE[new Date(jour + 'T12:00:00Z').getUTCDay()], typeSur: !!journal, R: c.R, C: c.C, nom: titre(c.nom), hippodrome: titre(c.hippodrome), distance: c.distance, disc, monte,
     depart: dep.toISOString(), arret: journal?.arret || new Date(dep - 6e5).toISOString().slice(11, 16), cagO: (cag[0] || 0) * 1e6, cagD: (cag[1] || 0) * 1e6, origine: sansPmu ? 'journal' : 'pmu', ...(J ? { journaux: J } : {}), chevaux };
 }
 
-// Les trois propositions de référence à 1 500 F, écrites en numéros pour être vérifiées après la course
+// Les quatre propositions de référence à 1 500 F, écrites en numéros pour être vérifiées après la course
 export function plansReference(course, releve, budget = 1500) {
   const c = calculer(course, course.origine === 'journal' ? 'a' : stadeSelon((new Date(course.depart) - new Date(releve)) / 6e4)); if (!c) return null;
   return BUTS.map(but => { const p = proposer(c, budget, but).choix; return { but, mise: p.mise, pGain: Math.round(1e3 * p.pGain) / 1e3, pMise: Math.round(1e3 * p.pMise) / 1e3, retour: Math.round(p.retour), jeux: p.blocs.map(b => ({ jeu: b.jeu, genre: b.genre, combinaisons: enNumeros(c, b) })) }; });

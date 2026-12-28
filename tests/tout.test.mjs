@@ -25,6 +25,14 @@ test('aucune proposition ne dépasse la mise demandée', () => {
   const c = M.calculer(course()); for (const b of [300, 500, 1500, 4000, 10000]) { for (const but of M.BUTS) { const p = M.proposer(c, b, but); assert.ok(p.choix.mise <= b); assert.equal(p.choix.mise, p.choix.blocs.reduce((s, x) => s + x.prix, 0)); } for (const j of M.parJeu(c, b, 'mise')) assert.ok(j.bloc ? j.bloc.prix <= b : j.mini > b, `${j.genre} à ${b}`); }
   assert.equal(M.proposer(c, 200, 'mise'), null);
 });
+test('le public joue la presse : à cotes égales, un couplé ignoré par les journaux rapporte plus', () => {
+  const co = course(); co.chevaux[2].pmu = co.chevaux[2].journal = 9.3; co.chevaux.forEach((h, i) => { h.presse = [1, 12, 5, 9].includes(i) ? .8 : i === 4 ? .7 : 0; }); const c = M.calculer(co), g = (a, b) => c.couples.find(x => x.M === (1 << a | 1 << b)); // 3 et 5 : même cote, seul le 5 est cité
+  proche(g(2, 5).pG, g(4, 5).pG, 1e-9); assert.ok(g(2, 5).gG > 1.3 * g(4, 5).gG); assert.ok(g(2, 5).gP > 1.3 * g(4, 5).gP);
+});
+test('« perdre le moins » : le meilleur retour moyen, en couplés seulement', () => {
+  const co = course(); co.chevaux.forEach((h, i) => { h.presse = [.1, .9, .2, 0, .5, .95, 0, .4, 0, .6, 0, .2, .85, 0, 0, 0][i]; }); const c = M.calculer(co);
+  for (const b of [500, 1500, 5000]) { const p = M.proposer(c, b, 'perdre').choix; assert.equal(p.mise, b); assert.ok(p.blocs.every(x => x.jeu !== 'principal')); assert.equal(new Set(p.blocs.flatMap(x => x.Ms.map(m => x.jeu + m))).size, b / 500); for (const but of ['souvent', 'mise']) { const q = M.proposer(c, b, but).choix; assert.ok(p.retour / p.mise >= q.retour / q.mise - .01, `${b} F, ${but}`); } }
+});
 test('un champ total couvre tous les autres chevaux', () => { const c = M.calculer(course()), t = M.parJeu(c, 10000, 'mise').find(x => x.genre === 'total').bloc; assert.equal(t.X.length, 12); assert.equal(t.prix, 3600); proche(M.chance(c, t.Ms), M.chance(c, [...t.Ms, ...t.Ms])); });
 test('la grille variée respecte ses règles', () => { const c = M.calculer(course()), g = M.choisir(c, 5, 'mixte', true), n = {}; g.forEach(s => s.idx.forEach(i => n[i] = (n[i] || 0) + 1)); assert.equal(g.length, 5); assert.ok(Math.max(...Object.values(n)) <= 3); });
 test('les gains sont comptés comme au guichet', () => {
@@ -35,6 +43,8 @@ test('les gains sont comptés comme au guichet', () => {
 test('le journal et la feuille de résultats se lisent', () => {
   const j = L.lireJournal(JOURNAL, JOUR); assert.equal(j.type, '4+1'); assert.equal(j.partants, 16); assert.equal(j.C, 4); assert.equal(j.nom, 'PRIX DES ESSAIS'); assert.equal(j.arret, '14:05'); assert.equal(j.journaux.length, 2); assert.equal(j.journaux[1][5], 4); assert.equal(L.lireJournal(JOURNAL, '2027-01-09'), null);
   const r = L.lireResultat(FEUILLE, JOUR); assert.deepEqual(r.arrivee, ARRIVEE); assert.equal(r.ordre.gain, 9000000); assert.equal(r.ordre.gagnants, 8); assert.equal(r.c.gain, 4000); assert.equal(L.lireResultat(FEUILLE, '2027-01-07'), null);
+  assert.deepEqual(j.classement.favoris, [6, 13, 2, 10, 5, 8, 12]); assert.deepEqual(j.classement.secondes, [3, 1]); assert.deepEqual(j.classement.outsiders, [9, 15, 14]); assert.deepEqual(j.classement.gros, [4, 7, 11]); assert.equal(j.classement.presse.length, 2); assert.deepEqual(j.classement.presse[1], [6, 13, 5, 2, 8, 10, 12, 1, 7]);
+  assert.equal(L.lireJournal(JOURNAL.replace('DU VENDREDI', 'SPECIAL DU VENDREDI'), JOUR).type, '4+1');
   assert.match(L.lienDuJour('<a href="/f/JH_PMU_DU_06-12-2026.pdf">', '2026-12-06', 'JH_PMU'), /lonab\.bf\/f\/JH_PMU_DU/);
 });
 test('les noms en capitales deviennent lisibles', () => { assert.equal(O.titre('PRIX TEKIDE (PRIX GEORGES PASTRE)'), 'Prix Tekide (Prix Georges Pastre)'); assert.equal(O.titre("PRIX DE L'ELEVAGE"), "Prix de l'Elevage"); assert.equal(O.titre('CAGNES-SUR-MER'), 'Cagnes-sur-Mer'); });
@@ -51,10 +61,11 @@ test('une journée entière du robot', async t => {
   O.ecrire('donnees/forces.json', { maj: '2027-01-06', note: '', attente: [[4, 0, .6], [6, 0, .5]], chevaux: { 'ALPHA TEST': [1, 10, '260901'] }, drivers: {} }); O.ecrire('donnees/reglages.json', { cagnotte: { [JOUR]: [50, 25] } });
   const matin = await passage(DEPART - 5 * 36e5), j = lireF('site/data/jour.json'); assert.ok(matin.sources.every(s => s.ok), JSON.stringify(matin.sources)); assert.equal(matin.attente, 20 * 60);
   assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.type, '4+1'); assert.equal(j.course.arret, '14:05'); assert.equal(j.course.cagO, 5e7); assert.equal(j.course.chevaux.length, 16); assert.ok(j.course.chevaux.every(h => h.niveau != null && h.journal > 1)); assert.match(j.course.chevaux[0].fiche, /4 fois dans les 5 premiers sur ses 5 dernières courses\. 1 faute\./);
+  assert.equal(j.course.chevaux[5].presse, .95); assert.equal(j.course.chevaux[15].presse, 0); assert.equal(j.course.chevaux[2].rang, 'seconde');
   assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('donnees/forces.json').chevaux['ALPHA TEST'][1], 11);
   // vingt minutes avant l'arrêt des jeux : une cote bouge, un cheval se retire, le relais s'enclenche
   etat.cotes = COTES.map((x, i) => i === 5 ? 2.9 : x); etat.np = [16]; const tard = await passage(DEPART - 30 * 6e4), k = lireF('site/data/jour.json'); assert.equal(tard.attente, 8 * 60); assert.equal(tard.pause, false); assert.equal(k.course.chevaux[5].pmu, 2.9); assert.equal(k.course.chevaux[15].np, true);
-  const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 3); assert.ok(plans.every(p => p.mise <= 1500 && !p.jeux.some(x => x.combinaisons.flat().includes(16))));
+  const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 4); assert.ok(plans.every(p => p.mise <= 1500 && !p.jeux.some(x => x.combinaisons.flat().includes(16))));
   // après l'arrêt des jeux, plus rien ne change dans les propositions figées
   etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
   // arrivée connue, gains estimés, puis feuille officielle

@@ -1,5 +1,5 @@
 // bilan.mjs : fige les propositions avant l'arrêt des jeux, puis note ce qu'elles ont rendu.
-import { lire, ecrire, iso, veille } from './outils.mjs';
+import { lire, ecrire, ajouterLigne, iso, veille } from './outils.mjs';
 import { partants, programme } from './pmu.mjs';
 import { resultat } from './lonab.mjs';
 import { calculer, encaisser, rapportsEstimes, REG } from '../site/moteur.js';
@@ -18,7 +18,8 @@ export async function relever(maintenant) {
     if (new Date(x.course.depart).getTime() + 9e5 > maintenant) continue; const m = REG.type[x.course.type].m; let r = null, arrivee = null, source = null, erreur = '';
     try { const l = await resultat(d); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; if (l.report) ecrire('donnees/reports.json', { ...lire('donnees/reports.json', {}), [l.report.date]: l.report.montant }); } } catch (e) { erreur = e.message; }
     if (!r && !B.some(b => b.date === d)) try { // pas encore de feuille : arrivée du PMU et gains estimés
-      const c = (await programme(d)).find(c => c.R === x.course.R && c.C === x.course.C); if (c && c.finie) { arrivee = c.arrivee || (await partants(d, c.R, c.C)).filter(p => p.place).sort((a, b) => a.place - b.place).map(p => p.num); const k = calculer(x.course, 'm'); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
+      const c = (await programme(d)).find(c => c.R === x.course.R && c.C === x.course.C); if (c && c.finie) { const L = await partants(d, c.R, c.C); arrivee = c.arrivee || L.filter(p => p.place).sort((a, b) => a.place - b.place).map(p => p.num); const k = calculer(x.course, 'r'); // les cotes finales, gardées pour mesurer ce qui bouge après l'arrêt des jeux
+      ajouterLigne('donnees/releves.ndjson', { date: d, finale: true, cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) }); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
     } catch (e) { erreur = e.message; }
     if (r && arrivee && arrivee.length >= m) {
       const e = { date: d, nom: x.course.nom, type: x.course.type, arrivee: arrivee.slice(0, m), source, releve: x.releve, plans: x.plans.map(p => ({ but: p.but, mise: p.mise, pGain: p.pGain, rendu: encaisser(p.jeux, arrivee, m, r) })) }, i = B.findIndex(b => b.date === d);
