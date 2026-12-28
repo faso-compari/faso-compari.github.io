@@ -47,15 +47,17 @@ function entete() {
 function temps() {
   if (!jour) return; const r = arret() - Date.now(), min = Math.round(r / 6e4), h = Math.floor(min / 60), d = new Date(jour.releve), hh = x => `${String(x.getUTCHours()).padStart(2, '0')} h ${String(x.getUTCMinutes()).padStart(2, '0')}`;
   const passee = jour.course.date < new Date().toISOString().slice(0, 10);
+  const silence = etat && !manuel && (r > 0 || passee) ? Math.round((Date.now() - Date.parse(etat.passage)) / 6e4) : 0; // minutes depuis le dernier passage du robot, qui repasse au moins toutes les 34 minutes
   $('horloge').innerHTML = passee && !jour.arrivee ? `<b>Course du ${jour.course.date.split('-').reverse().join('/')}</b>` : r > 0 ? min < 2880 ? `Arrêt des jeux dans <b>${h ? h + ' h ' + String(min % 60).padStart(2, '0') : min + ' min'}</b>` : '' : jour.arrivee ? `Arrivée : <b>${esc(jour.arrivee.join(' - '))}</b>` : '<b>Jeux arrêtés pour cette course</b>';
-  $('fraicheur').textContent = manuel ? 'Cotes saisies par toi' : passee ? 'La course du jour paraîtra au prochain passage du robot' : (jour.course.origine === 'journal' ? 'Cotes du journal, en attendant celles du PMU' : `Cotes de ${hh(d)}`) + (r > 45 * 6e4 ? ', provisoires : reviens 15 minutes avant l\'arrêt' : '') + (jour.course.typeSur === false ? '. Pari déduit du jour, à vérifier dans le journal' : '');
+  $('fraicheur').textContent = manuel ? 'Cotes saisies par toi' : passee ? 'La course du jour paraîtra au prochain passage du robot' : (jour.course.origine === 'journal' ? 'Cotes du journal, en attendant celles du PMU' : `Cotes de ${hh(d)}`) + (r > 45 * 6e4 ? ', provisoires : reviens 15 minutes avant l\'arrêt' : '') + (jour.course.typeSur === false ? '. Pari déduit du jour, à vérifier dans le journal' : '')
+    + (silence > 75 ? `. Attention : le robot n'est pas passé depuis ${silence < 120 ? silence + ' minutes' : Math.floor(silence / 60) + ' heures'}${passee ? '' : ', vérifie les cotes et saisis-les plus bas'}` : '');
 }
 const budget = () => Math.min(MAXI, Math.floor(+$('montant').value || 0)), but = () => document.querySelector('[name=but]:checked').value;
 function carte(e, p) { // e : { blocs, mise, pGain, pMise, median, retour, reste } ; p : la recherche d'où vient la proposition, ou null si la ligne est choisie à la main
   const L = e.blocs.map(b => ({ ...decrire(b), prix: b.prix })), perte = e.mise - e.retour;
   $('bon').innerHTML = `<div class="haut"><h2>${nf(e.mise)}\u00a0F à jouer</h2><button type="button" id="copier">Copier</button></div>${L.map(l => `<div class="bloc"><div class="tt"><span>${l.titre}</span><span>${nf(l.prix)}\u00a0F</span></div>${l.html}</div>`).join('')}
 <div class="keys"><div><b>${pc(e.pGain)}</b><span>chance d'un gain</span></div><div><b>${pc(e.pMise)}</b><span>chance de récupérer la mise</span></div><div><b>${F(e.median)}</b><span>gain habituel quand ça touche</span></div></div>
-<p class="avis">${perte > 0 ? `En moyenne, il revient ${F(e.retour)} sur ${nf(e.mise)}\u00a0F : <b>${F(perte)} de perte</b>.` : `Sur le papier, il revient ${F(e.retour)} en moyenne. Ce n'est pas une promesse : ${pc(1 - e.pMise)} du temps, tu perds de l'argent.`}${p && p.but === 'gros' ? ` ${pc(e.pGros)} de chances de toucher ${F(p.gros)} ou plus.` : ''}${p && e.reste >= 500 ? ` <b>Garde les ${nf(e.reste)}\u00a0F qui restent :</b> les ajouter n'améliore pas ce but.` : ''}</p>${p ? '' : '<p style="margin-top:12px"><button type="button" class="lien" id="revenir">Revenir à la proposition du site</button></p>'}`;
+<p class="avis">${perte > 0 ? `En moyenne, il revient ${F(e.retour)} sur ${nf(e.mise)}\u00a0F : <b>${F(perte)} de perte</b>.` : `Sur le papier, il revient ${F(e.retour)} en moyenne. <b>Ne t'y fie pas :</b> sur les 346 courses de 2026, aucun des jeux testés n'a rendu sa mise, et ${pc(1 - e.pMise)} du temps tu perds de l'argent.`}${p && p.but === 'gros' ? ` ${pc(e.pGros)} de chances de toucher ${F(p.gros)} ou plus.` : ''}${p && e.reste >= 500 ? ` <b>Garde les ${nf(e.reste)}\u00a0F qui restent :</b> les ajouter n'améliore pas ce but.` : ''}</p>${p ? '' : '<p style="margin-top:12px"><button type="button" class="lien" id="revenir">Revenir à la proposition du site</button></p>'}`;
   dernier = `${c.course.nom || ''} ${(c.course.date || '').split('-').reverse().join('/')}, ${nf(e.mise)} F\n` + L.map(l => `${l.titre} (${nf(l.prix)} F) : ${l.texte}`).join('\n'); $('copier').onclick = copier; if (!p) $('revenir').onclick = bon;
 }
 function bon() {
@@ -79,7 +81,7 @@ function jeux() {
   if (onglet === 'champ2') for (const t of [3, 4, 5]) P('champ2', champ2X(c, t));
   if (onglet === 'total') P('total', champs(c, 1, nX)[0]);
   if (onglet === 'combinaison') for (const q of [1, 2, 3]) P('combinaison', combinaison(c, c.m + q));
-  $('aideJeu').textContent = AIDE[onglet];
+  $('aideJeu').textContent = AIDE[onglet] + ' Un retour au-dessus de 100 % n\'est pas un bénéfice prouvé.';
   $('jeux').innerHTML = `<table><thead><tr><th scope="col">Combinaison</th><th scope="col">Prix</th><th scope="col">Un gain</th><th scope="col">Récupérer la mise</th><th scope="col">Retour moyen</th></tr></thead><tbody>${B.map(b => { const e = evaluer(c, [b], 1e12, controle(c)), exact = b.jeu === 'principal' ? chance(c, b.Ms) : e.pGain, g = b.groupe, h = g ? `<div class="nums">${g.map(i => tapis(i, 's')).join('')}<span class="fin">les ${b.Ms.length} couplés</span></div>` : decrire(b).html.replace(/class="cloth /g, 'class="cloth s '); return `<tr><td>${h}</td><td>${nf(b.prix)}\u00a0F</td><td>${pc(exact)}</td><td>${pc(e.pGain ? exact * e.pMise / e.pGain : 0)}</td><td>${pc(e.retour / b.prix)}</td></tr>`; }).join('')}</tbody></table>`;
 }
 function grille() {

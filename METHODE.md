@@ -72,6 +72,6 @@ Ce que cela dit :
 ## 5. Ce qui reste fragile
 
 - **Les cotes du matin.** Elles annoncent mal les cotes finales. Le calcul resserre les écarts de 10 %, une estimation. Le fichier `donnees/releves.ndjson` garde chaque relevé pour mesurer cette correction après quelques semaines (réglage `matin` dans `site/moteur.js`).
-- **Les cotes du journal.** Leur poids dans le jeu du public est estimé sur dix courses seulement.
+- **Les cotes du journal.** Leur poids dans le jeu du public est estimé sur dix courses seulement, et l'année rejouée ne le vérifie pas : les journaux de ces courses manquaient. Un cheval bien coté par le PMU et mal coté par le journal peut donc faire annoncer un retour au-dessus de 100 %, qui n'est pas prouvé. Exemple du 28 décembre 2026, « Viser gros » : 115 % annoncés, 69 % si le journal ne pèse rien.
 - **Le plat et l'obstacle.** Seules les cotes comptent, le passé des chevaux n'est pas utilisé.
 - **L'avenir.** Le public et la LONAB peuvent changer. Relancer le fichier `Archives` dans l'onglet Actions relit les feuilles, puis il faut refaire le calcul.
