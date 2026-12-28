@@ -88,7 +88,7 @@ GitHub ne lance presque aucun des départs programmés : le matin du 28 décembr
 
 ### Réglage conseillé : la pause
 
-Sans ce réglage, une machine de GitHub attend une demi-heure entre deux passages. Avec lui, GitHub attend sans occuper de machine.
+Sans ce réglage, une machine de GitHub reste occupée à attendre entre deux passages, jour et nuit. C'est gratuit, mais les conditions de GitHub demandent de ne pas charger ses machines pour rien : à la longue, il pourrait bloquer le robot. Avec ce réglage, GitHub attend sans occuper de machine.
 
 1. Dans le dépôt : **Settings**, puis **Environments**, puis **pause** (ou **New environment**, nom : `pause`).
 2. Coche **Wait timer**, écris `30`, puis clique sur **Save protection rules**.
