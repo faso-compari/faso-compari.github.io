@@ -42,9 +42,9 @@ test('un gagnant monte, un dernier descend', () => {
   const f = { chevaux: {}, drivers: {}, att: new Map() }; F.apprendre(f, [1, 2, 3, 4].map(k => ({ nom: 'C' + k, place: k, cote: 5, driver: 'D' })), JOUR); assert.ok(f.chevaux.C1[0] > 0 && f.chevaux.C4[0] < 0); assert.deepEqual(F.musique('1aDa(26)0a2m'), ['1', 'D', '0', '2']);
 });
 
-test('le relais mène les passages jusqu\'à l\'arrêt des jeux, puis s\'arrête', () => {
-  let m = 478, n = 0; const vus = []; while (attenteAvant(m) > 0) { const a = attenteAvant(m); assert.ok(a >= 3 && a <= 33, `attente de ${a} min à ${m} min`); m -= a + 1.5; vus.push(Math.round(m)); assert.ok(++n < 40); } // 1 min 30 pour démarrer
-  assert.ok(m > 0 && m < 7, `dernier passage à ${m} min`); assert.equal(attenteAvant(-5), 0); assert.equal(attenteAvant(0), 0); assert.equal(attenteAvant(1100), 0);
+test('le relais tourne jour et nuit et se resserre avant l\'arrêt des jeux', () => {
+  let m = 1200, n = 0, dernier; while (m > 0) { const a = attenteAvant(m); assert.ok(a >= 3 && a <= 34, `attente de ${a} min à ${m} min`); dernier = m; m -= a + 1.5; assert.ok(++n < 60); } // 1 min 30 pour démarrer
+  assert.ok(dernier < 7, `dernier passage à ${dernier} min`); for (const x of [0, -5, -300, NaN, 5000]) assert.equal(attenteAvant(x), 30);
 });
 test('une journée entière du robot', async t => {
   let pdftotext = true; try { execFileSync('pdftotext', ['-v'], { stdio: 'ignore' }); } catch { pdftotext = false; } if (!pdftotext) return t.skip('pdftotext n\'est pas installé');
@@ -53,7 +53,7 @@ test('une journée entière du robot', async t => {
   assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.type, '4+1'); assert.equal(j.course.arret, '14:05'); assert.equal(j.course.cagO, 5e7); assert.equal(j.course.chevaux.length, 16); assert.ok(j.course.chevaux.every(h => h.niveau != null && h.journal > 1)); assert.match(j.course.chevaux[0].fiche, /4 fois dans les 5 premiers sur ses 5 dernières courses\. 1 faute\./);
   assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('donnees/forces.json').chevaux['ALPHA TEST'][1], 11);
   // vingt minutes avant l'arrêt des jeux : une cote bouge, un cheval se retire, le relais s'enclenche
-  etat.cotes = COTES.map((x, i) => i === 5 ? 2.9 : x); etat.np = [16]; const tard = await passage(DEPART - 30 * 6e4), k = lireF('site/data/jour.json'); assert.equal(tard.attente, 8 * 60); assert.equal(k.course.chevaux[5].pmu, 2.9); assert.equal(k.course.chevaux[15].np, true);
+  etat.cotes = COTES.map((x, i) => i === 5 ? 2.9 : x); etat.np = [16]; const tard = await passage(DEPART - 30 * 6e4), k = lireF('site/data/jour.json'); assert.equal(tard.attente, 8 * 60); assert.equal(tard.pause, false); assert.equal(k.course.chevaux[5].pmu, 2.9); assert.equal(k.course.chevaux[15].np, true);
   const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 3); assert.ok(plans.every(p => p.mise <= 1500 && !p.jeux.some(x => x.combinaisons.flat().includes(16))));
   // après l'arrêt des jeux, plus rien ne change dans les propositions figées
   etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
@@ -64,7 +64,7 @@ test('une journée entière du robot', async t => {
 });
 test('le soir, le site prépare la course du lendemain et garde le bilan', async () => {
   etat.demain = true; const r = await passage(DEPART + 5.5 * 36e5), j = lireF('site/data/jour.json'); etat.demain = false;
-  assert.equal(j.course.date, '2027-01-09'); assert.equal(j.course.nom, 'Prix du Lendemain'); assert.equal(j.course.type, 'Tiercé'); assert.equal(j.course.typeSur, false); assert.equal(r.attente, 0);
+  assert.equal(j.course.date, '2027-01-09'); assert.equal(j.course.nom, 'Prix du Lendemain'); assert.equal(j.course.type, 'Tiercé'); assert.equal(j.course.typeSur, false); assert.ok(r.attente >= 3 * 60 && r.attente <= 34 * 60);
   assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('site/data/bilan.json').length, 1); assert.deepEqual(Object.keys(lireF('donnees/suivi.json')), ['2027-01-09']);
 });
 test('sources en panne : le site garde ses dernières données', async () => { const avant = lireF('site/data/jour.json'); etat.panne = true; const r = await passage(DEPART + 6 * 36e5); etat.panne = false; assert.ok(r.sources.some(s => !s.ok)); assert.deepEqual(lireF('site/data/jour.json'), avant); });

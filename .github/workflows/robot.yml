@@ -2,9 +2,8 @@
 name: Robot
 
 on:
-  schedule:                        # GitHub saute ou retarde beaucoup de ces départs : le relais, plus bas, prend la suite
-    - cron: '7,27,47 5-19 * * *'   # heure GMT, celle du Burkina Faso
-    - cron: '17 21 * * *'          # un dernier passage pour les résultats du soir
+  schedule:                        # seulement pour relancer le relais, plus bas, s'il s'est arrêté
+    - cron: '7,37 * * * *'
   workflow_dispatch:               # bouton « Run workflow », utilisé aussi par le relais
   push:
     branches: [main]
@@ -28,6 +27,8 @@ jobs:
       url: ${{ steps.publier.outputs.page_url }}
     outputs:
       attente: ${{ steps.robot.outputs.attente }}
+      pause: ${{ steps.robot.outputs.pause }}
+      fin: ${{ steps.fin.outputs.fin }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,24 +63,48 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: publier
 
-  # Chaque passage prépare le suivant jusqu'à l'arrêt des jeux. Un passage plus récent remplace l'attente en cours.
-  relais:
+      - name: Noter l'heure
+        id: fin
+        if: always()
+        run: echo "fin=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+  # GitHub ne lance presque aucun des départs programmés : chaque passage lance donc lui-même le suivant, jour et nuit.
+  # Pour tout arrêter : onglet Actions, Robot, bouton « ... », Disable workflow.
+  relais:                          # près de l'arrêt des jeux : la machine attend elle-même, pour être à l'heure
     needs: passage
-    if: ${{ !cancelled() && needs.passage.outputs.attente > 0 }}
+    if: ${{ !cancelled() && needs.passage.outputs.pause != 'oui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    concurrency:
-      group: relais
-      cancel-in-progress: true
     permissions:
+      contents: read
       actions: write               # lancer le passage suivant
     steps:
+      - uses: actions/checkout@v7
       - name: Attendre, puis lancer le passage suivant
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ATTENTE: ${{ needs.passage.outputs.attente }}
+          FIN: ${{ needs.passage.outputs.fin }}
           BRANCHE: ${{ github.ref_name }}
-        run: |
-          sleep "$ATTENTE"
-          gh workflow run robot.yml --ref "$BRANCHE"
+        run: bash robot/relais.sh
+
+  relais_long:                     # le reste du temps : l'environnement « pause » attend 30 minutes sans occuper de machine (réglage dans le README)
+    needs: passage
+    if: ${{ !cancelled() && needs.passage.outputs.pause == 'oui' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: pause
+    permissions:
+      contents: read
+      actions: write               # lancer le passage suivant
+    steps:
+      - uses: actions/checkout@v7
+      - name: Attendre, puis lancer le passage suivant
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ATTENTE: ${{ needs.passage.outputs.attente }}
+          FIN: ${{ needs.passage.outputs.fin }}
+          BRANCHE: ${{ github.ref_name }}
+        run: bash robot/relais.sh

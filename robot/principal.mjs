@@ -8,12 +8,11 @@ import { lireForces, rattraper } from './forces.mjs';
 import { trouverCourse, construireCourse, plansReference } from './analyse.mjs';
 import { figer, relever } from './bilan.mjs';
 
-// Attente avant le passage suivant, en minutes : toutes les 30 minutes, puis de plus en plus serré avant l'arrêt des jeux
+// Attente avant le passage suivant, en minutes : une demi-heure, puis de plus en plus serré avant l'arrêt des jeux
 const ETAPES = [90, 65, 45, 30, 20, 12, 6];
-export function attenteAvant(minutes) {
-  if (!(minutes > 0) || minutes > 600) return 0; const suite = minutes > 123 ? 30 * Math.floor((minutes - 3) / 30) : ETAPES.find(e => e < minutes - 3); return suite ? minutes - suite : 0;
+export function attenteAvant(minutes) { // minutes = temps qui reste avant l'arrêt des jeux, négatif ensuite
+  if (!(minutes > 0) || minutes > 1440) return 30; const suite = minutes > 123 ? 30 * Math.floor((minutes - 3) / 30) : ETAPES.find(e => e < minutes - 3); return suite ? minutes - suite : 30;
 }
-
 // Deux heures après la course, le site prépare celle du lendemain
 export function jourATraiter(ancien, maintenant) {
   const auj = iso(maintenant), d = ancien?.course?.date; return d > auj || (d === auj && maintenant > Date.parse(ancien.course.depart) + 72e5) ? veille(auj, -1) : auj;
@@ -31,17 +30,16 @@ export async function passage(maintenant = Date.now()) {
   // 4. Partants, cotes et analyse
   if (c && minutes > 0) try {
     const L = await partants(jour, c.R, c.C); if (!L.length) throw new Error('aucun partant reçu'); course = construireCourse(jour, c, L, J, forces); const releve = new Date(maintenant).toISOString(), nc = L.filter(p => p.cote && !p.np).length;
-    const plans = plansReference(course, releve); if (!plans) throw new Error('pas assez de cotes'); ecrire('site/data/jour.json', { genere: releve, releve, course }); figer(course, releve, plans);
-    ajouterLigne('donnees/releves.ndjson', { date: jour, releve, minutes: Math.round((c.depart - maintenant) / 6e4), cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])) }); noter('Cotes PMU', course.origine === 'pmu', course.origine === 'pmu' ? `${nc} cotes` : 'pas encore ouvertes, cotes du journal utilisées');
+    const plans = plansReference(course, releve); if (!plans) throw new Error('pas assez de cotes'); if (course.origine === 'pmu' || JSON.stringify(course) !== JSON.stringify(ancien?.course)) { ecrire('site/data/jour.json', { genere: releve, releve, course }); figer(course, releve, plans); } // rien de neuf la nuit : rien à enregistrer
+    if (nc) ajouterLigne('donnees/releves.ndjson', { date: jour, releve, minutes: Math.round((c.depart - maintenant) / 6e4), cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])) }); noter('Cotes PMU', course.origine === 'pmu', course.origine === 'pmu' ? `${nc} cotes` : 'pas encore ouvertes, cotes du journal utilisées');
   } catch (e) { noter('Cotes PMU', false, e.message); }
   // 5. Les résultats
   try { const n = await relever(maintenant); if (n.length) noter('Résultats', !n.some(x => !/LONAB|estimation|abandonné/.test(x)), n.join(' ; ')); } catch (e) { noter('Résultats', false, e.message); }
   const fini = lire('site/data/bilan.json', []).find(b => b.date === ancien?.course?.date); if (!course && ancien && fini && String(ancien.arrivee) !== String(fini.arrivee)) ecrire('site/data/jour.json', { ...ancien, genere: new Date(maintenant).toISOString(), arrivee: fini.arrivee });
   ecrire('site/data/etat.json', { passage: new Date(maintenant).toISOString(), sources });
-  // Course introuvable le matin : nouvel essai dans une demi-heure. Après l'arrêt des jeux, la programmation de GitHub suffit.
-  const h = new Date(maintenant).getUTCHours(); return { sources, minutes, attente: Math.round(60 * (c ? attenteAvant(minutes) : h >= 5 && h < 13 ? 30 : 0)) };
+  const attente = Math.round(60 * attenteAvant(minutes)); return { sources, minutes, attente, pause: attente >= 1500 && !(minutes > 0 && minutes <= 130) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const r = await passage(); if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `attente=${r.attente}\n`); console.log(`Prochain relais : ${r.attente ? Math.round(r.attente / 60) + ' min' : 'aucun'}`);
+  const r = await passage(); if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `attente=${r.attente}\npause=${r.pause ? 'oui' : 'non'}\n`); console.log(`Prochain passage dans ${Math.round(r.attente / 60)} min`);
 }

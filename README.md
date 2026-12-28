@@ -77,14 +77,25 @@ Le premier nombre est la part de l'ordre, le second celle du désordre. Sans cet
 
 | Moment (heure du Burkina Faso) | Travail |
 |---|---|
-| Dès 5 h, toutes les 30 minutes environ | lit le journal de la LONAB, trouve la course, relève les cotes, refait l'analyse |
+| Toutes les 30 minutes environ, jour et nuit | lit le journal de la LONAB, trouve la course, relève les cotes, refait l'analyse |
 | Premier passage du jour | ajoute les courses de trot de la veille au niveau des chevaux et des drivers |
 | Une heure et demie avant l'arrêt des jeux | passe de plus en plus souvent, jusqu'à 6 minutes avant l'arrêt |
 | Avant l'arrêt des jeux | fige trois propositions à 1 500 F |
 | Après la course | note ce qu'elles ont rendu, d'abord avec des gains estimés, puis avec la feuille de la LONAB |
 | Deux heures après la course | prépare la course du lendemain, dès que son programme et ses cotes sont publiés |
 
-GitHub saute ou retarde une partie des tâches programmées. Chaque passage lance donc lui-même le suivant jusqu'à l'arrêt des jeux.
+GitHub ne lance presque aucun des départs programmés : le matin du 28 décembre 2026, aucun des 21 départs prévus n'a eu lieu. Chaque passage lance donc lui-même le suivant, jour et nuit, toutes les 30 minutes environ.
+
+### Réglage conseillé : la pause
+
+Sans ce réglage, une machine de GitHub attend une demi-heure entre deux passages. Avec lui, GitHub attend sans occuper de machine.
+
+1. Dans le dépôt : **Settings**, puis **Environments**, puis **pause** (ou **New environment**, nom : `pause`).
+2. Coche **Wait timer**, écris `30`, puis clique sur **Save protection rules**.
+
+### Arrêter le robot
+
+Onglet **Actions**, puis **Robot** à gauche, puis le bouton **...** à droite, puis **Disable workflow**. Pour le remettre en marche : **Enable workflow**, puis **Run workflow**.
 
 Si la LONAB ne répond pas, le robot prend la course principale du programme et déduit le pari du jour de la semaine. Le site le signale.
 
@@ -96,7 +107,7 @@ Si la LONAB ne répond pas, le robot prend la course principale du programme et 
 | Page introuvable (404) | vérifie l'étape 4, puis relance le robot |
 | Passage rouge à l'étape « configure-pages » | le site n'est pas activé : étape 4 |
 | « Programme PMU : réponse 403 » ou « connexion impossible » en bas du site | le PMU refuse la collecte. Le site garde ses dernières données et la saisie à la main marche toujours |
-| Cotes anciennes | aucun départ n'a eu lieu ce jour-là. Lance le robot à la main : il enchaîne ensuite tout seul |
+| Cotes anciennes | l'enchaînement s'est arrêté. Lance le robot une fois à la main : il reprend ensuite tout seul |
 | Passages gris « cancelled » | normal : un passage plus récent a pris la suite |
 
 ## Essayer sur ton ordinateur
