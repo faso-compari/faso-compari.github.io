@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "date": "2026-12-28",
+  "nom": "Prix Tekide (Prix Georges Pastre)",
+  "type": "Quarté",
+  "arrivee": [
+   13,
+   8,
+   17,
+   16
+  ],
+  "source": "estimation",
+  "releve": "2026-12-28T12:39:40.398Z",
+  "plans": [
+   {
+    "but": "souvent",
+    "mise": 1500,
+    "pGain": 0.219,
+    "rendu": 0
+   },
+   {
+    "but": "mise",
+    "mise": 1500,
+    "pGain": 0.219,
+    "rendu": 0
+   },
+   {
+    "but": "gros",
+    "mise": 1500,
+    "pGain": 0.064,
+    "rendu": 0
+   }
+  ]
+ }
+]
