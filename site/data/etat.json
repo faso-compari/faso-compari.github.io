@@ -1,5 +1,5 @@
 {
- "passage": "2026-12-27T21:30:20.278Z",
+ "passage": "2026-12-28T01:16:24.273Z",
  "sources": [
   {
    "nom": "Journal LONAB",
@@ -10,6 +10,11 @@
    "nom": "Programme PMU",
    "ok": true,
    "detail": "R1C5, 45 courses au programme"
+  },
+  {
+   "nom": "Courses passées",
+   "ok": true,
+   "detail": "20 courses de trot ajoutées, à jour au 27/12/2026"
   },
   {
    "nom": "Cotes PMU",
