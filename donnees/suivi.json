@@ -1,6 +1,6 @@
 {
  "2026-12-28": {
-  "releve": "2026-12-28T12:25:38.442Z",
+  "releve": "2026-12-28T12:33:39.028Z",
   "course": {
    "date": "2026-12-28",
    "type": "Quarté",
@@ -70,21 +70,21 @@
     {
      "num": 2,
      "nom": "Eh Man",
-     "pmu": 7.8,
+     "pmu": 7.6,
      "journal": 5.3,
      "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fois sans terminer. 3 victoires en 10 courses."
     },
     {
      "num": 3,
      "nom": "Miatchu",
-     "pmu": 38,
+     "pmu": 39,
      "journal": 27,
      "fiche": "2 fois dans les 5 premiers sur ses 5 dernières courses. 1 victoire en 4 courses."
     },
     {
      "num": 4,
      "nom": "Gemma Dodville",
-     "pmu": 9.2,
+     "pmu": 9.4,
      "journal": 7.3,
      "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 2 victoires en 6 courses."
     },
@@ -126,14 +126,14 @@
     {
      "num": 10,
      "nom": "Maestranzo",
-     "pmu": 40,
+     "pmu": 41,
      "journal": 38.5,
      "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fois sans terminer. 1 victoire en 7 courses."
     },
     {
      "num": 11,
      "nom": "Kavik",
-     "pmu": 79,
+     "pmu": 84,
      "journal": 23,
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 1 fois sans terminer. 1 victoire en 10 courses."
     },
@@ -175,7 +175,7 @@
     {
      "num": 17,
      "nom": "Emsilord",
-     "pmu": 32,
+     "pmu": 31,
      "journal": 36,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 fois sans terminer. 0 victoire en 13 courses."
     },
@@ -192,9 +192,9 @@
    {
     "but": "souvent",
     "mise": 1500,
-    "pGain": 0.214,
-    "pMise": 0.212,
-    "retour": 825,
+    "pGain": 0.213,
+    "pMise": 0.211,
+    "retour": 891,
     "jeux": [
      {
       "jeu": "place",
@@ -209,8 +209,8 @@
         2
        ],
        [
-        8,
-        4
+        2,
+        9
        ]
       ]
      }
@@ -219,9 +219,9 @@
    {
     "but": "mise",
     "mise": 1500,
-    "pGain": 0.214,
-    "pMise": 0.212,
-    "retour": 825,
+    "pGain": 0.213,
+    "pMise": 0.211,
+    "retour": 891,
     "jeux": [
      {
       "jeu": "place",
@@ -236,8 +236,8 @@
         2
        ],
        [
-        8,
-        4
+        2,
+        9
        ]
       ]
      }
