@@ -24,7 +24,7 @@ jobs:
       id-token: write              # demandé par GitHub Pages
     environment:
       name: github-pages
-      url: ${{ steps.publier.outputs.page_url }}
+      url: ${{ steps.publier.outputs.page_url || steps.publier2.outputs.page_url || steps.publier3.outputs.page_url }}
     outputs:
       attente: ${{ steps.robot.outputs.attente }}
       pause: ${{ steps.robot.outputs.pause }}
@@ -60,8 +60,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # Défaut connu de GitHub (actions/deploy-pages, n° 451) : la publication ne trouve pas toujours le paquet qui vient d'être envoyé.
+      # On réessaie deux fois, sans renvoyer le paquet.
       - uses: actions/deploy-pages@v5
         id: publier
+        continue-on-error: true
+      - name: Attendre avant le deuxième essai
+        if: steps.publier.outcome == 'failure'
+        run: sleep 10
+      - uses: actions/deploy-pages@v5
+        id: publier2
+        if: steps.publier.outcome == 'failure'
+        continue-on-error: true
+      - name: Attendre avant le troisième essai
+        if: steps.publier2.outcome == 'failure'
+        run: sleep 40
+      - uses: actions/deploy-pages@v5
+        id: publier3
+        if: steps.publier2.outcome == 'failure'
 
       - name: Noter l'heure
         id: fin
