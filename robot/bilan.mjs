@@ -15,15 +15,16 @@ const gains = r => ({ ordre: r.ordre?.gain || 0, desordre: r.desordre?.gain || 0
 export async function relever(maintenant) {
   const s = lire(SUIVI, {}), B = lire(BILAN, []), notes = [], jour = iso(maintenant); let change = false;
   for (const [d, x] of Object.entries(s)) {
-    if (new Date(x.course.depart).getTime() + 9e5 > maintenant) continue; const m = REG.type[x.course.type].m; let r = null, arrivee = null, source = null, erreur = '';
-    try { const l = await resultat(d); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; if (l.report) ecrire('donnees/reports.json', { ...lire('donnees/reports.json', {}), [l.report.date]: l.report.montant }); } } catch (e) { erreur = e.message; }
+    if (new Date(x.course.depart).getTime() + 9e5 > maintenant) continue; const m = REG.type[x.course.type].m; let r = null, arrivee = null, source = null, erreur = '', feuille = null;
+    try { const l = await resultat(d); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; feuille = l; if (l.report) ecrire('donnees/reports.json', { ...lire('donnees/reports.json', {}), [l.report.date]: l.report.montant }); } } catch (e) { erreur = e.message; }
     if (!r && !B.some(b => b.date === d)) try { // pas encore de feuille : arrivée du PMU et gains estimés
       const c = (await programme(d)).find(c => c.R === x.course.R && c.C === x.course.C); if (c && c.finie) { const L = await partants(d, c.R, c.C); arrivee = c.arrivee || L.filter(p => p.place).sort((a, b) => a.place - b.place).map(p => p.num); const k = calculer(x.course, 'r'); // les cotes finales, gardées pour mesurer ce qui bouge après l'arrêt des jeux
       ajouterLigne('donnees/releves.ndjson', { date: d, finale: true, cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) }); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
     } catch (e) { erreur = e.message; }
     if (r && arrivee && arrivee.length >= m) {
       const e = { date: d, nom: x.course.nom, type: x.course.type, arrivee: arrivee.slice(0, m), source, releve: x.releve, plans: x.plans.map(p => ({ but: p.but, mise: p.mise, pGain: p.pGain, rendu: encaisser(p.jeux, arrivee, m, r) })) }, i = B.findIndex(b => b.date === d);
-      if (i < 0) B.push(e); else B[i] = e; if (source === 'LONAB') delete s[d]; change = true; notes.push(`${d} : ${source}`);
+      if (i < 0) B.push(e); else B[i] = e; if (source === 'LONAB') { // tout ce qu'il faut pour recaler le calcul plus tard : cotes, presse et gains officiels
+        ajouterLigne('donnees/historique.ndjson', { date: d, type: x.course.type, disc: x.course.disc, chevaux: x.course.chevaux.map(({ num, pmu, ref, journal, presse, rang, np }) => ({ num, pmu, ref, journal, presse, rang, np })), feuille }); delete s[d]; } change = true; notes.push(`${d} : ${source}`);
     } else if (d < veille(jour, 10)) { delete s[d]; change = true; notes.push(`${d} : abandonné, aucun résultat trouvé`); } else if (erreur) notes.push(`${d} : ${erreur}`);
   }
   if (change) { ecrire(SUIVI, s); ecrire(BILAN, B.sort((a, b) => a.date < b.date ? -1 : 1)); } return notes;

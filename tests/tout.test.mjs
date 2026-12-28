@@ -70,7 +70,7 @@ test('une journée entière du robot', async t => {
   etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
   // arrivée connue, gains estimés, puis feuille officielle
   etat.finie = true; await passage(DEPART + 40 * 6e4); let b = lireF('site/data/bilan.json'); assert.equal(b[0].source, 'estimation'); assert.deepEqual(lireF('site/data/jour.json').arrivee, ARRIVEE);
-  etat.feuille = true; await passage(DEPART + 5 * 36e5); b = lireF('site/data/bilan.json'); assert.equal(b.length, 1); assert.equal(b[0].source, 'LONAB'); assert.deepEqual(lireF('donnees/suivi.json'), {});
+  etat.feuille = true; await passage(DEPART + 5 * 36e5); b = lireF('site/data/bilan.json'); assert.equal(b.length, 1); assert.equal(b[0].source, 'LONAB'); assert.deepEqual(lireF('donnees/suivi.json'), {}); const h = JSON.parse(fs.readFileSync(path.join(dossier, 'donnees/historique.ndjson'), 'utf8').trim()); assert.equal(h.feuille.gagnant.gain, 9000); assert.equal(h.feuille.gagnant.gagnants, 2000); assert.equal(h.chevaux[5].presse, .95);
   const r = { ordre: 9e6, desordre: 6e4, bonus: 3000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }; b[0].plans.forEach((p, i) => assert.equal(p.rendu, M.encaisser(plans[i].jeux, ARRIVEE, 5, r)));
 });
 test('le soir, le site prépare la course du lendemain et garde le bilan', async () => {
