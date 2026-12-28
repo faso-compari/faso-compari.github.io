@@ -1,5 +1,5 @@
 {
- "passage": "2026-12-28T13:59:31.200Z",
+ "passage": "2026-12-28T14:00:59.227Z",
  "sources": [
   {
    "nom": "Journal LONAB",
@@ -10,11 +10,6 @@
    "nom": "Programme PMU",
    "ok": true,
    "detail": "R1C5, 45 courses au programme"
-  },
-  {
-   "nom": "Résultats",
-   "ok": true,
-   "detail": "2026-12-28 : LONAB"
   }
  ]
 }
