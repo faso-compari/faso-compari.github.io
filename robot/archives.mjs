@@ -1,9 +1,11 @@
-// archives.mjs : lit les feuilles de résultats encore en ligne à la LONAB, pour recaler les gains prévus par le site.
-// Lancé à la main seulement (.github/workflows/archives.yml). Il n'écrit rien : chaque feuille est affichée sur une ligne « @@ » du journal d'exécution.
-import { telecharger } from './outils.mjs';
-import { texteDuPdf } from './lonab.mjs';
+// archives.mjs : relit une année entière de documents encore en ligne à la LONAB, pour recaler le site.
+// Lancé à la main seulement (.github/workflows/archives.yml). Il n'écrit rien : chaque document donne une ligne « @@ » dans le journal d'exécution.
+//   resultats : les feuilles de gains, ligne à ligne.
+//   journaux  : seulement les chiffres du journal hippique (cotes imprimées, classement, listes de la presse), pas ses textes.
+import { telecharger, veille } from './outils.mjs';
+import { texteDuPdf, lireJournal, lireClassement } from './lonab.mjs';
 
-const SITE = 'https://lonab.bf', PAGE = '/resultats-gains-pmub', annee = process.argv[2] || '2026', vus = new Map();
+const SITE = 'https://lonab.bf', annee = process.argv[2] || '2026', quoi = process.argv[3] || 'resultats', PAGE = quoi === 'journaux' ? '/programme-pmub' : '/resultats-gains-pmub', vus = new Map();
 const nom = u => decodeURIComponent(u.split('/').pop()), date = n => { const x = n.match(/(\d{1,2})[-_. ]+(\d{1,2})[-_. ]+(20\d\d)/); return x ? `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}` : null; };
 
 for (let p = 0; p < 80; p++) { // la liste peut tenir sur plusieurs pages : on s'arrête quand une page n'apporte plus rien
@@ -11,8 +13,22 @@ for (let p = 0; p < 80; p++) { // la liste peut tenir sur plusieurs pages : on s
   const L = [...html.matchAll(/href="([^"]+\.pdf)[^"]*"/gi)].map(x => new URL(x[1].replace(/&amp;/g, '&'), SITE).href), neufs = L.filter(u => !vus.has(u)); neufs.forEach(u => vus.set(u, date(nom(u))));
   console.log(`page ${p} : ${L.length} liens, ${neufs.length} nouveaux${p ? '' : ' ; autres pages : ' + [...new Set([...html.matchAll(/[?&]page=(\d+)/g)].map(x => x[1]))].join(',')}`); if (!neufs.length) break;
 }
-const choix = [...vus].filter(([u, d]) => d ? d.startsWith(annee) : /res/i.test(nom(u))); console.log(`${vus.size} fichiers trouvés, ${choix.length} retenus pour ${annee}`);
-let lus = 0; for (const [u, d] of choix) {
-  try { const x = await telecharger(u, 'octets', 2); if (!x) { console.log(`absent ${nom(u)}`); continue; } console.log('@@' + JSON.stringify({ f: nom(u), d, t: texteDuPdf(x).split('\n').map(l => l.trim().replace(/\s{2,}/g, '  ')).filter(Boolean).join('\n') })); lus++; } catch (e) { console.log(`échec ${nom(u)} : ${String(e.message).split('\n')[0].slice(0, 100)}`); }
+let choix = [...vus].filter(([u, d]) => d ? d.startsWith(annee) : quoi === 'resultats' && /res/i.test(nom(u)));
+if (quoi === 'journaux') { // jours absents de la liste : on essaie le nom habituel, rangé dans le mois du jour ou de la veille
+  const connus = new Set(choix.map(x => x[1])), fin = new Date().toISOString().slice(0, 10); let d = `${annee}-01-01`; const plus = [];
+  while (d <= fin && d.startsWith(annee)) { if (!connus.has(d)) for (const m of new Set([d.slice(0, 7), veille(d).slice(0, 7)])) plus.push([`${SITE}/sites/default/files/${m}/JH_PMUB_DU_${d.split('-').reverse().join('-')}.pdf`, d]); d = veille(d, -1); }
+  console.log(`${plus.length} adresses à essayer en plus`); if (connus.size > 5) choix = choix.concat(plus);
 }
-console.log(`${lus} feuilles lues`);
+console.log(`${vus.size} fichiers trouvés, ${choix.length} retenus pour ${annee}`);
+
+const faits = new Set(); let lus = 0;
+for (const [u, d] of choix) {
+  if (quoi === 'journaux' && faits.has(d)) continue;
+  try {
+    const x = await telecharger(u, 'octets', 2); if (!x) { console.log(`absent ${nom(u)}`); continue; } const t = texteDuPdf(x); lus++; faits.add(d);
+    if (quoi !== 'journaux') { console.log('@@' + JSON.stringify({ f: nom(u), d, t: t.split('\n').map(l => l.trim().replace(/\s{2,}/g, '  ')).filter(Boolean).join('\n') })); continue; }
+    const j = lireJournal(t, d), n = j ? j.partants : +(t.match(/(\d{1,2})\s+CONCURRENTS/) || [0, 20])[1], c = lireClassement(t, n);
+    console.log('@@' + JSON.stringify({ f: nom(u), d, ...(j ? { type: j.type, n, C: j.C, nom: j.nom, cotes: j.journaux } : { illisible: true, n, titre: (t.match(/.{0,12}(?:4\s*\+\s*1|QUART|TIERC).{0,60}/i) || [''])[0].trim() }), ...c }));
+  } catch (e) { console.log(`échec ${nom(u)} : ${String(e.message).split('\n')[0].slice(0, 100)}`); }
+}
+console.log(`${lus} documents lus`);

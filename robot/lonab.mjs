@@ -37,6 +37,18 @@ export function lireJournal(texte, jour) {
   return { type, partants: +n[1], C: c ? +c[1] : null, nom: nom ? nom[1].trim() : '', entete: tete.slice(0, 1200), arret: h ? `${h[1].padStart(2, '0')}:${h[2]}` : null, journaux: lignes.slice(0, 2) };
 }
 
+// Ce que le journal conseille à ses lecteurs : favoris, secondes chances, outsiders, gros outsiders, listes de la presse. Le public de la LONAB joue avec cette page sous les yeux.
+export function lireClassement(texte, n) {
+  const L = sansAccent(texte).replace(/[–—−]/g, '-').split('\n'), bons = l => l.map(Number).filter(x => x >= 1 && x <= n), i = L.findIndex(l => /SECONDES\s+CHANCES/.test(l) && /OUTSIDERS/.test(l)), r = { favoris: [], secondes: [], outsiders: [], gros: [], presse: [], aptitudes: {} };
+  const fav = L.map(l => l.match(/FAVORIS\s*:\s*((?:\d{1,2}\s*-?\s*)+)/)).find(Boolean); if (fav) r.favoris = bons(fav[1].match(/\d+/g));
+  if (i >= 0) {
+    const t = L[i], g = t.search(/GROS\s+OUTSIDERS/), o = t.search(/OUTSIDERS/), col = [['secondes', t.search(/SECONDES/)], ['outsiders', o === g + 5 ? -1 : o], ['gros', g]].filter(c => c[1] >= 0);
+    for (const l of L.slice(i + 1, i + 18)) { for (const x of l.matchAll(/(?:^|\s{2,})(\d{1,2})\s*-\s*(?=[A-Z])/g)) { const pos = x.index + x[0].search(/\d/), c = col.reduce((a, b) => Math.abs(b[1] - pos) < Math.abs(a[1] - pos) ? b : a); if (Math.abs(c[1] - pos) < 30) r[c[0]].push(...bons([x[1]])); } }
+  }
+  for (const l of L) { const a = l.match(/(FORME|CLASSE|PROGRES|REGULARITE)\s*:\s*((?:\d{1,2}\s*-\s*){2,}\d{1,2})/); if (a) r.aptitudes[a[1].toLowerCase()] = bons(a[2].match(/\d+/g)); if (/FAVORIS|FORME|CLASSE|PROGRES|REGULARITE|ARRIVEE|NPO/.test(l)) continue; for (const x of l.matchAll(/(?<![\d/])((?:\d{1,2}\s*-\s*){5,}\d{1,2})(?![\d/])/g)) { const v = x[1].match(/\d+/g).map(Number); if (v.every(k => k >= 1 && k <= n) && new Set(v).size === v.length) r.presse.push(v); } }
+  return r;
+}
+
 /* ---------- lecture d'une feuille de résultats ---------- */
 export function lireResultat(texte, jour) {
   const t = sansAccent(texte).toUpperCase(), nb = s => +s.replace(/\D/g, ''), [a, m, j] = jour.split('-'), arr = t.match(/((?:\d{1,2}\s*[-/]\s*)+\d{1,2})[^\n]*?\s*NPO/); if (!arr || !t.includes(`${j}/${m}/${a}`)) return null;
