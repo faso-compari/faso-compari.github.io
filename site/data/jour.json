@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-28T12:33:39.028Z",
- "releve": "2026-12-28T12:33:39.028Z",
+ "genere": "2026-12-28T12:39:40.398Z",
+ "releve": "2026-12-28T12:39:40.398Z",
  "course": {
   "date": "2026-12-28",
   "type": "Quarté",
@@ -70,7 +70,7 @@
    {
     "num": 2,
     "nom": "Eh Man",
-    "pmu": 7.6,
+    "pmu": 7.4,
     "journal": 5.3,
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fois sans terminer. 3 victoires en 10 courses."
    },
@@ -84,7 +84,7 @@
    {
     "num": 4,
     "nom": "Gemma Dodville",
-    "pmu": 9.4,
+    "pmu": 9.6,
     "journal": 7.3,
     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 2 victoires en 6 courses."
    },
@@ -105,14 +105,14 @@
    {
     "num": 7,
     "nom": "Mr Raffles",
-    "pmu": 29,
+    "pmu": 30,
     "journal": 31.5,
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 12 courses."
    },
    {
     "num": 8,
     "nom": "Chateau Esquiule",
-    "pmu": 6.4,
+    "pmu": 6.2,
     "journal": 6.3,
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 1 victoire en 8 courses."
    },
@@ -133,28 +133,28 @@
    {
     "num": 11,
     "nom": "Kavik",
-    "pmu": 84,
+    "pmu": 87,
     "journal": 23,
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 1 fois sans terminer. 1 victoire en 10 courses."
    },
    {
     "num": 12,
     "nom": "Mr Nobody",
-    "pmu": 39,
+    "pmu": 41,
     "journal": 20,
     "fiche": "5 fois dans les 5 premiers sur ses 7 dernières courses. 1 fois sans terminer. 0 victoire en 7 courses."
    },
    {
     "num": 13,
     "nom": "Ovalie",
-    "pmu": 9.6,
+    "pmu": 9.7,
     "journal": 8.4,
     "fiche": "6 fois dans les 5 premiers sur ses 7 dernières courses. 1 fois sans terminer. 1 victoire en 7 courses."
    },
    {
     "num": 14,
     "nom": "Mayka du Reponet",
-    "pmu": 15,
+    "pmu": 16,
     "journal": 13.4,
     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 1 victoire en 8 courses."
    },
@@ -175,14 +175,14 @@
    {
     "num": 17,
     "nom": "Emsilord",
-    "pmu": 31,
+    "pmu": 32,
     "journal": 36,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 fois sans terminer. 0 victoire en 13 courses."
    },
    {
     "num": 18,
     "nom": "Marquis Marine",
-    "pmu": 42,
+    "pmu": 43,
     "journal": 30,
     "fiche": "3 fois dans les 5 premiers sur ses 5 dernières courses. 1 fois sans terminer. 1 victoire en 5 courses."
    }
