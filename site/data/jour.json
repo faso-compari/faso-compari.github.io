@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-28T12:15:49.179Z",
- "releve": "2026-12-28T12:15:49.179Z",
+ "genere": "2026-12-28T12:25:38.442Z",
+ "releve": "2026-12-28T12:25:38.442Z",
  "course": {
   "date": "2026-12-28",
   "type": "Quarté",
@@ -70,28 +70,28 @@
    {
     "num": 2,
     "nom": "Eh Man",
-    "pmu": 8.1,
+    "pmu": 7.8,
     "journal": 5.3,
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fois sans terminer. 3 victoires en 10 courses."
    },
    {
     "num": 3,
     "nom": "Miatchu",
-    "pmu": 37,
+    "pmu": 38,
     "journal": 27,
     "fiche": "2 fois dans les 5 premiers sur ses 5 dernières courses. 1 victoire en 4 courses."
    },
    {
     "num": 4,
     "nom": "Gemma Dodville",
-    "pmu": 9.3,
+    "pmu": 9.2,
     "journal": 7.3,
     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 2 victoires en 6 courses."
    },
    {
     "num": 5,
     "nom": "Morpho",
-    "pmu": 18,
+    "pmu": 19,
     "journal": 26,
     "fiche": "2 fois dans les 5 premiers sur ses 5 dernières courses. 1 fois sans terminer. 2 victoires en 4 courses."
    },
@@ -105,21 +105,21 @@
    {
     "num": 7,
     "nom": "Mr Raffles",
-    "pmu": 28,
+    "pmu": 29,
     "journal": 31.5,
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 12 courses."
    },
    {
     "num": 8,
     "nom": "Chateau Esquiule",
-    "pmu": 6.3,
+    "pmu": 6.4,
     "journal": 6.3,
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 1 victoire en 8 courses."
    },
    {
     "num": 9,
     "nom": "Elle A Tout Ca",
-    "pmu": 8.4,
+    "pmu": 8.3,
     "journal": 21.4,
     "fiche": "3 fois dans les 5 premiers sur ses 6 dernières courses. 1 victoire en 5 courses."
    },
@@ -140,14 +140,14 @@
    {
     "num": 12,
     "nom": "Mr Nobody",
-    "pmu": 38,
+    "pmu": 39,
     "journal": 20,
     "fiche": "5 fois dans les 5 premiers sur ses 7 dernières courses. 1 fois sans terminer. 0 victoire en 7 courses."
    },
    {
     "num": 13,
     "nom": "Ovalie",
-    "pmu": 9.9,
+    "pmu": 9.6,
     "journal": 8.4,
     "fiche": "6 fois dans les 5 premiers sur ses 7 dernières courses. 1 fois sans terminer. 1 victoire en 7 courses."
    },
@@ -161,7 +161,7 @@
    {
     "num": 15,
     "nom": "Mon Coeur du Nord",
-    "pmu": 21,
+    "pmu": 22,
     "journal": 18.5,
     "fiche": "2 fois dans les 5 premiers sur ses 3 dernières courses. 1 fois sans terminer. 1 victoire en 3 courses."
    },
