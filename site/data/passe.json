@@ -8,10 +8,10 @@
    "nom": "Perdre le moins",
    "courses": 346,
    "mise": 519000,
-   "rendu": 417500,
+   "rendu": 403000,
    "marge": 15,
-   "touche": 23,
-   "sansPlusGros": 73
+   "touche": 24,
+   "sansPlusGros": 69
   },
   {
    "nom": "Récupérer ma mise",

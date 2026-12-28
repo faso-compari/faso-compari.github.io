@@ -39,7 +39,7 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 ## 3. Les propositions
 
 - Pour un montant donné, le site compare les couplés, les tickets, les champs, les combinaisons et leurs mélanges sur 5 000 arrivées tirées au sort.
-- « Perdre le moins » cherche les couplés qui paient bien par rapport à leurs chances, donc ceux que le public oublie, sans trop sacrifier la chance de toucher.
+- « Perdre le moins » cherche les couplés qui paient bien par rapport à leurs chances, donc ceux que le public oublie. Dès 1 500 F, il garde au moins 15 % de chances de toucher un gain.
 - Il garde la meilleure selon le but choisi, puis recalcule ses chances sur 20 000 nouveaux tirages. Les chances affichées ne profitent donc pas du tri.
 - Il conseille parfois de miser moins que le montant saisi.
 
@@ -51,7 +51,7 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 
 | Jeu | Misé | Rendu | Pour 100 F joués | Un gain |
 |---|---|---|---|---|
-| Proposition « Perdre le moins » | 519 000 F | 417 500 F | 80 F (± 15) | 23 % |
+| Proposition « Perdre le moins » | 519 000 F | 403 000 F | 78 F (± 15) | 24 % |
 | Proposition « Récupérer ma mise » | 464 300 F | 276 000 F | 59 F (± 5) | 36 % |
 | Proposition « Toucher souvent » | 519 000 F | 279 800 F | 54 F (± 4) | 40 % |
 | Proposition « Viser gros » | 513 100 F | 431 000 F | 84 F (± 18) | 12 % |
@@ -74,7 +74,7 @@ Ce que cela dit :
 
 ### Les chances
 
-- Sur ces 346 courses, « Récupérer ma mise » annonçait 32 % de mises récupérées, et 30 % l'ont été. « Toucher souvent » : 40 % de gains annoncés, 40 % observés. « Perdre le moins » : 27 % annoncés, 23 % observés.
+- Sur ces 346 courses, « Récupérer ma mise » annonçait 32 % de mises récupérées, et 30 % l'ont été. « Toucher souvent » : 40 % de gains annoncés, 40 % observés. « Perdre le moins » : 29 % annoncés, 24 % observés.
 - **Jour facile, jour difficile.** Le site mesure la chance de toucher un gain avec 1 500 F. En 2026, quand elle était sous 33 %, un gain est tombé 33 fois sur 100 ; au-dessus de 47 %, 56 fois sur 100. Le retour moyen, lui, ne dépend pas clairement du jour.
 - Sur 2 800 courses françaises passées, les chances annoncées et observées se tiennent à 3 points près.
 

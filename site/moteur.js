@@ -296,12 +296,13 @@ export function blocsCouples(c, jeu, budget = Infinity, parValeur = false) {
 
 export const BUTS = ['perdre', 'souvent', 'mise', 'gros'];
 // « Perdre le moins » : des couplés ajoutés un par un, selon leur retour moyen et les chances nouvelles qu'ils apportent. Le public joue la presse, ces couplés s'en écartent.
-function couplesRentables(c, budget, jeu) {
-  const s = recherche(c), k = Math.floor(budget / REG.couple.prix), lam = REG.perdre / Math.max(1, k), cand = c.couples.flatMap(x => [{ jeu: 'gagnant', M: x.M, p: x.pG, ev: x.evG / 500 }, { jeu: 'place', M: x.M, p: x.pP, ev: x.evP / 500 }]).filter(x => x.p > .004 && (!jeu || x.jeu === jeu)).sort((a, b) => b.p + REG.perdre * b.ev / 3 - a.p - REG.perdre * a.ev / 3).slice(0, 24 + k);
+function couplesRentables(c, budget, jeu, poids = REG.perdre) {
+  const s = recherche(c), k = Math.floor(budget / REG.couple.prix), lam = poids / Math.max(1, k), cand = c.couples.flatMap(x => [{ jeu: 'gagnant', M: x.M, p: x.pG, ev: x.evG / 500 }, { jeu: 'place', M: x.M, p: x.pP, ev: x.evP / 500 }]).filter(x => x.p > .004 && (!jeu || x.jeu === jeu)).sort((a, b) => b.p + poids * b.ev / 3 - a.p - poids * a.ev / 3).slice(0, 24 + k);
   for (const x of cand) x.g = gainBloc(c, s, { jeu: x.jeu, Ms: [x.M] }); const vu = new Int16Array(s.nb), pris = [];
   const apport = x => { let q = 0; for (let z = 0; z < s.nb; z++) if (x.g[z] > 0 && !vu[z]) q++; return q / s.nb + lam * x.ev; }, compter = (x, d) => { for (let z = 0; z < s.nb; z++) if (x.g[z] > 0) vu[z] += d; }, meilleur = () => cand.filter(x => !pris.includes(x)).reduce((a, x) => { const v = apport(x); return !a || v > a[0] ? [v, x] : a; }, null);
   while (pris.length < k) { const b = meilleur(); if (!b) break; pris.push(b[1]); compter(b[1], 1); }
   for (let tour = 0; tour < 2; tour++) for (let i = 0; i < pris.length; i++) { const [x] = pris.splice(i, 1); compter(x, -1); const b = meilleur(); pris.splice(i, 0, b[1]); compter(b[1], 1); } // un choix peut être remplacé par un meilleur
+  if (!jeu && poids > .3) { let q = 0; for (let z = 0; z < s.nb; z++) if (vu[z]) q++; if (q / s.nb < Math.min(.15, .05 * k)) return couplesRentables(c, budget, jeu, poids - .2); } // jamais moins de 15 % de chances de toucher dès 1 500 F
   return ['gagnant', 'place'].map(j => pris.filter(x => x.jeu === j).sort((a, b) => b.p - a.p)).filter(l => l.length).map(l => ({ jeu: l[0].jeu, genre: l[0].jeu, Ms: l.map(x => x.M), prix: l.length * REG.couple.prix }));
 }
 // Cherche la meilleure façon de placer un montant, selon le but choisi. Peut conseiller de miser moins.
