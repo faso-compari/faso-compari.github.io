@@ -1,164 +1,149 @@
 {
- "date": "2026-12-28",
- "type": "Quarté",
- "partants": 18,
- "C": 5,
- "nom": "PRIX TEKIDE (PRIX GEORGES PASTRE)",
- "entete": "\nfils de The Grey Gatsby a ouvert surement son palmares. Il semble plutot\nbien place pour ses debuts dans les handicaps, mais il va decouvrir\n                                                                             decevant, il va prendre part a son premier handicap en valeur 56               PAU - PRIX TEKIDE (PRIX GEORGES PASTRE)\nl'hippodrome de Pau et va effectuer une semi-rentree. Dans ces conditions,\n                                                                             et va etre muni d'une paire d'œilleres australiennes pour la\n                                                                             premiere fois de sa carriere. Comme d'autres, il peut se placer.\n                                                                                                                                                               18 CONCURRENTS - 5eme COURSE - HAIES\nnous lui avons prefere d'autres candidatures.\n4 - GEMMA DODVILLE : Cette eleve de Mickael Seror est\n                                                                             13 - OVALIE : Cette concurrente de Pierre Lauga a realise de tres             83 000 EUROS (ENV. 54 500 000 CFA) - 3 500 METRES\n      ",
+ "date": "2026-12-29",
+ "type": "4+1",
+ "partants": 13,
+ "C": 1,
+ "nom": "PRIX DE CRAON",
+ "entete": "\nde retour a son sulky. L'opposition directe de              par l'allongement de la distance. Son entourage                      PARIS-VINCENNES - PRIX DE CRAON\nFASHION MONGER (5) !                                        l'annonce au top de sa forme. Si tout se passe bien,\n3 - HERAKLION DESBOIS : Ce protege de                       il devrait lutter pour les premieres places.\n                                                                                                                              13 CONCURRENTS - 1ere COURSE - ATTELE\nPhilippe Gendry n'est plus monte sur un podium              10 - KOMPANY VINCENT : En septembre, ce                       68 000 EUROS (ENV. 44 500 000 F CFA) - 2 700 METRES\na Vincennes depuis novembre 2024. Cela fait\n                                                            fils de Love You s'est classe troisieme d'un\negalement huit courses qu'il n'arrive pas a faire                                                                      Malgre une absence de plus de trois mois, FASHION MONGER (5) s'est plaisamment impose au debut du\nmieux que huitieme. Sa forme est donc tres                  Groupe 3 sur cette piste. Il fait preuve d'une belle\n   ",
  "arret": "12:45",
  "journaux": [
   [
-   3,
-   4,
-   26,
-   6,
-   27,
+   16,
    8,
-   33,
-   5,
-   23,
-   38,
-   24,
-   21,
-   7,
-   12,
-   19,
-   43,
-   37,
-   31
+   70,
+   10,
+   4,
+   18,
+   56,
+   14,
+   13,
+   16,
+   15,
+   29,
+   37
   ],
   [
-   6,
-   7,
-   28,
-   9,
-   25,
-   11,
-   30,
+   17,
+   5,
+   73,
    8,
+   2,
    20,
-   39,
-   22,
-   19,
+   58,
+   12,
    10,
-   15,
-   18,
-   41,
-   35,
-   29
+   14,
+   11,
+   31,
+   40
   ]
  ],
  "classement": {
   "favoris": [
-   8,
-   1,
+   5,
    2,
    4,
-   13,
-   6,
-   14
-  ],
-  "secondes": [
    9,
    11,
-   12,
-   15
+   10,
+   8
+  ],
+  "secondes": [
+   1,
+   6
   ],
   "outsiders": [
-   7,
-   18,
-   3,
-   5
+   13,
+   12
   ],
   "gros": [
-   16,
-   10,
-   17
+   3,
+   7
   ],
   "presse": [
    [
-    4,
-    8,
-    13,
-    3,
-    1,
-    9,
     5,
+    11,
     2,
-    12
-   ],
-   [
-    13,
-    9,
-    3,
-    8,
-    16,
     4,
-    2,
-    15,
+    9,
+    8,
+    1,
+    10,
     6
    ],
    [
-    8,
-    13,
     5,
-    1,
+    4,
     2,
-    15,
+    1,
     10,
     6,
-    14
-   ],
-   [
-    8,
-    2,
-    5,
-    1,
-    4,
-    13,
+    11,
     9,
-    14
+    12
    ],
    [
-    6,
-    8,
-    2,
+    11,
+    5,
     4,
-    7,
+    12,
+    9,
     10,
-    15,
-    16,
-    1
+    1,
+    2,
+    13
+   ],
+   [
+    5,
+    1,
+    11,
+    8,
+    9,
+    4,
+    2,
+    6,
+    10
+   ],
+   [
+    5,
+    11,
+    1,
+    4,
+    10,
+    2,
+    6,
+    12
    ]
   ],
   "aptitudes": {
    "forme": [
-    4,
-    13,
     2,
-    14,
-    6
-   ],
-   "classe": [
     1,
-    8,
-    11,
-    12,
+    5,
+    4,
     9
    ],
+   "classe": [
+    6,
+    1,
+    11,
+    10,
+    12
+   ],
    "progres": [
-    15,
-    9,
-    2,
-    3,
-    8
+    4,
+    12,
+    1,
+    11,
+    6
    ],
    "regularite": [
-    13,
-    14,
-    11,
-    4,
-    12
+    10,
+    6,
+    1,
+    5,
+    2
    ]
   }
  }

@@ -1,1 +1,337 @@
-{}
+{
+ "2026-12-29": {
+  "releve": "2026-12-28T15:07:59.532Z",
+  "course": {
+   "date": "2026-12-29",
+   "type": "4+1",
+   "typeSur": true,
+   "R": 1,
+   "C": 1,
+   "nom": "Prix de Craon",
+   "hippodrome": "Vincennes",
+   "distance": 2700,
+   "disc": "trot",
+   "monte": false,
+   "depart": "2026-12-29T12:55:00.000Z",
+   "arret": "12:45",
+   "cagO": 0,
+   "cagD": 0,
+   "origine": "journal",
+   "journaux": [
+    [
+     16,
+     8,
+     70,
+     10,
+     4,
+     18,
+     56,
+     14,
+     13,
+     16,
+     15,
+     29,
+     37
+    ],
+    [
+     17,
+     5,
+     73,
+     8,
+     2,
+     20,
+     58,
+     12,
+     10,
+     14,
+     11,
+     31,
+     40
+    ]
+   ],
+   "chevaux": [
+    {
+     "num": 1,
+     "nom": "Patton (Swe)",
+     "pmu": 16.5,
+     "journal": 16.5,
+     "presse": 0.64,
+     "rang": "seconde",
+     "niveau": 1.09,
+     "driver": -0.031,
+     "faute": 0.161,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 3 victoires en 5 courses. Pieds nus. Driver qui fait moins bien que ses cotes."
+    },
+    {
+     "num": 2,
+     "nom": "El Dorado Bar",
+     "pmu": 6.3,
+     "journal": 6.3,
+     "presse": 0.56,
+     "rang": "favori",
+     "niveau": 2.15,
+     "driver": -0.017,
+     "faute": 0.265,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 6 victoires en 19 courses."
+    },
+    {
+     "num": 3,
+     "nom": "Heraklion Desbois",
+     "pmu": 71.5,
+     "journal": 71.5,
+     "presse": 0,
+     "rang": "gros",
+     "niveau": 1.15,
+     "driver": 0.068,
+     "faute": 0.188,
+     "repos": false,
+     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 2 victoires en 158 courses. Pieds nus. Driver qui fait mieux que ses cotes."
+    },
+    {
+     "num": 4,
+     "nom": "Kiss Me Again",
+     "pmu": 8.9,
+     "journal": 8.9,
+     "presse": 0.72,
+     "rang": "favori",
+     "niveau": 2.24,
+     "driver": 0.032,
+     "faute": 0.121,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 10 victoires en 33 courses. Driver qui fait mieux que ses cotes. Entourage confiant."
+    },
+    {
+     "num": 5,
+     "nom": "Fashion Monger",
+     "pmu": 2.8,
+     "journal": 2.8,
+     "presse": 0.98,
+     "rang": "favori",
+     "niveau": 2.97,
+     "driver": 0,
+     "faute": 0.045,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 7 dernières courses. 4 victoires en 7 courses. Pieds nus."
+    },
+    {
+     "num": 6,
+     "nom": "Every Time Winner",
+     "pmu": 19,
+     "journal": 19,
+     "presse": 0.28,
+     "rang": "seconde",
+     "niveau": 2.09,
+     "driver": 0.026,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 3 victoires en 28 courses. Pieds nus."
+    },
+    {
+     "num": 7,
+     "nom": "Mateo Di Quattro",
+     "pmu": 57,
+     "journal": 57,
+     "presse": 0,
+     "rang": "gros",
+     "niveau": 1.02,
+     "driver": -0.031,
+     "faute": 0.05,
+     "repos": false,
+     "fiche": "1 fois dans les 5 premiers sur ses 6 dernières courses. 3 victoires en 21 courses. Pieds nus. Driver qui fait moins bien que ses cotes."
+    },
+    {
+     "num": 8,
+     "nom": "Caviar From Mine",
+     "pmu": 13,
+     "journal": 13,
+     "presse": 0.24,
+     "rang": "favori",
+     "niveau": 0.91,
+     "driver": 0.009,
+     "faute": 0.272,
+     "repos": false,
+     "fiche": "1 fois dans les 5 premiers sur ses 6 dernières courses. 2 fautes. 5 victoires en 15 courses. Pieds nus."
+    },
+    {
+     "num": 9,
+     "nom": "Pantocrator",
+     "pmu": 11.4,
+     "journal": 11.4,
+     "presse": 0.42,
+     "rang": "favori",
+     "niveau": 1.7,
+     "driver": 0.006,
+     "faute": 0.121,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 3 victoires en 18 courses. Pieds nus."
+    },
+    {
+     "num": 10,
+     "nom": "Kompany Vincent",
+     "pmu": 15,
+     "journal": 15,
+     "presse": 0.44,
+     "rang": "favori",
+     "niveau": 2.12,
+     "driver": -0.011,
+     "faute": 0.188,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 10 victoires en 36 courses. Pieds nus. Entourage confiant."
+    },
+    {
+     "num": 11,
+     "nom": "Competivo",
+     "pmu": 12.8,
+     "journal": 12.8,
+     "presse": 0.8,
+     "rang": "favori",
+     "niveau": 2.64,
+     "driver": 0.036,
+     "faute": 0.05,
+     "repos": false,
+     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 2 victoires en 11 courses. Pieds nus. Driver qui fait mieux que ses cotes."
+    },
+    {
+     "num": 12,
+     "nom": "Jibi du Fruitier",
+     "pmu": 30,
+     "journal": 30,
+     "presse": 0.24,
+     "rang": "outsider",
+     "niveau": 1.95,
+     "driver": -0.03,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 77 courses. Pieds nus."
+    },
+    {
+     "num": 13,
+     "nom": "Helios Somolli",
+     "pmu": 38.5,
+     "journal": 38.5,
+     "presse": 0.04,
+     "rang": "outsider",
+     "niveau": 0.68,
+     "driver": 0.049,
+     "faute": 0.121,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 13 victoires en 54 courses. Driver qui fait mieux que ses cotes."
+    }
+   ]
+  },
+  "plans": [
+   {
+    "but": "perdre",
+    "mise": 1500,
+    "pGain": 0.257,
+    "pMise": 0.096,
+    "retour": 1308,
+    "jeux": [
+     {
+      "jeu": "gagnant",
+      "genre": "gagnant",
+      "combinaisons": [
+       [
+        2,
+        9
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "souvent",
+    "mise": 1500,
+    "pGain": 0.442,
+    "pMise": 0.206,
+    "retour": 575,
+    "jeux": [
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        11
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "mise",
+    "mise": 1000,
+    "pGain": 0.355,
+    "pMise": 0.303,
+    "retour": 371,
+    "jeux": [
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "gros",
+    "mise": 1500,
+    "pGain": 0.096,
+    "pMise": 0.096,
+    "retour": 1594,
+    "jeux": [
+     {
+      "jeu": "gagnant",
+      "genre": "gagnant",
+      "combinaisons": [
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        2,
+        4
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
