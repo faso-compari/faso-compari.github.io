@@ -1,7 +1,7 @@
 // analyse.mjs : retrouve la course du jour, réunit les informations et écrit site/data/jour.json.
 import { cle, titre, lire } from './outils.mjs';
 import { passe, musique } from './forces.mjs';
-import { calculer, proposer, enNumeros, stadeSelon, BUTS } from '../site/moteur.js';
+import { calculer, proposer, parJeu, enNumeros, stadeSelon } from '../site/moteur.js';
 
 const DISC = { ATTELE: 'trot', MONTE: 'trot', PLAT: 'plat', HAIE: 'obstacle', STEEPLECHASE: 'obstacle', CROSS: 'obstacle' };
 // Sans journal, le pari se déduit du jour de la semaine (habitude observée en décembre 2026, dimanche en premier)
@@ -39,12 +39,14 @@ export function construireCourse(jour, c, liste, journal, forces) {
     // sans journal, on devine ses cotes : le journal imprime des écarts plus serrés que le PMU
     return { num: p.num, nom: titre(p.nom), pmu: sansPmu ? jn && x(jn, 1) : p.cote, journal: jn ? x(jn, 1) : p.cote && !sansPmu ? x(Math.exp(.73 * (Math.log(p.cote) - moy) + 2.9), 1) : null, ...(p.ref && !sansPmu ? { ref: p.ref } : {}), ...(note(p.num) != null ? { presse: note(p.num) } : {}), ...(rang(p.num) ? { rang: GROUPE[rang(p.num)] } : {}), ...(p.np ? { np: true } : {}), ...(f || {}), fiche: fiche(p, disc, f) };
   });
-  return { date: jour, type: journal ? journal.type : SEMAINE[new Date(jour + 'T12:00:00Z').getUTCDay()], typeSur: !!journal, R: c.R, C: c.C, nom: titre(c.nom), hippodrome: titre(c.hippodrome), distance: c.distance, disc, monte,
+  return { date: jour, type: journal ? journal.type : SEMAINE[new Date(jour + 'T12:00:00Z').getUTCDay()], typeSur: !!journal, R: c.R, C: c.C, nom: titre(c.nom), hippodrome: titre(c.hippodrome), distance: c.distance, disc, monte, ...(c.auto != null ? { auto: c.auto } : {}),
     depart: dep.toISOString(), arret: journal?.arret || new Date(dep - 6e5).toISOString().slice(11, 16), cagO: (cag[0] || 0) * 1e6, cagD: (cag[1] || 0) * 1e6, origine: sansPmu ? 'journal' : 'pmu', ...(J ? { journaux: J } : {}), chevaux };
 }
 
-// Les quatre propositions de référence à 1 500 F, écrites en numéros pour être vérifiées après la course
+// Un jeu de chaque sorte, écrit en numéros pour être vérifié après la course : 1 500 F au plus, ou la plus petite combinaison quand elle coûte davantage
 export function plansReference(course, releve, budget = 1500) {
   const c = calculer(course, course.origine === 'journal' ? 'a' : stadeSelon((new Date(course.depart) - new Date(releve)) / 6e4)); if (!c) return null;
-  return BUTS.map(but => { const p = proposer(c, budget, but).choix; return { but, mise: p.mise, pGain: Math.round(1e3 * p.pGain) / 1e3, pMise: Math.round(1e3 * p.pMise) / 1e3, retour: Math.round(p.retour), jeux: p.blocs.map(b => ({ jeu: b.jeu, genre: b.genre, combinaisons: enNumeros(c, b) })) }; });
+  const J = parJeu(c, budget, 'perdre', 'principal'), un = g => { const x = J.find(x => x.genre === g); return x.bloc ? x : parJeu(c, x.mini, 'perdre', 'principal').find(x => x.genre === g); };
+  const k = proposer(c, budget, 'perdre', 'couples')?.choix, L = [...['tickets', 'champ', 'combinaison'].map(g => [g, un(g)]).filter(x => x[1].bloc).map(([g, x]) => [g, { ...x, blocs: [x.bloc] }]), ...(k ? [['couples', k]] : [])];
+  return L.map(([but, p]) => ({ but, mise: p.mise, pGain: Math.round(1e3 * p.pGain) / 1e3, pMise: Math.round(1e3 * p.pMise) / 1e3, retour: Math.round(p.retour), jeux: p.blocs.map(b => ({ jeu: b.jeu, genre: b.genre, combinaisons: enNumeros(c, b) })) }));
 }

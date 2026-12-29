@@ -1,98 +1,232 @@
 {
  "annee": 2026,
  "courses": 346,
- "propositions": 4,
- "note": "Propositions à 1 500 F, puis chaque jeu pour 1 800 F au plus. Cotes du PMU 30 minutes avant le départ, vrais gains de la LONAB. Réglages appris sur une moitié des courses et essayés sur l'autre, moyenne de deux découpages.",
- "lignes": [
+ "note": "Cotes du PMU 30 minutes avant le départ, vrais gains de la LONAB. Réglages appris sur une moitié des courses et essayés sur l'autre, moyenne de deux découpages. rendu : sans l'ordre exact. ordres : les ordres exacts trouvés dans l'année, à part.",
+ "groupes": [
   {
-   "nom": "Perdre le moins",
-   "courses": 346,
-   "mise": 518800,
-   "rendu": 413000,
-   "marge": 15,
-   "touche": 25,
-   "sansPlusGros": 71
+   "titre": "Tickets, champs et combinaisons, 1 500 F au plus par course",
+   "lignes": [
+    {
+     "nom": "Perdre le moins",
+     "courses": 346,
+     "mise": 420200,
+     "rendu": 206800,
+     "marge": 19,
+     "ordres": [
+      {
+       "date": "2026-03-21",
+       "type": "Tiercé",
+       "gain": 24000
+      },
+      {
+       "date": "2026-12-12",
+       "type": "Tiercé",
+       "gain": 12000
+      },
+      {
+       "date": "2026-12-21",
+       "type": "Quarté",
+       "gain": 355500
+      }
+     ],
+     "touche": 10
+    },
+    {
+     "nom": "Toucher souvent",
+     "courses": 346,
+     "mise": 500500,
+     "rendu": 214000,
+     "marge": 17,
+     "ordres": [
+      {
+       "date": "2026-07-25",
+       "type": "Tiercé",
+       "gain": 8000
+      },
+      {
+       "date": "2026-12-12",
+       "type": "Tiercé",
+       "gain": 12000
+      }
+     ],
+     "touche": 15
+    },
+    {
+     "nom": "Récupérer ma mise",
+     "courses": 346,
+     "mise": 428500,
+     "rendu": 246000,
+     "marge": 23,
+     "ordres": [
+      {
+       "date": "2026-03-18",
+       "type": "4+1",
+       "gain": 1705500
+      },
+      {
+       "date": "2026-03-21",
+       "type": "Tiercé",
+       "gain": 24000
+      },
+      {
+       "date": "2026-12-12",
+       "type": "Tiercé",
+       "gain": 12000
+      },
+      {
+       "date": "2026-12-21",
+       "type": "Quarté",
+       "gain": 355500
+      }
+     ],
+     "touche": 9
+    },
+    {
+     "nom": "Viser gros",
+     "courses": 346,
+     "mise": 496700,
+     "rendu": 161300,
+     "marge": 11,
+     "ordres": [
+      {
+       "date": "2026-03-18",
+       "type": "4+1",
+       "gain": 1705500
+      },
+      {
+       "date": "2026-03-21",
+       "type": "Tiercé",
+       "gain": 24000
+      },
+      {
+       "date": "2026-12-12",
+       "type": "Tiercé",
+       "gain": 12000
+      },
+      {
+       "date": "2026-12-21",
+       "type": "Quarté",
+       "gain": 355500
+      }
+     ],
+     "touche": 7
+    }
+   ]
   },
   {
-   "nom": "Récupérer ma mise",
-   "courses": 346,
-   "mise": 463500,
-   "rendu": 282300,
-   "marge": 6,
-   "touche": 36,
-   "sansPlusGros": 59
+   "titre": "Un seul jeu, 1 500 F au plus (combinaison : 1 800 F au plus)",
+   "lignes": [
+    {
+     "nom": "Tickets simples",
+     "courses": 346,
+     "mise": 499200,
+     "rendu": 159800,
+     "marge": 10,
+     "ordres": [
+      {
+       "date": "2026-03-21",
+       "type": "Tiercé",
+       "gain": 24000
+      },
+      {
+       "date": "2026-12-12",
+       "type": "Tiercé",
+       "gain": 12000
+      },
+      {
+       "date": "2026-12-21",
+       "type": "Quarté",
+       "gain": 355500
+      }
+     ],
+     "touche": 10
+    },
+    {
+     "nom": "Champ réduit",
+     "courses": 346,
+     "mise": 500500,
+     "rendu": 254800,
+     "marge": 19,
+     "ordres": [
+      {
+       "date": "2026-03-02",
+       "type": "Quarté",
+       "gain": 23500
+      },
+      {
+       "date": "2026-03-18",
+       "type": "4+1",
+       "gain": 1705500
+      },
+      {
+       "date": "2026-03-21",
+       "type": "Tiercé",
+       "gain": 24000
+      },
+      {
+       "date": "2026-07-25",
+       "type": "Tiercé",
+       "gain": 8000
+      },
+      {
+       "date": "2026-12-21",
+       "type": "Quarté",
+       "gain": 355500
+      }
+     ],
+     "touche": 12
+    },
+    {
+     "nom": "Combinaison",
+     "courses": 346,
+     "mise": 465000,
+     "rendu": 164000,
+     "marge": 9,
+     "ordres": [],
+     "touche": 9
+    }
+   ]
   },
   {
-   "nom": "Toucher souvent",
-   "courses": 346,
-   "mise": 519000,
-   "rendu": 286000,
-   "marge": 5,
-   "touche": 41,
-   "sansPlusGros": 53
-  },
-  {
-   "nom": "Viser gros",
-   "courses": 346,
-   "mise": 504500,
-   "rendu": 420300,
-   "marge": 18,
-   "touche": 11,
-   "sansPlusGros": 76
-  },
-  {
-   "nom": "Couplé gagnant",
-   "courses": 346,
-   "mise": 519000,
-   "rendu": 376300,
-   "marge": 9,
-   "touche": 21,
-   "sansPlusGros": 70
-  },
-  {
-   "nom": "Couplé placé",
-   "courses": 346,
-   "mise": 519000,
-   "rendu": 286000,
-   "marge": 5,
-   "touche": 41,
-   "sansPlusGros": 53
-  },
-  {
-   "nom": "Tickets simples",
-   "courses": 346,
-   "mise": 585800,
-   "rendu": 575300,
-   "marge": 51,
-   "touche": 14,
-   "sansPlusGros": 48
-  },
-  {
-   "nom": "Champ réduit",
-   "courses": 346,
-   "mise": 585800,
-   "rendu": 262000,
-   "marge": 15,
-   "touche": 16,
-   "sansPlusGros": 32
-  },
-  {
-   "nom": "Combinaison",
-   "courses": 346,
-   "mise": 465000,
-   "rendu": 158500,
-   "marge": 12,
-   "touche": 9,
-   "sansPlusGros": 25
-  },
-  {
-   "nom": "Champ à 2X",
-   "courses": 346,
-   "mise": 511800,
-   "rendu": 138500,
-   "marge": 10,
-   "touche": 6,
-   "sansPlusGros": 20
+   "titre": "Couplés, 1 500 F au plus par course",
+   "lignes": [
+    {
+     "nom": "Perdre le moins",
+     "courses": 346,
+     "mise": 519000,
+     "rendu": 309300,
+     "marge": 11,
+     "ordres": [],
+     "touche": 25
+    },
+    {
+     "nom": "Toucher souvent",
+     "courses": 346,
+     "mise": 519000,
+     "rendu": 249300,
+     "marge": 4,
+     "ordres": [],
+     "touche": 38
+    },
+    {
+     "nom": "Récupérer ma mise",
+     "courses": 346,
+     "mise": 469300,
+     "rendu": 245000,
+     "marge": 5,
+     "ordres": [],
+     "touche": 34
+    },
+    {
+     "nom": "Viser gros",
+     "courses": 346,
+     "mise": 506500,
+     "rendu": 458800,
+     "marge": 20,
+     "ordres": [],
+     "touche": 10
+    }
+   ]
   }
  ]
 }

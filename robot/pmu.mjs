@@ -11,10 +11,12 @@ async function demander(suite) {
 export const programme = async jour => lireProgramme(await demander(jma(jour)));
 export const partants = async (jour, R, C) => lirePartants(await demander(`${jma(jour)}/R${R}/C${C}/participants`));
 
+// Au trot, le départ à l'autostart avantage certains numéros. null si le programme n'en dit rien.
+const autostart = c => { const t = [c.conditions, c.categorieParticularite, c.typeDepart].filter(x => typeof x === 'string').join(' '); return /ATTELE|MONTE/.test(c.discipline || '') && t ? /AUTO.?START/i.test(t) : null; };
 export function lireProgramme(j) {
   return (j?.programme?.reunions || []).flatMap(r => (r.courses || []).map(c => ({
     R: r.numOfficiel, C: c.numOrdre, nom: c.libelle || '', hippodrome: r.hippodrome?.libelleCourt || '', pays: r.pays?.code || '', depart: c.heureDepart, distance: c.distance || null,
-    discipline: c.discipline || '', partants: c.nombreDeclaresPartants || 0, finie: !!(c.arriveeDefinitive || c.isArriveeDefinitive), annulee: /ANNUL/.test(c.statut || ''),
+    discipline: c.discipline || '', partants: c.nombreDeclaresPartants || 0, auto: autostart(c), finie: !!(c.arriveeDefinitive || c.isArriveeDefinitive), annulee: /ANNUL/.test(c.statut || ''),
     arrivee: Array.isArray(c.ordreArrivee) ? c.ordreArrivee.flat() : null, quinte: (c.paris || []).some(p => /QUINTE_PLUS/.test(p.codePari || p.typePari || ''))
   })));
 }

@@ -2,7 +2,7 @@
 
 Calculateur gratuit et indépendant pour la course du jour du PMU'B.
 
-- Le visiteur saisit un montant. Le site propose des couplés, des tickets et des champs, avec leurs chances et la perte moyenne.
+- Le visiteur choisit ses jeux (tickets, champs et combinaisons, ou couplés) et saisit un montant. Le site propose quoi jouer, avec les chances et la perte moyenne.
 - Il peut aussi saisir ses propres cotes et composer sa grille.
 - Un robot met le site à jour tout seul : programme, partants, cotes, analyse, puis résultats.
 
@@ -80,7 +80,7 @@ Le premier nombre est la part de l'ordre, le second celle du désordre. Sans cet
 | Toutes les 30 minutes environ, jour et nuit | lit le journal de la LONAB, trouve la course, relève les cotes, refait l'analyse |
 | Premier passage du jour | ajoute les courses de trot de la veille au niveau des chevaux et des drivers |
 | Une heure et demie avant l'arrêt des jeux | passe de plus en plus souvent, jusqu'à 6 minutes avant l'arrêt |
-| Avant l'arrêt des jeux | fige quatre propositions à 1 500 F |
+| Avant l'arrêt des jeux | fige un jeu de chaque sorte, à 1 500 F environ : tickets, champ réduit, combinaison, couplés |
 | Après la course | note ce qu'elles ont rendu, d'abord avec des gains estimés, puis avec la feuille de la LONAB |
 | Deux heures après la course | prépare la course du lendemain, dès que son programme et ses cotes sont publiés |
 

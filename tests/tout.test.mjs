@@ -38,11 +38,29 @@ test('un même cheval ne figure dans tous les couplés que s\'il est très proba
   if (cote < 3) assert.ok(fort);
   for (const but of M.BUTS) for (const b of [1500, 2500, 5000]) for (const p of [M.proposer(c, b, but).choix, ...M.proposer(c, b, but).autres]) { const K = p.blocs.filter(x => x.jeu !== 'principal').flatMap(x => M.enNumeros(c, x)); if (K.length < 3) continue; const u = {}; K.flat().forEach(n => u[n] = (u[n] || 0) + 1); for (const [n, q] of Object.entries(u)) if (n !== '6' || !fort) assert.ok(q <= Math.ceil(2 / 3 * K.length), `${cote} ${but} ${b} : ${JSON.stringify(K)}`); } }
 });
+test('le jeu du public se partage entre toutes les combinaisons, bonus compris', () => {
+  for (const avec of [true, false]) { const co = course(); if (avec) co.chevaux.forEach((h, i) => { h.presse = [.1, .9, .2, 0, .5, .95, 0, .4, 0, .6, 0, .2, .85, 0, 0, 0][i]; }); const c = M.calculer(co); let t = 0; for (const s of c.ens.values()) t += s.q; proche(t, 1);
+    const Q = 0b1111, y = 9; let b = 0; for (let i = 4; i < c.n; i++) if (i !== y) b += c.ens.get(Q | 1 << i).q; proche(c.pp.qBonus(Q, y), b, 1e-12); }
+});
+test('les 120 ordres d\'une combinaison redonnent sa chance', () => { const c = M.calculer(course()), s = [...c.ens.values()].sort((a, b) => b.p - a.p)[3], l = M.ordres(c, s.idx, s.q); assert.equal(l.length, 120); proche(l.reduce((t, x) => t + x.pr, 0), s.p, 1e-12); assert.ok(l.every(x => x.gain > 0 && x.mu > 0)); });
+test('« tickets, champs et combinaisons » : jamais de couplé, et pas le même cheval dans tous les tickets', () => {
+  for (const type of ['4+1', 'Quarté', 'Tiercé']) { const c = M.calculer(course(type)); for (const b of [400, 1500, 3000, 10000]) for (const but of M.BUTS) for (const p of (r => [r.choix, ...r.autres])(M.proposer(c, b, but, 'principal'))) {
+    assert.ok(p.mise > 0 && p.mise <= b); assert.ok(p.blocs.every(x => x.jeu === 'principal')); assert.ok(p.pOrdre >= 0 && p.pOrdre < .5);
+    const k = p.blocs[0], K = M.enNumeros(c, k); assert.equal(K.length * c.R.prix, k.prix); assert.ok(K.every(t => new Set(t).size === c.m)); if (k.genre !== 'tickets') continue; assert.equal(new Set(k.Ms).size, k.Ms.length);
+    if (K.length >= 5) { const u = {}; K.flat().forEach(n => u[n] = (u[n] || 0) + 1); for (const [n, q] of Object.entries(u)) assert.ok(q <= Math.ceil(.8 * K.length) || c.top[n - 1] >= .75, `${type} ${b} ${but} : le ${n} est dans ${q} tickets sur ${K.length}`); } } }
+  assert.ok(M.proposer(M.calculer(course()), 1500, 'gros', 'couples').choix.blocs.every(x => x.jeu !== 'principal')); assert.equal(M.proposer(M.calculer(course()), 300, 'mise', 'couples'), null);
+});
+test('un champ garde ses bases à leur place et le X à la sienne', () => {
+  const c = M.calculer(course()), L = M.parJeu(c, 3000, 'perdre', 'principal'), un = L.find(x => x.genre === 'champ').bloc, deux = L.find(x => x.genre === 'champ2').bloc; const K = M.enNumeros(c, un), x = un.motif.indexOf(-1);
+  assert.equal(un.motif.filter(i => i < 0).length, 1); K.forEach((t, k) => t.forEach((n, j) => assert.equal(n, c.chevaux[j === x ? un.X[k] : un.motif[j]].num)));
+  const D = M.enNumeros(c, deux), p = deux.motif.flatMap((i, j) => i < 0 ? [j] : []); assert.equal(p.length, 2); assert.equal(D.length, deux.X.length * (deux.X.length - 1)); for (const t of D) { const r = [...t]; [r[p[0]], r[p[1]]] = [r[p[1]], r[p[0]]]; assert.ok(D.some(y => y.join() === r.join())); }
+});
 test('un champ total couvre tous les autres chevaux', () => { const c = M.calculer(course()), t = M.parJeu(c, 10000, 'mise').find(x => x.genre === 'total').bloc; assert.equal(t.X.length, 12); assert.equal(t.prix, 3600); proche(M.chance(c, t.Ms), M.chance(c, [...t.Ms, ...t.Ms])); });
 test('la grille variée respecte ses règles', () => { const c = M.calculer(course()), g = M.choisir(c, 5, 'mixte', true), n = {}; g.forEach(s => s.idx.forEach(i => n[i] = (n[i] || 0) + 1)); assert.equal(g.length, 5); assert.ok(Math.max(...Object.values(n)) <= 3); });
 test('les gains sont comptés comme au guichet', () => {
   const r = { ordre: 1e6, desordre: 1e5, bonus: 5000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }, a = [6, 13, 5, 2, 12], t = (jeu, k) => M.encaisser([{ jeu, combinaisons: [k] }], a, 5, r);
   assert.equal(t('principal', [6, 13, 5, 2, 12]), 1e6); assert.equal(t('principal', [13, 6, 5, 2, 12]), 1e5); assert.equal(t('principal', [6, 13, 5, 2, 9]), 5000); assert.equal(t('principal', [6, 13, 5, 12, 9]), 0);
+  assert.equal(M.encaisser([{ jeu: 'principal', genre: 'combinaison', combinaisons: [[6, 13, 5, 2, 12]] }], a, 5, r), 1e5); // une combinaison simple compte en désordre
   assert.equal(t('gagnant', [13, 6]), 9000); assert.equal(t('gagnant', [6, 5]), 0); assert.equal(t('place', [6, 13]), 2500); assert.equal(t('place', [5, 6]), 3000); assert.equal(t('place', [5, 13]), 4000);
 });
 test('le journal et la feuille de résultats se lisent', () => {
@@ -70,7 +88,7 @@ test('une journée entière du robot', async t => {
   assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('donnees/forces.json').chevaux['ALPHA TEST'][1], 11);
   // vingt minutes avant l'arrêt des jeux : une cote bouge, un cheval se retire, le relais s'enclenche
   etat.cotes = COTES.map((x, i) => i === 5 ? 2.9 : x); etat.np = [16]; const tard = await passage(DEPART - 30 * 6e4), k = lireF('site/data/jour.json'); assert.equal(tard.attente, 8 * 60); assert.equal(tard.pause, false); assert.equal(k.course.chevaux[5].pmu, 2.9); assert.equal(k.course.chevaux[15].np, true);
-  const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 4); assert.ok(plans.every(p => p.mise <= 1500 && !p.jeux.some(x => x.combinaisons.flat().includes(16))));
+  const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 4); assert.deepEqual(plans.map(p => p.but), ['tickets', 'champ', 'combinaison', 'couples']); assert.ok(plans.every(p => p.mise <= (p.but === 'combinaison' ? 1800 : 1500) && !p.jeux.some(x => x.combinaisons.flat().includes(16)))); assert.equal(k.course.auto, true);
   // après l'arrêt des jeux, plus rien ne change dans les propositions figées
   etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
   // arrivée connue, gains estimés, puis feuille officielle

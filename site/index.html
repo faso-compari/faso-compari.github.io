@@ -14,21 +14,26 @@
 <p id="difficulte" hidden></p>
 <div class="jeu">
 <form id="formMise" autocomplete="off">
+<fieldset><legend>Tu joues à quoi ?</legend><div class="buts sortes">
+<label><input type="radio" name="jeu" value="principal" id="jeu-principal" checked><span>Tickets, champs et combinaisons</span></label>
+<label><input type="radio" name="jeu" value="couples" id="jeu-couples"><span>Couplés</span></label>
+<label><input type="radio" name="jeu" value="tous" id="jeu-tous"><span>Tout</span></label>
+</div></fieldset>
 <div><label for="montant">Combien veux-tu miser ?</label><div class="montant"><input id="montant" type="number" inputmode="numeric" min="200" max="10000" step="100" value="1500"><span>F CFA</span></div>
 <div class="puces" id="puces"></div><p class="hint" id="aideMontant" style="color:#dcefe2"></p></div>
 <fieldset><legend>Ton but</legend><div class="buts">
-<label><input type="radio" name="but" value="mise" id="but-mise" checked><span>Récupérer ma mise<small>La meilleure chance de toucher au moins ce que tu mises.</small></span></label>
+<label><input type="radio" name="but" value="perdre" id="but-perdre" checked><span>Perdre le moins<small>Conseillé : le meilleur retour moyen, avec des chances correctes.</small></span></label>
 <label><input type="radio" name="but" value="souvent" id="but-souvent"><span>Toucher souvent<small>Plus de petits gains, souvent inférieurs à la mise.</small></span></label>
-<label><input type="radio" name="but" value="perdre" id="but-perdre"><span>Perdre le moins<small>Le meilleur retour moyen, mais on touche moins souvent.</small></span></label>
+<label><input type="radio" name="but" value="mise" id="but-mise"><span>Récupérer ma mise<small>La meilleure chance de toucher au moins ce que tu mises.</small></span></label>
 <label><input type="radio" name="but" value="gros" id="but-gros"><span>Viser gros<small>Rarement gagnant, mais au moins dix fois la mise.</small></span></label>
 </div></fieldset></form>
 <div><div class="bon" id="bon" aria-live="polite"><p>Calcul en cours...</p></div><div class="autres" id="autres"></div></div>
 </div></div></header>
 
 <main>
-<section class="band"><div class="in"><h2 id="titreJeux">Ta mise, jeu par jeu</h2><p style="margin-top:8px">La même somme placée dans chaque jeu, du ticket simple au champ total. Choisis une ligne pour la voir en grand.</p>
+<section class="band"><div class="in"><h2 id="titreJeux">Ta mise, jeu par jeu</h2><p style="margin-top:8px">La même somme placée dans chaque jeu. Choisis une ligne pour la voir en grand.</p>
 <div class="scroll choix" id="parJeu" style="margin-top:14px"></div>
-<p class="hint">Retour moyen : ce qui revient en moyenne pour 100 F joués, selon le calcul. Au-dessus de 100 %, ce n'est pas un bénéfice prouvé : sur les 346 courses de 2026, aucun des jeux testés n'a rendu sa mise. Les vrais résultats sont dans le bilan, plus bas.</p>
+<p class="hint">Retour moyen : ce qui revient en moyenne pour 100 F joués, sans compter l'ordre exact, trop rare pour s'y fier. Au-dessus de 100 %, ce n'est pas un bénéfice prouvé. Les vrais résultats sont dans le bilan, plus bas.</p>
 <h3 style="margin-top:34px">Explorer un jeu</h3>
 <div class="onglets" id="onglets"></div><div class="scroll combi" id="jeux"></div><p class="hint" id="aideJeu"></p></div></section>
 
@@ -51,11 +56,11 @@
 <div><label for="cagD">Cagnotte désordre (millions F)</label><input id="cagD" type="number" min="0" value="0"></div></div>
 <p class="err" id="err" role="status"></p><button type="button" id="remettre">Revenir aux cotes du site</button></details></div></section>
 
-<section class="band tint"><div class="in"><h2>Le bilan du site, gains et pertes</h2><h3 style="margin-top:22px">Rejoué sur toute l'année 2026</h3><p style="margin-top:6px">346 courses de la LONAB, avec les cotes du PMU 30 minutes avant le départ et les vrais gains publiés. Chaque course est jouée avec des réglages appris sur d'autres courses.</p><div class="scroll" id="passe" style="margin-top:10px"></div><h3 style="margin-top:34px">Jour après jour</h3><p style="margin-top:6px">Chaque jour, le robot fige avant l'arrêt des jeux quatre propositions à 1 500 F, puis note ce qu'elles ont rendu. Rien n'est retiré après coup.</p><div class="scroll" id="bilan" style="margin-top:14px"></div></div></section>
+<section class="band tint"><div class="in"><h2>Le bilan du site, gains et pertes</h2><h3 style="margin-top:22px">Rejoué sur toute l'année 2026</h3><p style="margin-top:6px">346 courses de la LONAB, avec les cotes du PMU 30 minutes avant le départ et les vrais gains publiés. Chaque course est jouée avec des réglages appris sur d'autres courses. L'ordre exact est montré à part.</p><div class="scroll" id="passe" style="margin-top:10px"></div><p class="hint">Trouver l'ordre exact tient de la chance : quelques fois par an, presque toujours au tiercé ou au quarté. Au 4+1, il se passe des années sans en trouver. N'y compte pas.</p><h3 style="margin-top:34px">Jour après jour</h3><p style="margin-top:6px">Chaque jour, avant l'arrêt des jeux, le robot fige un jeu de chaque sorte, à 1 500 F environ, puis note ce qu'il a rendu. Rien n'est retiré après coup.</p><div class="scroll" id="bilan" style="margin-top:14px"></div></div></section>
 
 <section class="band"><div class="in"><h2>Avant de miser</h2><div class="g3">
-<div><h3>Jouer coûte de l'argent</h3><p>La LONAB reverse environ 55 F pour 100 F joués. Rejouées sur 2026, les propositions de ce site auraient rendu 55 à 83 F pour 100 F selon le but choisi. Toutes perdent de l'argent sur la durée.</p></div>
-<div><h3>Ce que fait le calcul</h3><ul><li>Il transforme les cotes en chances d'arrivée, apprises sur deux ans de courses françaises.</li><li>Au trot, il ajoute le niveau du cheval, son driver, ses fautes et son repos.</li><li>Il estime ce que joue le public burkinabè, d'après 270 courses de 2026. Ce public suit beaucoup les listes de la presse : le calcul cherche les couplés qu'il oublie.</li><li>Sur 2 800 courses passées, les chances annoncées et observées se tiennent à 3 points près.</li></ul></div>
+<div><h3>Jouer coûte de l'argent</h3><p id="cout">La LONAB reverse environ 55 F pour 100 F joués. Au quarté et au 4+1, 40 % des gains vont à l'ordre exact : sans lui, un ticket ordinaire ne rend qu'environ 33 F. Sur la durée, les propositions de ce site perdent aussi de l'argent.</p></div>
+<div><h3>Ce que fait le calcul</h3><ul><li>Il transforme les cotes en chances d'arrivée, apprises sur 15 501 courses. Chances annoncées et observées s'y tiennent à 3 points près.</li><li>Au trot, il ajoute le niveau du cheval, son driver, ses fautes, son repos et le type de départ.</li><li>Il estime ce que joue le public burkinabè, d'après 270 courses de 2026 : deux joueurs sur trois suivent les cotes, un sur cinq copie la presse, les autres jouent au hasard. Il cherche ce que ce public oublie.</li><li>Il écrit chaque cheval, et le X des champs, à la place où l'ordre exact paie le mieux.</li></ul></div>
 <div><h3>Ce qu'il ne sait pas</h3><ul><li>Il ne sait pas mieux que les cotes quels chevaux vont arriver. Il choisit des jeux qui paient mieux quand ils touchent.</li><li>Sur une course donnée, le vrai gain va le plus souvent de la moitié au double du gain prévu.</li><li>Les cotes du matin sont fragiles. Reviens 15 minutes avant l'arrêt des jeux.</li></ul></div>
 <div><h3>Fixe ta limite</h3><p>Décide de ta mise avant de regarder la course et ne la change plus. N'essaie jamais de te refaire. Le jeu est interdit aux moins de 18 ans.</p></div>
 </div></div></section>
