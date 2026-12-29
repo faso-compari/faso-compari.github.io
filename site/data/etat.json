@@ -1,5 +1,5 @@
 {
- "passage": "2026-12-29T03:45:40.049Z",
+ "passage": "2026-12-29T04:15:37.474Z",
  "sources": [
   {
    "nom": "Journal LONAB",
@@ -13,8 +13,8 @@
   },
   {
    "nom": "Cotes PMU",
-   "ok": false,
-   "detail": "pas encore ouvertes, cotes du journal utilisées"
+   "ok": true,
+   "detail": "12 cotes"
   }
  ]
 }

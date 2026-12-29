@@ -1,6 +1,6 @@
 {
  "2026-12-29": {
-  "releve": "2026-12-29T00:22:28.449Z",
+  "releve": "2026-12-29T04:15:37.474Z",
   "course": {
    "date": "2026-12-29",
    "type": "4+1",
@@ -16,7 +16,7 @@
    "arret": "12:45",
    "cagO": 0,
    "cagD": 0,
-   "origine": "journal",
+   "origine": "pmu",
    "journaux": [
     [
      16,
@@ -53,7 +53,7 @@
     {
      "num": 1,
      "nom": "Patton (Swe)",
-     "pmu": 16.5,
+     "pmu": 6.5,
      "journal": 16.5,
      "presse": 0.64,
      "rang": "seconde",
@@ -66,7 +66,7 @@
     {
      "num": 2,
      "nom": "El Dorado Bar",
-     "pmu": 6.3,
+     "pmu": 17,
      "journal": 6.3,
      "presse": 0.56,
      "rang": "favori",
@@ -79,7 +79,7 @@
     {
      "num": 3,
      "nom": "Heraklion Desbois",
-     "pmu": 71.5,
+     "pmu": 115,
      "journal": 71.5,
      "presse": 0,
      "rang": "gros",
@@ -92,7 +92,7 @@
     {
      "num": 4,
      "nom": "Kiss Me Again",
-     "pmu": 8.9,
+     "pmu": 7.7,
      "journal": 8.9,
      "presse": 0.72,
      "rang": "favori",
@@ -105,7 +105,7 @@
     {
      "num": 5,
      "nom": "Fashion Monger",
-     "pmu": 2.8,
+     "pmu": 2.9,
      "journal": 2.8,
      "presse": 0.98,
      "rang": "favori",
@@ -118,7 +118,7 @@
     {
      "num": 6,
      "nom": "Every Time Winner",
-     "pmu": 19,
+     "pmu": 15,
      "journal": 19,
      "presse": 0.28,
      "rang": "seconde",
@@ -131,7 +131,7 @@
     {
      "num": 7,
      "nom": "Mateo Di Quattro",
-     "pmu": 57,
+     "pmu": 34,
      "journal": 57,
      "presse": 0,
      "rang": "gros",
@@ -144,7 +144,7 @@
     {
      "num": 8,
      "nom": "Caviar From Mine",
-     "pmu": 13,
+     "pmu": 69,
      "journal": 13,
      "presse": 0.24,
      "rang": "favori",
@@ -157,7 +157,7 @@
     {
      "num": 9,
      "nom": "Pantocrator",
-     "pmu": 11.4,
+     "pmu": 7.1,
      "journal": 11.4,
      "presse": 0.42,
      "rang": "favori",
@@ -170,7 +170,7 @@
     {
      "num": 10,
      "nom": "Kompany Vincent",
-     "pmu": 15,
+     "pmu": 43,
      "journal": 15,
      "presse": 0.44,
      "rang": "favori",
@@ -183,7 +183,7 @@
     {
      "num": 11,
      "nom": "Competivo",
-     "pmu": 12.8,
+     "pmu": 6.9,
      "journal": 12.8,
      "presse": 0.8,
      "rang": "favori",
@@ -196,7 +196,7 @@
     {
      "num": 12,
      "nom": "Jibi du Fruitier",
-     "pmu": 30,
+     "pmu": 17,
      "journal": 30,
      "presse": 0.24,
      "rang": "outsider",
@@ -209,7 +209,7 @@
     {
      "num": 13,
      "nom": "Helios Somolli",
-     "pmu": 38.5,
+     "pmu": null,
      "journal": 38.5,
      "presse": 0.04,
      "rang": "outsider",
@@ -225,21 +225,21 @@
    {
     "but": "perdre",
     "mise": 1500,
-    "pGain": 0.258,
-    "pMise": 0.096,
-    "retour": 1309,
+    "pGain": 0.311,
+    "pMise": 0.102,
+    "retour": 1271,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
        [
-        2,
+        11,
         9
        ],
        [
-        2,
-        8
+        9,
+        4
        ]
       ]
      },
@@ -249,7 +249,7 @@
       "combinaisons": [
        [
         5,
-        2
+        11
        ]
       ]
      }
@@ -258,9 +258,9 @@
    {
     "but": "souvent",
     "mise": 1500,
-    "pGain": 0.443,
-    "pMise": 0.206,
-    "retour": 575,
+    "pGain": 0.537,
+    "pMise": 0.263,
+    "retour": 746,
     "jeux": [
      {
       "jeu": "place",
@@ -268,7 +268,7 @@
       "combinaisons": [
        [
         5,
-        2
+        11
        ],
        [
         5,
@@ -276,7 +276,7 @@
        ],
        [
         5,
-        11
+        9
        ]
       ]
      }
@@ -285,9 +285,9 @@
    {
     "but": "mise",
     "mise": 1000,
-    "pGain": 0.356,
-    "pMise": 0.304,
-    "retour": 371,
+    "pGain": 0.427,
+    "pMise": 0.343,
+    "retour": 452,
     "jeux": [
      {
       "jeu": "place",
@@ -295,7 +295,7 @@
       "combinaisons": [
        [
         5,
-        2
+        11
        ],
        [
         5,
@@ -308,24 +308,30 @@
    {
     "but": "gros",
     "mise": 1500,
-    "pGain": 0.096,
-    "pMise": 0.096,
-    "retour": 1595,
+    "pGain": 0.137,
+    "pMise": 0.137,
+    "retour": 1439,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
        [
-        2,
-        8
+        9,
+        4
        ],
        [
-        2,
+        11,
         9
-       ],
+       ]
+      ]
+     },
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
        [
-        2,
+        9,
         4
        ]
       ]
