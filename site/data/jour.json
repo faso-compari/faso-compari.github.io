@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-29T12:26:15.668Z",
- "releve": "2026-12-29T12:26:15.668Z",
+ "genere": "2026-12-29T12:33:51.434Z",
+ "releve": "2026-12-29T12:33:51.434Z",
  "course": {
   "date": "2026-12-29",
   "type": "4+1",
@@ -81,7 +81,7 @@
    {
     "num": 3,
     "nom": "Heraklion Desbois",
-    "pmu": 142,
+    "pmu": 146,
     "journal": 71.5,
     "ref": 142,
     "presse": 0,
@@ -95,7 +95,7 @@
    {
     "num": 4,
     "nom": "Kiss Me Again",
-    "pmu": 8,
+    "pmu": 7.3,
     "journal": 8.9,
     "ref": 7.9,
     "presse": 0.72,
@@ -137,7 +137,7 @@
    {
     "num": 7,
     "nom": "Mateo Di Quattro",
-    "pmu": 48,
+    "pmu": 49,
     "journal": 57,
     "ref": 48,
     "presse": 0,
@@ -151,7 +151,7 @@
    {
     "num": 8,
     "nom": "Caviar From Mine",
-    "pmu": 32,
+    "pmu": 33,
     "journal": 13,
     "ref": 32,
     "presse": 0.24,
@@ -179,7 +179,7 @@
    {
     "num": 10,
     "nom": "Kompany Vincent",
-    "pmu": 20,
+    "pmu": 21,
     "journal": 15,
     "ref": 20,
     "presse": 0.44,
@@ -193,7 +193,7 @@
    {
     "num": 11,
     "nom": "Competivo",
-    "pmu": 7.4,
+    "pmu": 7.6,
     "journal": 12.8,
     "ref": 7.4,
     "presse": 0.8,
@@ -221,7 +221,7 @@
    {
     "num": 13,
     "nom": "Helios Somolli",
-    "pmu": 72,
+    "pmu": 75,
     "journal": 38.5,
     "ref": 72,
     "presse": 0.04,
