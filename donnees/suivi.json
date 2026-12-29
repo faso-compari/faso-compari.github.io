@@ -1,6 +1,6 @@
 {
  "2026-12-29": {
-  "releve": "2026-12-29T08:15:37.903Z",
+  "releve": "2026-12-29T08:46:02.700Z",
   "course": {
    "date": "2026-12-29",
    "type": "4+1",
@@ -53,7 +53,7 @@
     {
      "num": 1,
      "nom": "Patton (Swe)",
-     "pmu": 12,
+     "pmu": 13,
      "journal": 16.5,
      "ref": 12,
      "presse": 0.64,
@@ -67,7 +67,7 @@
     {
      "num": 2,
      "nom": "El Dorado Bar",
-     "pmu": 9.9,
+     "pmu": 9.6,
      "journal": 6.3,
      "ref": 9.9,
      "presse": 0.56,
@@ -81,7 +81,7 @@
     {
      "num": 3,
      "nom": "Heraklion Desbois",
-     "pmu": 83,
+     "pmu": 102,
      "journal": 71.5,
      "ref": 83,
      "presse": 0,
@@ -95,7 +95,7 @@
     {
      "num": 4,
      "nom": "Kiss Me Again",
-     "pmu": 7.9,
+     "pmu": 7.8,
      "journal": 8.9,
      "ref": 7.9,
      "presse": 0.72,
@@ -109,7 +109,7 @@
     {
      "num": 5,
      "nom": "Fashion Monger",
-     "pmu": 2.5,
+     "pmu": 2.4,
      "journal": 2.8,
      "ref": 2.5,
      "presse": 0.98,
@@ -123,7 +123,7 @@
     {
      "num": 6,
      "nom": "Every Time Winner",
-     "pmu": 18,
+     "pmu": 20,
      "journal": 19,
      "ref": 18,
      "presse": 0.28,
@@ -137,7 +137,7 @@
     {
      "num": 7,
      "nom": "Mateo Di Quattro",
-     "pmu": 39,
+     "pmu": 42,
      "journal": 57,
      "ref": 38,
      "presse": 0,
@@ -151,7 +151,7 @@
     {
      "num": 8,
      "nom": "Caviar From Mine",
-     "pmu": 28,
+     "pmu": 30,
      "journal": 13,
      "ref": 28,
      "presse": 0.24,
@@ -165,7 +165,7 @@
     {
      "num": 9,
      "nom": "Pantocrator",
-     "pmu": 16,
+     "pmu": 17,
      "journal": 11.4,
      "ref": 16,
      "presse": 0.42,
@@ -179,7 +179,7 @@
     {
      "num": 10,
      "nom": "Kompany Vincent",
-     "pmu": 14,
+     "pmu": 17,
      "journal": 15,
      "ref": 14,
      "presse": 0.44,
@@ -193,7 +193,7 @@
     {
      "num": 11,
      "nom": "Competivo",
-     "pmu": 7.3,
+     "pmu": 6.8,
      "journal": 12.8,
      "ref": 7.4,
      "presse": 0.8,
@@ -207,7 +207,7 @@
     {
      "num": 12,
      "nom": "Jibi du Fruitier",
-     "pmu": 18,
+     "pmu": 16,
      "journal": 30,
      "ref": 18,
      "presse": 0.24,
@@ -221,7 +221,7 @@
     {
      "num": 13,
      "nom": "Helios Somolli",
-     "pmu": 48,
+     "pmu": 55,
      "journal": 38.5,
      "ref": 47,
      "presse": 0.04,
@@ -238,9 +238,9 @@
    {
     "but": "perdre",
     "mise": 1500,
-    "pGain": 0.295,
-    "pMise": 0.084,
-    "retour": 1239,
+    "pGain": 0.323,
+    "pMise": 0.093,
+    "retour": 1358,
     "jeux": [
      {
       "jeu": "gagnant",
@@ -271,9 +271,9 @@
    {
     "but": "souvent",
     "mise": 1500,
-    "pGain": 0.518,
-    "pMise": 0.219,
-    "retour": 700,
+    "pGain": 0.544,
+    "pMise": 0.237,
+    "retour": 745,
     "jeux": [
      {
       "jeu": "place",
@@ -298,9 +298,9 @@
    {
     "but": "mise",
     "mise": 1000,
-    "pGain": 0.417,
-    "pMise": 0.31,
-    "retour": 442,
+    "pGain": 0.443,
+    "pMise": 0.33,
+    "retour": 472,
     "jeux": [
      {
       "jeu": "place",
@@ -321,9 +321,9 @@
    {
     "but": "gros",
     "mise": 1500,
-    "pGain": 0.116,
-    "pMise": 0.116,
-    "retour": 1390,
+    "pGain": 0.109,
+    "pMise": 0.109,
+    "retour": 1628,
     "jeux": [
      {
       "jeu": "gagnant",
@@ -334,15 +334,9 @@
         2
        ],
        [
-        4,
-        2
-       ]
-      ]
-     },
-     {
-      "jeu": "place",
-      "genre": "place",
-      "combinaisons": [
+        11,
+        4
+       ],
        [
         4,
         2
