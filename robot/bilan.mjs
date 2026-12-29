@@ -22,7 +22,7 @@ export async function relever(maintenant) {
       ajouterLigne('donnees/releves.ndjson', { date: d, finale: true, cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) }); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
     } catch (e) { erreur = e.message; }
     if (r && arrivee && arrivee.length >= m) {
-      const e = { date: d, nom: x.course.nom, type: x.course.type, arrivee: arrivee.slice(0, m), source, releve: x.releve, plans: x.plans.map(p => ({ but: p.but, mise: p.mise, pGain: p.pGain, rendu: encaisser(p.jeux, arrivee, m, r) })) }, i = B.findIndex(b => b.date === d);
+      const e = { date: d, nom: x.course.nom, type: x.course.type, arrivee: arrivee.slice(0, m), source, releve: x.releve, gains: r, plans: x.plans.map(p => ({ but: p.but, mise: p.mise, pGain: p.pGain, rendu: encaisser(p.jeux, arrivee, m, r) })) }, i = B.findIndex(b => b.date === d);
       if (i < 0) B.push(e); else B[i] = e; if (source === 'LONAB') { // tout ce qu'il faut pour recaler le calcul plus tard : cotes, presse et gains officiels
         ajouterLigne('donnees/historique.ndjson', { date: d, type: x.course.type, disc: x.course.disc, chevaux: x.course.chevaux.map(({ num, pmu, ref, journal, presse, rang, np }) => ({ num, pmu, ref, journal, presse, rang, np })), feuille }); delete s[d]; } change = true; notes.push(`${d} : ${source}`);
     } else if (d < veille(jour, 10)) { delete s[d]; change = true; notes.push(`${d} : abandonné, aucun résultat trouvé`); } else if (erreur) notes.push(`${d} : ${erreur}`);

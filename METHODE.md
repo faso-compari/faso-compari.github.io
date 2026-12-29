@@ -50,6 +50,14 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 - « Perdre le moins » cherche le meilleur retour moyen, sans trop baisser les chances de toucher.
 - Le site conseille parfois de miser moins que le montant saisi.
 
+**Tester son propre jeu**
+
+- Le jeu saisi est calculé tel quel : aucun cheval n'est ajouté ni remplacé.
+- Prix : nombre de combinaisons fois le prix du ticket. Un champ à plusieurs X se paie dans tous les sens, comme au guichet : 3 bases + 2X sur 4 chevaux font 12 combinaisons.
+- La chance d'un gain est calculée directement, sans tirage au sort. La chance de récupérer la mise et les gains viennent de 20 000 arrivées tirées au sort.
+- Après la course, le site compte ce que le jeu a rendu, avec les gains estimés puis ceux de la LONAB. Les gains spéciaux des chevaux retirés au dernier moment ne sont pas comptés.
+- Le jeu saisi reste sur l'appareil du visiteur. Le site ne le reçoit pas.
+
 ## 4. Contrôles
 
 ### Les vrais gains de 2026

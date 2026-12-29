@@ -3,7 +3,7 @@
 Calculateur gratuit et indépendant pour la course du jour du PMU'B.
 
 - Le visiteur choisit ses jeux (tickets, champs et combinaisons, ou couplés) et saisit un montant. Le site propose quoi jouer, avec les chances et la perte moyenne.
-- Il peut aussi saisir ses propres cotes et composer sa grille.
+- Il peut tester son propre ticket, champ ou sa combinaison : prix, chances, puis gain après la course. Il peut aussi saisir ses propres cotes et composer sa grille.
 - Un robot met le site à jour tout seul : programme, partants, cotes, analyse, puis résultats.
 
 Le site n'a aucun lien avec la LONAB, le PMU ni Anthropic, l'éditeur de Claude. Il ne prend aucune mise.

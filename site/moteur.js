@@ -429,6 +429,61 @@ export function parJeu(c, budget, but, jeux = 'tous') {
   return L.map(([genre, bloc, mini]) => ({ genre, bloc, mini, ...(bloc ? evaluer(c, [bloc], gros, controle(c)) : {}) }));
 }
 
+/* ---------- un jeu écrit à la main ---------- */
+
+const X_MAXI = { 5: 3, 4: 3, 3: 2, 2: 1 }, arrangements = (L, k) => k ? L.flatMap((x, i) => arrangements([...L.slice(0, i), ...L.slice(i + 1)], k - 1).map(r => [x, ...r])) : [[]];
+// Lit des jeux écrits à la main, un par ligne, sans rien y changer. m : nombre de chevaux à trouver. partants : numéros qui courent. retires : non-partants.
+// « 5 4 11 2 9 » : un ticket. Plus de m numéros : une combinaison. « 5 4 X 2 11 / 9 6 10 » : un champ (sans rien après la barre : champ total). « gagnant 5 4 » ou « placé 5 4 » : des couplés.
+export function lireJeu(texte, m, partants, tous = false, retires = []) {
+  const nom = { 5: 'Au 4+1', 4: 'Au quarté', 3: 'Au tiercé' }[m], jeux = [], erreurs = [], permis = new Set(partants);
+  const un = (t, jeu) => {
+    const mj = jeu === 'principal' ? m : 2, ici = jeu === 'principal' ? nom : 'En couplé', [a, b, ...plus] = t.split('/'), A = (a.match(/\d+|x/gi) || []).map(y => /x/i.test(y) ? 'X' : +y), B = ((b || '').match(/\d+/g) || []).map(Number), bases = A.filter(y => y !== 'X'), N = [...bases, ...B];
+    if (plus.length) return 'Une seule barre « / » par jeu.'; if (!A.length) return 'Je ne vois aucun numéro.';
+    const absent = N.find(y => !permis.has(y)), double = N.find((y, i) => N.indexOf(y) !== i); if (absent != null) return retires.includes(absent) ? `Le ${absent} est non-partant. S'il s'est retiré après ton achat, la LONAB prévoit un gain spécial : vois le guichet.` : `Le ${absent} ne court pas.`; if (double != null) return `Le ${double} est écrit deux fois.`;
+    if (!bases.length) return 'Un champ a besoin d\'au moins une base.'; if (b != null && bases.length === A.length) while (A.length < mj) A.push('X'); // bases puis « / » : les X vont à la fin
+    const nx = A.length - bases.length; let K, X = null, genre;
+    if (nx) {
+      if (nx > X_MAXI[mj]) return `${ici}, un champ a ${X_MAXI[mj]} X au plus.`; if (A.length !== mj) return `${ici}, un champ compte ${mj} places, X compris : j'en lis ${A.length}.`;
+      X = B.length ? B : partants.filter(y => !bases.includes(y)); if (X.length < nx) return `Il faut au moins ${nx} chevaux pour les X.`;
+      genre = B.length ? 'champ' : 'total'; K = arrangements(X, nx).map(r => { let k = 0; return A.map(y => y === 'X' ? r[k++] : y); });
+    } else if (b != null) return 'Pour un champ, mets un X à la place du cheval à remplacer.';
+    else if (A.length < mj) return `${ici}, il faut ${mj} chevaux : il en manque ${mj - A.length}.${A.length === 2 ? ` Pour un couplé, écris « gagnant ${A.join(' ')} » ou « placé ${A.join(' ')} ».` : ''}`;
+    else if (A.length === mj) { genre = 'tickets'; K = [A]; }
+    else { const mx = jeu === 'principal' ? 12 : 6; if (A.length > mx) return `Une combinaison a ${mx} chevaux au plus : j'en lis ${A.length}.`; genre = 'combinaison'; X = A; K = sousEnsembles(A.length, mj).map(M => bits(M).map(i => A[i])); }
+    if (tous && jeu === 'principal') { const vus = new Map(K.map(k => [[...k].sort((x, y) => x - y).join(), k])); if (vus.size * [1, 1, 2, 6, 24, 120][mj] > 12e3) return 'Ce jeu est trop grand pour être calculé dans tous les ordres.'; K = [...vus.values()].flatMap(permutations); }
+    return { jeu, genre, tous: tous && jeu === 'principal', motif: nx ? A : null, X, combinaisons: K };
+  };
+  let L = String(texte || '').replace(/\u00a0/g, ' ').split('\n').map(l => l.trim()).filter(Boolean);
+  if (L.length > 1 && L.every(l => /^(\d{1,2}|x|\/)[\s.,;:-]*$/i.test(l))) L = [L.join(' ')]; // un numéro par ligne : c'est un seul jeu
+  if (L.length > 1 && /\sF$/.test(L[0]) && L.slice(1).every(l => /F\) : /.test(l))) L.shift(); // texte du bouton Copier
+  for (const l of L) {
+    const jeu = /gagnant/i.test(l) ? 'gagnant' : /plac[ée]/i.test(l) ? 'place' : 'principal', mj = jeu === 'principal' ? m : 2;
+    const t = l.replace(/^.*F\) : /, '').replace(/\([^)]*\)/g, ' ').replace(/4\s*\+\s*1/g, ' ').replace(/,\s*x\s*parmi|,?\s*x\s*=|parmi|=/gi, ' / ').replace(/[a-zà-ÿ]{2,}/gi, w => /^x+$/i.test(w) ? w : ' ');
+    const P = t.split(/[,;]/), seuls = P.length > 1 && P.every(p => !p.includes('/') && (p.match(/\d+|x/gi) || []).length === mj); // plusieurs tickets sur une ligne
+    for (const p of seuls ? P : [t]) { const r = un(p, jeu); if (typeof r === 'string') erreurs.push(L.length > 1 ? `Ligne « ${l.length > 34 ? l.slice(0, 32) + '...' : l} » non comptée. ${r}` : r); else jeux.push(r); }
+  }
+  return { jeux, erreurs };
+}
+const prixDe = (jeu, prix) => jeu === 'principal' ? prix : REG.couple.prix;
+export const prixJeu = (jeux, type) => somme(jeux.map(j => j.combinaisons.length * prixDe(j.jeu, REG.type[type].prix)));
+// Ces jeux en blocs calculables. Les tickets simples sont réunis en un seul bloc.
+export function blocsSaisis(c, jeux) {
+  const ix = new Map(c.chevaux.map((h, i) => [h.num, i])), i_ = l => l.map(n => ix.get(n)), simples = jeux.filter(j => j.genre === 'tickets' && j.jeu === 'principal' && !j.tous), autres = jeux.filter(j => !simples.includes(j));
+  const faire = (jeu, genre, K, plus = {}) => { const T = K.map(i_), avecOrdre = jeu === 'principal' && (genre !== 'combinaison' || plus.tous); return { jeu, genre: jeu === 'principal' ? genre : jeu, Ms: T.map(masque), prix: T.length * prixDe(jeu, c.R.prix), ...(avecOrdre ? { T } : {}), ...plus }; };
+  return [...(simples.length ? [faire('principal', 'tickets', simples.flatMap(j => j.combinaisons))] : []), ...autres.map(j => faire(j.jeu, j.genre, j.combinaisons, { tous: j.tous, ...(j.motif && j.jeu === 'principal' ? { motif: j.motif.map(y => y === 'X' ? -1 : ix.get(y)) } : {}), ...(j.X && j.jeu === 'principal' ? { X: i_(j.X) } : {}) }))];
+}
+// Ce qu'un jeu peut rapporter, cas par cas, sur 20 000 arrivées tirées au sort. Les gains sont ceux du jeu entier. appui : le cheval sans lequel il ne reste presque rien.
+export function detail(c, blocs) {
+  const s = controle(c), e = evaluer(c, blocs, 1e12, s), G = blocs.map(b => [b.jeu === 'principal', gainBloc(c, s, b)]), P = blocs.filter(b => b.jeu === 'principal'), Ms = P.flatMap(b => b.Ms), plein = new Set(Ms), cas = { plein: [], bonus: [], couple: [] }, rate = new Array(c.n).fill(0), sauve = new Array(c.n).fill(0);
+  for (let z = 0; z < s.nb; z++) { let g = 0, gp = 0; for (const [p, x] of G) { g += x[z]; if (p) gp += x[z]; } for (let i = 0; i < c.n; i++) if (!(s.plein[z] >> i & 1)) { rate[i]++; if (g > 0) sauve[i]++; } if (g > 0) cas[plein.has(s.plein[z]) ? 'plein' : gp > 0 ? 'bonus' : 'couple'].push(g); }
+  const seul = P.length === blocs.length, exact = seul ? chance(c, Ms) : e.pGain, pPlein = somme([...plein].map(M => c.ens.get(M).p)), milieu = l => l.sort((a, b) => a - b)[l.length >> 1], E = [...plein].map(M => c.ens.get(M));
+  const moyen = (a, b) => { const t = somme(E.map(x => x[b])); return t ? somme(E.map(x => x[a])) * c.pp.bruit / t : 0; }, L = [];
+  if (P.length) { const complet = e.pOrdre > .98 * pPlein; if (e.pOrdre && !complet) L.push({ quoi: 'ordre', p: e.pOrdre, gain: e.gainOrdre }); L.push({ quoi: complet ? 'complet' : 'plein', p: complet ? pPlein : Math.max(0, pPlein - e.pOrdre), gain: cas.plein.length > 14 ? milieu(cas.plein) : moyen('evD', 'p') }); if (c.m === 5) L.push({ quoi: 'bonus', p: seul ? Math.max(0, exact - pPlein) : cas.bonus.length / s.nb, gain: cas.bonus.length > 14 ? milieu(cas.bonus) : moyen('evB', 'pB') }); }
+  if (!seul && cas.couple.length) L.push({ quoi: 'couple', p: cas.couple.length / s.nb, gain: milieu(cas.couple) });
+  let appui = null, joues = 0; Ms.forEach(M => joues |= M); if (seul && e.pGain * s.nb > 100) for (const i of bits(joues)) { const q = rate[i] ? sauve[i] / rate[i] : 1; if (q < .5 * exact && (!appui || q < appui.reste)) appui = { i, reste: q }; }
+  return { ...e, pGain: exact, pMise: seul ? (e.pGain ? exact * e.pMise / e.pGain : exact) : e.pMise, cas: L, appui };
+}
+
 /* ---------- après la course ---------- */
 
 // Gains attendus pour une arrivée connue, en attendant la feuille officielle de la LONAB

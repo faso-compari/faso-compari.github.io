@@ -10,7 +10,7 @@
 <p class="marque">Faso ComPari-DomClaude</p>
 <h1 id="titre">Course du jour</h1>
 <p id="resume">Chargement de la course...</p>
-<div class="etat"><span id="horloge"></span><span id="fraicheur"></span><a href="#modifier" id="versCotes">Saisir mes propres cotes</a></div>
+<div class="etat"><span id="horloge"></span><span id="fraicheur"></span><a href="#tester">Tester mon propre jeu</a><a href="#modifier" id="versCotes">Saisir mes propres cotes</a></div>
 <p id="difficulte" hidden></p>
 <div class="jeu">
 <form id="formMise" autocomplete="off">
@@ -37,7 +37,13 @@
 <h3 style="margin-top:34px">Explorer un jeu</h3>
 <div class="onglets" id="onglets"></div><div class="scroll combi" id="jeux"></div><p class="hint" id="aideJeu"></p></div></section>
 
-<section class="band tint"><div class="in"><h2>Ma grille sur mesure</h2><p style="margin-top:8px">Choisis toi-même le nombre de tickets et de champs.</p>
+<section class="band tint"><div class="in"><h2 id="tester">Teste ton propre jeu</h2><p style="margin-top:8px">Touche les numéros ou écris-les. Tu vois le prix, tes chances et, après la course, ce que ton jeu a rendu.</p>
+<p class="hint" id="jeuPasse" hidden></p>
+<div class="essai"><div><label for="monJeu">Ton jeu, un par ligne</label><textarea id="monJeu" rows="3" autocomplete="off" spellcheck="false"></textarea>
+<div class="pave" id="pave"></div><p class="hint" id="aideMonJeu"></p><div class="exemples" id="exemples"></div>
+<label class="check" for="tousOrdres"><input id="tousOrdres" type="checkbox"><div>Dans tous les ordres<span id="aideOrdres"></span></div></label></div>
+<div class="bon" id="monResultat" aria-live="polite"></div></div>
+<h2>Ma grille sur mesure</h2><p style="margin-top:8px">Choisis toi-même le nombre de tickets et de champs.</p>
 <div class="regl"><div><label for="nb">Tickets</label><input id="nb" type="number" min="0" max="30" value="5"></div>
 <div><label for="nch">Champs réduits</label><select id="nch"><option value="0">Aucun</option><option value="1" selected>1 champ</option><option value="2">2 champs</option></select></div>
 <div><label for="tX">Chevaux pour X</label><select id="tX"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></div>

@@ -55,6 +55,24 @@ test('un champ garde ses bases à leur place et le X à la sienne', () => {
   assert.equal(un.motif.filter(i => i < 0).length, 1); K.forEach((t, k) => t.forEach((n, j) => assert.equal(n, c.chevaux[j === x ? un.X[k] : un.motif[j]].num)));
   const D = M.enNumeros(c, deux), p = deux.motif.flatMap((i, j) => i < 0 ? [j] : []); assert.equal(p.length, 2); assert.equal(D.length, deux.X.length * (deux.X.length - 1)); for (const t of D) { const r = [...t]; [r[p[0]], r[p[1]]] = [r[p[1]], r[p[0]]]; assert.ok(D.some(y => y.join() === r.join())); }
 });
+test('un jeu écrit à la main se lit comme au guichet', () => {
+  const P = Array.from({ length: 16 }, (_, i) => i + 1).filter(n => n !== 8), T = { 5: '4+1', 4: 'Quarté', 3: 'Tiercé' }, lu = (t, m = 5, tous = false) => { const r = M.lireJeu(t, m, P, tous, [8]); assert.deepEqual(r.erreurs, [], t); return [r.jeux.map(j => j.genre).join(), r.jeux.reduce((a, j) => a + j.combinaisons.length, 0), M.prixJeu(r.jeux, T[m])]; };
+  for (const [t, m, tous, attendu] of [['5 4 11 2 9', 5, false, ['tickets', 1, 300]], ['1\n2\n4\n5\n6\n9\n10\n11', 5, false, ['combinaison', 56, 16800]], ['5-4-11-2-9\n4, 5, 11, 2, 6', 5, false, ['tickets,tickets', 2, 600]],
+    ['6 – 9 – x – 7 – 13 / 1 – 2 – 5', 5, false, ['champ', 3, 900]], ['14 – x – 7 – x – 1 / 5 – 11 – 12 – 13', 5, false, ['champ', 12, 3600]], ['4 8 3'.replace('8', '9') + ' x x / 1 2 5 6 7 10', 5, false, ['champ', 30, 9000]], ['3 – x – x – x – 1 / 2 – 15 – 9 – 6 – 12', 5, false, ['champ', 60, 18000]],
+    ['5 X 11 2 4', 5, false, ['total', 11, 3300]], ['5 4 11 2 / 9 6 12', 5, false, ['champ', 3, 900]], ['2-4-5-X-11, X = 9, 10, 6', 5, false, ['champ', 3, 900]], ['5-X-6-X-11, X parmi 4, 2, 9', 5, false, ['champ', 6, 1800]], ['2-4-5-X-11, X = tous les autres', 5, false, ['total', 11, 3300]],
+    ['Prix du Jour 29/12/2026, 1 100 F\n2 tickets 4+1 (600 F) : 2-4-5-9-11, 5-4-6-10-11\nCouplé gagnant (500 F) : 5-4', 5, false, ['tickets,tickets,tickets', 3, 1100]], ['placé 5 4 11', 5, false, ['combinaison', 3, 1500]], ['gagnant 5 X / 4 11 2', 5, false, ['champ', 3, 1500]],
+    ['10 – x – 9 – 7 / 4 - 12', 4, false, ['champ', 2, 400]], ['5 4 11', 3, true, ['tickets', 6, 1200]], ['5 4 11 2 9', 5, true, ['tickets', 120, 36000]]]) assert.deepEqual(lu(t, m, tous), attendu, t);
+  assert.deepEqual(M.lireJeu('5 X 4 2 11 / 9 6', 5, P).jeux[0].combinaisons, [[5, 9, 4, 2, 11], [5, 6, 4, 2, 11]]);
+  for (const [t, mot] of [['5 4 11', /manque 2/], ['5 4', /couplé/], ['5 4 11 2 5', /deux fois/], ['5 4 11 2 17', /ne court pas/], ['5 4 11 2 8', /non-partant/], ['5 4 X 2 11 X / 1 3', /5 places/], ['X X X X 5 / 1 2 3 4', /3 X au plus/], ['bonjour', /aucun numéro/]]) { const r = M.lireJeu(t, 5, P, false, [8]); assert.equal(r.jeux.length, 0, t); assert.match(r.erreurs[0], mot); }
+  const deux = M.lireJeu('5 4 11 2 9\n5 4 11', 5, P); assert.equal(deux.jeux.length, 1); assert.match(deux.erreurs[0], /« 5 4 11 » non comptée/);
+});
+test('un jeu saisi a les mêmes chances que le même jeu proposé, et rend ce que dit la feuille', () => {
+  const c = M.calculer(course()), P = c.chevaux.map(h => h.num), b = M.parJeu(c, 1500, 'perdre', 'principal').find(x => x.genre === 'champ').bloc, t = b.motif.map(i => i < 0 ? 'X' : c.chevaux[i].num).join(' ') + ' / ' + b.X.map(i => c.chevaux[i].num).join(' '), d = M.detail(c, M.blocsSaisis(c, M.lireJeu(t, 5, P).jeux)), e = M.evaluer(c, [b], 1e12, M.controle(c));
+  proche(d.pGain, M.chance(c, b.Ms)); proche(d.retour, e.retour, 1e-6); proche(d.pOrdre, e.pOrdre, 1e-12); assert.equal(d.mise, b.prix); assert.deepEqual(d.cas.map(x => x.quoi), ['ordre', 'plein', 'bonus']); proche(d.cas.reduce((a, x) => a + x.p, 0), d.pGain, 1e-9);
+  assert.deepEqual(M.detail(c, M.blocsSaisis(c, M.lireJeu('6 2 13 5 3', 5, P, true).jeux)).cas.map(x => x.quoi), ['complet', 'bonus']);
+  const g = { ordre: 112000, desordre: 2000, bonus: 500, gagnant: 3500, a: 1500, b: 500, c: 3500 }, rend = (t, tous) => M.encaisser(M.lireJeu(t, 5, P, tous).jeux, [5, 2, 11, 1, 9], 5, g); // feuille officielle du 29/12/2026
+  assert.equal(rend('1 2 4 5 6 9 10 11'), 3500); assert.equal(rend('5 2 11 1 9'), 112000); assert.equal(rend('2 5 11 1 9'), 2000); assert.equal(rend('5 X 11 X 2 / 1 4 9 6'), 6000); assert.equal(rend('5 2 11 1 9', true), 112000 + 119 * 2000); assert.equal(rend('placé 5 2 11'), 5500);
+});
 test('un champ total couvre tous les autres chevaux', () => { const c = M.calculer(course()), t = M.parJeu(c, 10000, 'mise').find(x => x.genre === 'total').bloc; assert.equal(t.X.length, 12); assert.equal(t.prix, 3600); proche(M.chance(c, t.Ms), M.chance(c, [...t.Ms, ...t.Ms])); });
 test('la grille variée respecte ses règles', () => { const c = M.calculer(course()), g = M.choisir(c, 5, 'mixte', true), n = {}; g.forEach(s => s.idx.forEach(i => n[i] = (n[i] || 0) + 1)); assert.equal(g.length, 5); assert.ok(Math.max(...Object.values(n)) <= 3); });
 test('les gains sont comptés comme au guichet', () => {
@@ -93,7 +111,7 @@ test('une journée entière du robot', async t => {
   etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
   // arrivée connue, gains estimés, puis feuille officielle
   etat.finie = true; await passage(DEPART + 40 * 6e4); let b = lireF('site/data/bilan.json'); assert.equal(b[0].source, 'estimation'); assert.deepEqual(lireF('site/data/jour.json').arrivee, ARRIVEE);
-  etat.feuille = true; await passage(DEPART + 5 * 36e5); b = lireF('site/data/bilan.json'); assert.equal(b.length, 1); assert.equal(b[0].source, 'LONAB'); assert.deepEqual(lireF('donnees/suivi.json'), {}); const h = JSON.parse(fs.readFileSync(path.join(dossier, 'donnees/historique.ndjson'), 'utf8').trim()); assert.equal(h.feuille.gagnant.gain, 9000); assert.equal(h.feuille.gagnant.gagnants, 2000); assert.equal(h.chevaux[5].presse, .95);
+  etat.feuille = true; await passage(DEPART + 5 * 36e5); b = lireF('site/data/bilan.json'); assert.equal(b.length, 1); assert.equal(b[0].source, 'LONAB'); assert.equal(b[0].gains.ordre, 9e6); assert.equal(b[0].gains.c, 4000); assert.deepEqual(lireF('donnees/suivi.json'), {}); const h = JSON.parse(fs.readFileSync(path.join(dossier, 'donnees/historique.ndjson'), 'utf8').trim()); assert.equal(h.feuille.gagnant.gain, 9000); assert.equal(h.feuille.gagnant.gagnants, 2000); assert.equal(h.chevaux[5].presse, .95);
   const r = { ordre: 9e6, desordre: 6e4, bonus: 3000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }; b[0].plans.forEach((p, i) => assert.equal(p.rendu, M.encaisser(plans[i].jeux, ARRIVEE, 5, r)));
 });
 test('le soir, le site prépare la course du lendemain et garde le bilan', async () => {
