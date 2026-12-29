@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-29T04:15:37.474Z",
- "releve": "2026-12-29T04:15:37.474Z",
+ "genere": "2026-12-29T04:37:31.499Z",
+ "releve": "2026-12-29T04:37:31.499Z",
  "course": {
   "date": "2026-12-29",
   "type": "4+1",
@@ -53,7 +53,7 @@
    {
     "num": 1,
     "nom": "Patton (Swe)",
-    "pmu": 6.5,
+    "pmu": 7.6,
     "journal": 16.5,
     "presse": 0.64,
     "rang": "seconde",
@@ -66,7 +66,7 @@
    {
     "num": 2,
     "nom": "El Dorado Bar",
-    "pmu": 17,
+    "pmu": 21,
     "journal": 6.3,
     "presse": 0.56,
     "rang": "favori",
@@ -79,7 +79,7 @@
    {
     "num": 3,
     "nom": "Heraklion Desbois",
-    "pmu": 115,
+    "pmu": 145,
     "journal": 71.5,
     "presse": 0,
     "rang": "gros",
@@ -92,7 +92,7 @@
    {
     "num": 4,
     "nom": "Kiss Me Again",
-    "pmu": 7.7,
+    "pmu": 6.2,
     "journal": 8.9,
     "presse": 0.72,
     "rang": "favori",
@@ -105,7 +105,7 @@
    {
     "num": 5,
     "nom": "Fashion Monger",
-    "pmu": 2.9,
+    "pmu": 2.6,
     "journal": 2.8,
     "presse": 0.98,
     "rang": "favori",
@@ -118,7 +118,7 @@
    {
     "num": 6,
     "nom": "Every Time Winner",
-    "pmu": 15,
+    "pmu": 12,
     "journal": 19,
     "presse": 0.28,
     "rang": "seconde",
@@ -131,7 +131,7 @@
    {
     "num": 7,
     "nom": "Mateo Di Quattro",
-    "pmu": 34,
+    "pmu": 31,
     "journal": 57,
     "presse": 0,
     "rang": "gros",
@@ -144,7 +144,7 @@
    {
     "num": 8,
     "nom": "Caviar From Mine",
-    "pmu": 69,
+    "pmu": 33,
     "journal": 13,
     "presse": 0.24,
     "rang": "favori",
@@ -157,7 +157,7 @@
    {
     "num": 9,
     "nom": "Pantocrator",
-    "pmu": 7.1,
+    "pmu": 8.7,
     "journal": 11.4,
     "presse": 0.42,
     "rang": "favori",
@@ -170,7 +170,7 @@
    {
     "num": 10,
     "nom": "Kompany Vincent",
-    "pmu": 43,
+    "pmu": 36,
     "journal": 15,
     "presse": 0.44,
     "rang": "favori",
@@ -183,7 +183,7 @@
    {
     "num": 11,
     "nom": "Competivo",
-    "pmu": 6.9,
+    "pmu": 8.7,
     "journal": 12.8,
     "presse": 0.8,
     "rang": "favori",
@@ -196,7 +196,7 @@
    {
     "num": 12,
     "nom": "Jibi du Fruitier",
-    "pmu": 17,
+    "pmu": 21,
     "journal": 30,
     "presse": 0.24,
     "rang": "outsider",
