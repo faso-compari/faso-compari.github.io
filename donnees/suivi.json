@@ -1,6 +1,6 @@
 {
  "2026-12-29": {
-  "releve": "2026-12-29T09:45:40.580Z",
+  "releve": "2026-12-29T10:19:07.916Z",
   "course": {
    "date": "2026-12-29",
    "type": "4+1",
@@ -67,7 +67,7 @@
     {
      "num": 2,
      "nom": "El Dorado Bar",
-     "pmu": 9,
+     "pmu": 9.8,
      "journal": 6.3,
      "ref": 9.2,
      "presse": 0.56,
@@ -81,7 +81,7 @@
     {
      "num": 3,
      "nom": "Heraklion Desbois",
-     "pmu": 102,
+     "pmu": 114,
      "journal": 71.5,
      "ref": 105,
      "presse": 0,
@@ -95,7 +95,7 @@
     {
      "num": 4,
      "nom": "Kiss Me Again",
-     "pmu": 7.9,
+     "pmu": 8.5,
      "journal": 8.9,
      "ref": 8.2,
      "presse": 0.72,
@@ -109,7 +109,7 @@
     {
      "num": 5,
      "nom": "Fashion Monger",
-     "pmu": 2.5,
+     "pmu": 2.2,
      "journal": 2.8,
      "ref": 2.4,
      "presse": 0.98,
@@ -151,7 +151,7 @@
     {
      "num": 8,
      "nom": "Caviar From Mine",
-     "pmu": 28,
+     "pmu": 29,
      "journal": 13,
      "ref": 27,
      "presse": 0.24,
@@ -165,7 +165,7 @@
     {
      "num": 9,
      "nom": "Pantocrator",
-     "pmu": 17,
+     "pmu": 16,
      "journal": 11.4,
      "ref": 17,
      "presse": 0.42,
@@ -179,7 +179,7 @@
     {
      "num": 10,
      "nom": "Kompany Vincent",
-     "pmu": 17,
+     "pmu": 19,
      "journal": 15,
      "ref": 18,
      "presse": 0.44,
@@ -193,7 +193,7 @@
     {
      "num": 11,
      "nom": "Competivo",
-     "pmu": 6.8,
+     "pmu": 7.2,
      "journal": 12.8,
      "ref": 6.8,
      "presse": 0.8,
@@ -207,7 +207,7 @@
     {
      "num": 12,
      "nom": "Jibi du Fruitier",
-     "pmu": 16,
+     "pmu": 18,
      "journal": 30,
      "ref": 17,
      "presse": 0.24,
@@ -221,7 +221,7 @@
     {
      "num": 13,
      "nom": "Helios Somolli",
-     "pmu": 54,
+     "pmu": 55,
      "journal": 38.5,
      "ref": 53,
      "presse": 0.04,
@@ -238,9 +238,9 @@
    {
     "but": "perdre",
     "mise": 1500,
-    "pGain": 0.323,
-    "pMise": 0.086,
-    "retour": 1349,
+    "pGain": 0.32,
+    "pMise": 0.077,
+    "retour": 1236,
     "jeux": [
      {
       "jeu": "gagnant",
@@ -271,9 +271,9 @@
    {
     "but": "souvent",
     "mise": 1500,
-    "pGain": 0.54,
-    "pMise": 0.216,
-    "retour": 652,
+    "pGain": 0.551,
+    "pMise": 0.215,
+    "retour": 661,
     "jeux": [
      {
       "jeu": "place",
@@ -298,9 +298,9 @@
    {
     "but": "mise",
     "mise": 1500,
-    "pGain": 0.313,
-    "pMise": 0.306,
-    "retour": 727,
+    "pGain": 0.321,
+    "pMise": 0.314,
+    "retour": 747,
     "jeux": [
      {
       "jeu": "gagnant",
@@ -325,9 +325,9 @@
    {
     "but": "gros",
     "mise": 1500,
-    "pGain": 0.13,
-    "pMise": 0.13,
-    "retour": 1523,
+    "pGain": 0.12,
+    "pMise": 0.12,
+    "retour": 1374,
     "jeux": [
      {
       "jeu": "gagnant",
