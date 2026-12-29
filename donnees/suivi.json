@@ -1,6 +1,6 @@
 {
  "2026-12-29": {
-  "releve": "2026-12-29T06:15:31.127Z",
+  "releve": "2026-12-29T06:45:35.232Z",
   "course": {
    "date": "2026-12-29",
    "type": "4+1",
@@ -53,7 +53,7 @@
     {
      "num": 1,
      "nom": "Patton (Swe)",
-     "pmu": 10,
+     "pmu": 8.1,
      "journal": 16.5,
      "presse": 0.64,
      "rang": "seconde",
@@ -66,7 +66,7 @@
     {
      "num": 2,
      "nom": "El Dorado Bar",
-     "pmu": 14,
+     "pmu": 13,
      "journal": 6.3,
      "presse": 0.56,
      "rang": "favori",
@@ -79,7 +79,7 @@
     {
      "num": 3,
      "nom": "Heraklion Desbois",
-     "pmu": 87,
+     "pmu": 96,
      "journal": 71.5,
      "presse": 0,
      "rang": "gros",
@@ -92,7 +92,7 @@
     {
      "num": 4,
      "nom": "Kiss Me Again",
-     "pmu": 12,
+     "pmu": 9.1,
      "journal": 8.9,
      "presse": 0.72,
      "rang": "favori",
@@ -105,7 +105,7 @@
     {
      "num": 5,
      "nom": "Fashion Monger",
-     "pmu": 2.4,
+     "pmu": 2.5,
      "journal": 2.8,
      "presse": 0.98,
      "rang": "favori",
@@ -118,7 +118,7 @@
     {
      "num": 6,
      "nom": "Every Time Winner",
-     "pmu": 15,
+     "pmu": 16,
      "journal": 19,
      "presse": 0.28,
      "rang": "seconde",
@@ -131,7 +131,7 @@
     {
      "num": 7,
      "nom": "Mateo Di Quattro",
-     "pmu": 25,
+     "pmu": 30,
      "journal": 57,
      "presse": 0,
      "rang": "gros",
@@ -170,7 +170,7 @@
     {
      "num": 10,
      "nom": "Kompany Vincent",
-     "pmu": 7.9,
+     "pmu": 10,
      "journal": 15,
      "presse": 0.44,
      "rang": "favori",
@@ -183,7 +183,7 @@
     {
      "num": 11,
      "nom": "Competivo",
-     "pmu": 8,
+     "pmu": 8.4,
      "journal": 12.8,
      "presse": 0.8,
      "rang": "favori",
@@ -209,7 +209,7 @@
     {
      "num": 13,
      "nom": "Helios Somolli",
-     "pmu": 55,
+     "pmu": 52,
      "journal": 38.5,
      "presse": 0.04,
      "rang": "outsider",
@@ -225,21 +225,21 @@
    {
     "but": "perdre",
     "mise": 1500,
-    "pGain": 0.275,
-    "pMise": 0.073,
-    "retour": 1333,
+    "pGain": 0.256,
+    "pMise": 0.078,
+    "retour": 1237,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
        [
-        10,
-        11
+        11,
+        10
        ],
        [
-        10,
-        2
+        4,
+        10
        ]
       ]
      },
@@ -258,9 +258,9 @@
    {
     "but": "souvent",
     "mise": 1500,
-    "pGain": 0.501,
-    "pMise": 0.244,
-    "retour": 655,
+    "pGain": 0.486,
+    "pMise": 0.246,
+    "retour": 637,
     "jeux": [
      {
       "jeu": "place",
@@ -272,11 +272,11 @@
        ],
        [
         5,
-        10
+        4
        ],
        [
         5,
-        4
+        10
        ]
       ]
      }
@@ -285,9 +285,9 @@
    {
     "but": "mise",
     "mise": 1000,
-    "pGain": 0.395,
-    "pMise": 0.324,
-    "retour": 414,
+    "pGain": 0.387,
+    "pMise": 0.325,
+    "retour": 404,
     "jeux": [
      {
       "jeu": "place",
@@ -299,7 +299,7 @@
        ],
        [
         5,
-        10
+        4
        ]
       ]
      }
@@ -308,25 +308,25 @@
    {
     "but": "gros",
     "mise": 1500,
-    "pGain": 0.071,
-    "pMise": 0.071,
-    "retour": 1629,
+    "pGain": 0.058,
+    "pMise": 0.058,
+    "retour": 1524,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
        [
-        10,
-        11
+        4,
+        10
+       ],
+       [
+        11,
+        10
        ],
        [
         10,
         2
-       ],
-       [
-        10,
-        4
        ]
       ]
      }
