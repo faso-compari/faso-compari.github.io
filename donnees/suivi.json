@@ -1,1 +1,392 @@
-{}
+{
+ "2026-12-30": {
+  "releve": "2026-12-29T15:17:04.596Z",
+  "course": {
+   "date": "2026-12-30",
+   "type": "4+1",
+   "typeSur": true,
+   "R": 1,
+   "C": 1,
+   "nom": "Prix de Giverny",
+   "hippodrome": "Deauville",
+   "distance": 1900,
+   "disc": "plat",
+   "monte": false,
+   "depart": "2026-12-30T12:55:00.000Z",
+   "arret": "12:45",
+   "cagO": 0,
+   "cagD": 0,
+   "origine": "journal",
+   "journaux": [
+    [
+     25,
+     31,
+     10,
+     19,
+     23,
+     20,
+     13,
+     17,
+     33,
+     11,
+     24,
+     7,
+     14,
+     21,
+     18,
+     15
+    ],
+    [
+     27,
+     34,
+     8,
+     22,
+     26,
+     23,
+     10,
+     19,
+     35,
+     9,
+     27,
+     5,
+     11,
+     20,
+     16,
+     13
+    ]
+   ],
+   "chevaux": [
+    {
+     "num": 1,
+     "nom": "Star Of Artaban",
+     "pmu": 26,
+     "journal": 26,
+     "presse": 0,
+     "rang": "outsider",
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 14 courses."
+    },
+    {
+     "num": 2,
+     "nom": "Boticelli",
+     "pmu": 32.5,
+     "journal": 32.5,
+     "presse": 0.05,
+     "rang": "gros",
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 21 courses."
+    },
+    {
+     "num": 3,
+     "nom": "Olympic Goal",
+     "pmu": 8.9,
+     "journal": 8.9,
+     "presse": 0.425,
+     "rang": "favori",
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses."
+    },
+    {
+     "num": 4,
+     "nom": "Fast Raaj",
+     "pmu": 20.4,
+     "journal": 20.4,
+     "presse": 0.25,
+     "rang": "seconde",
+     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 11 victoires en 52 courses."
+    },
+    {
+     "num": 5,
+     "nom": "Feve",
+     "pmu": 24.5,
+     "journal": 24.5,
+     "presse": 0.35,
+     "rang": "outsider",
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 24 courses."
+    },
+    {
+     "num": 6,
+     "nom": "Tashanka",
+     "pmu": 21.4,
+     "journal": 21.4,
+     "presse": 0,
+     "rang": "seconde",
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 38 courses."
+    },
+    {
+     "num": 7,
+     "nom": "Just Jim",
+     "pmu": 11.4,
+     "journal": 11.4,
+     "presse": 0.925,
+     "rang": "favori",
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 15 courses."
+    },
+    {
+     "num": 8,
+     "nom": "Lavendin",
+     "pmu": 18,
+     "journal": 18,
+     "presse": 0.7,
+     "rang": "seconde",
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 7 victoires en 26 courses."
+    },
+    {
+     "num": 9,
+     "nom": "Abiat",
+     "pmu": 34,
+     "journal": 34,
+     "presse": 0,
+     "rang": "gros",
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 27 courses."
+    },
+    {
+     "num": 10,
+     "nom": "Piquoiseau",
+     "pmu": 9.9,
+     "journal": 9.9,
+     "presse": 0.3,
+     "rang": "favori",
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 17 courses."
+    },
+    {
+     "num": 11,
+     "nom": "Guillerette",
+     "pmu": 25.5,
+     "journal": 25.5,
+     "presse": 0.1,
+     "rang": "outsider",
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 33 courses."
+    },
+    {
+     "num": 12,
+     "nom": "Her Christopher",
+     "pmu": 5.9,
+     "journal": 5.9,
+     "presse": 0.9,
+     "rang": "favori",
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 33 courses."
+    },
+    {
+     "num": 13,
+     "nom": "Almaromy",
+     "pmu": 12.4,
+     "journal": 12.4,
+     "presse": 0.325,
+     "rang": "favori",
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses."
+    },
+    {
+     "num": 14,
+     "nom": "Hermes Wood",
+     "pmu": 20.5,
+     "journal": 20.5,
+     "presse": 0.225,
+     "rang": "seconde",
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 30 courses."
+    },
+    {
+     "num": 15,
+     "nom": "Memphis Tennessee",
+     "pmu": 17,
+     "journal": 17,
+     "presse": 0.375,
+     "rang": "favori",
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses."
+    },
+    {
+     "num": 16,
+     "nom": "Rocky Run",
+     "pmu": 14,
+     "journal": 14,
+     "presse": 0.425,
+     "rang": "favori",
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses."
+    }
+   ]
+  },
+  "plans": [
+   {
+    "but": "tickets",
+    "mise": 1500,
+    "pGain": 0.064,
+    "pMise": 0.052,
+    "retour": 624,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "tickets",
+      "combinaisons": [
+       [
+        3,
+        10,
+        7,
+        13,
+        12
+       ],
+       [
+        3,
+        10,
+        16,
+        15,
+        12
+       ],
+       [
+        10,
+        3,
+        8,
+        6,
+        12
+       ],
+       [
+        13,
+        3,
+        4,
+        16,
+        12
+       ],
+       [
+        7,
+        13,
+        15,
+        16,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "champ",
+    "mise": 1500,
+    "pGain": 0.059,
+    "pMise": 0.055,
+    "retour": 785,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "champ",
+      "combinaisons": [
+       [
+        3,
+        13,
+        10,
+        6,
+        12
+       ],
+       [
+        3,
+        13,
+        10,
+        16,
+        12
+       ],
+       [
+        3,
+        13,
+        10,
+        14,
+        12
+       ],
+       [
+        3,
+        13,
+        10,
+        4,
+        12
+       ],
+       [
+        3,
+        13,
+        10,
+        15,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "combinaison",
+    "mise": 1800,
+    "pGain": 0.051,
+    "pMise": 0.047,
+    "retour": 618,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "combinaison",
+      "combinaisons": [
+       [
+        12,
+        3,
+        10,
+        7,
+        13
+       ],
+       [
+        12,
+        3,
+        10,
+        7,
+        16
+       ],
+       [
+        12,
+        3,
+        10,
+        13,
+        16
+       ],
+       [
+        12,
+        3,
+        7,
+        13,
+        16
+       ],
+       [
+        12,
+        10,
+        7,
+        13,
+        16
+       ],
+       [
+        3,
+        10,
+        7,
+        13,
+        16
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "couples",
+    "mise": 1500,
+    "pGain": 0.242,
+    "pMise": 0.241,
+    "retour": 1088,
+    "jeux": [
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        12,
+        3
+       ],
+       [
+        12,
+        10
+       ],
+       [
+        3,
+        10
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

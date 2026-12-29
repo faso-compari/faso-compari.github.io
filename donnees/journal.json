@@ -1,149 +1,147 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "type": "4+1",
- "partants": 13,
+ "partants": 16,
  "C": 1,
- "nom": "PRIX DE CRAON",
- "entete": "\nde retour a son sulky. L'opposition directe de              par l'allongement de la distance. Son entourage                      PARIS-VINCENNES - PRIX DE CRAON\nFASHION MONGER (5) !                                        l'annonce au top de sa forme. Si tout se passe bien,\n3 - HERAKLION DESBOIS : Ce protege de                       il devrait lutter pour les premieres places.\n                                                                                                                              13 CONCURRENTS - 1ere COURSE - ATTELE\nPhilippe Gendry n'est plus monte sur un podium              10 - KOMPANY VINCENT : En septembre, ce                       68 000 EUROS (ENV. 44 500 000 F CFA) - 2 700 METRES\na Vincennes depuis novembre 2024. Cela fait\n                                                            fils de Love You s'est classe troisieme d'un\negalement huit courses qu'il n'arrive pas a faire                                                                      Malgre une absence de plus de trois mois, FASHION MONGER (5) s'est plaisamment impose au debut du\nmieux que huitieme. Sa forme est donc tres                  Groupe 3 sur cette piste. Il fait preuve d'une belle\n   ",
+ "nom": "PRIX DE GIVERNY",
+ "entete": "\n3 - OLYMPIC GOAL : Apres avoir ete largement\ndomine lors de sa rentree au Mans, ce concurrent           jument de Corinne Barande Barbe vient d'esquisser\n                                                           un retour en forme sur le mile de Chantilly, en se\n                                                                                                                         DEAUVILLE-LA TOUQUES - PRIX DE GIVERNY\nde la Hyperion Sarl a fourni un effort final interessant\ndans le Quinte+ du 2 decembre. Il va certainement          classant cinquieme d'une deuxieme epreuve. Elle                    16 CONCURRENTS - 1ere COURSE - PLAT\nprogresser sur cette sortie et il est assurement\ncompetitif en valeur 37,5. Capable de performer\n                                                           affronte cependant un lot bien mieux compose\n                                                           cette fois et nous lui avons ainsi prefere d'autres           50 900 EUROS ( ENV. 33 500 000 F CFA ) - 1 900 METRES\nsur la PSF, il a un premier role a jouer.                  candidatures.                                              Apres une rentree necessaire au Mans, OLYMPIC GOAL (3) vient d",
  "arret": "12:45",
  "journaux": [
   [
-   16,
-   8,
-   70,
+   25,
+   31,
    10,
-   4,
-   18,
-   56,
-   14,
+   19,
+   23,
+   20,
    13,
-   16,
-   15,
-   29,
-   37
+   17,
+   33,
+   11,
+   24,
+   7,
+   14,
+   21,
+   18,
+   15
   ],
   [
-   17,
-   5,
-   73,
+   27,
+   34,
    8,
-   2,
-   20,
-   58,
-   12,
+   22,
+   26,
+   23,
    10,
-   14,
+   19,
+   35,
+   9,
+   27,
+   5,
    11,
-   31,
-   40
+   20,
+   16,
+   13
   ]
  ],
  "classement": {
   "favoris": [
-   5,
-   2,
-   4,
-   9,
-   11,
+   3,
+   12,
+   7,
+   15,
+   16,
    10,
-   8
+   13
   ],
   "secondes": [
-   1,
-   6
+   14,
+   6,
+   8,
+   4
   ],
   "outsiders": [
-   13,
-   12
+   1,
+   11,
+   5
   ],
   "gros": [
-   3,
-   7
+   2,
+   9
   ],
   "presse": [
    [
-    5,
-    11,
-    2,
-    4,
-    9,
-    8,
-    1,
-    10,
-    6
-   ],
-   [
-    5,
-    4,
-    2,
-    1,
-    10,
-    6,
-    11,
-    9,
-    12
-   ],
-   [
-    11,
-    5,
-    4,
     12,
-    9,
+    7,
+    13,
+    3,
+    16,
     10,
-    1,
-    2,
-    13
+    4,
+    15,
+    8
    ],
    [
-    5,
-    1,
-    11,
+    7,
     8,
-    9,
-    4,
-    2,
-    6,
-    10
+    15,
+    12,
+    16,
+    13,
+    3,
+    14,
+    5
    ],
    [
+    7,
+    12,
+    8,
+    10,
+    14,
     5,
     11,
-    1,
+    3,
+    2
+   ],
+   [
+    12,
+    8,
+    7,
+    5,
     4,
-    10,
-    2,
-    6,
-    12
+    16,
+    15,
+    3
    ]
   ],
   "aptitudes": {
    "forme": [
-    2,
-    1,
-    5,
-    4,
-    9
+    12,
+    15,
+    13,
+    7,
+    3
    ],
    "classe": [
-    6,
     1,
-    11,
-    10,
-    12
+    8,
+    14,
+    16,
+    7
    ],
    "progres": [
-    4,
     12,
     1,
-    11,
+    8,
+    10,
     6
    ],
    "regularite": [
-    10,
-    6,
-    1,
-    5,
-    2
+    8,
+    13,
+    12,
+    14,
+    3
    ]
   }
  }
