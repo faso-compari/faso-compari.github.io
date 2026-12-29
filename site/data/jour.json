@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-29T12:00:35.196Z",
- "releve": "2026-12-29T12:00:35.196Z",
+ "genere": "2026-12-29T12:15:38.875Z",
+ "releve": "2026-12-29T12:15:38.875Z",
  "course": {
   "date": "2026-12-29",
   "type": "4+1",
@@ -67,7 +67,7 @@
    {
     "num": 2,
     "nom": "El Dorado Bar",
-    "pmu": 9.1,
+    "pmu": 9.5,
     "journal": 6.3,
     "ref": 8.8,
     "presse": 0.56,
@@ -81,7 +81,7 @@
    {
     "num": 3,
     "nom": "Heraklion Desbois",
-    "pmu": 126,
+    "pmu": 130,
     "journal": 71.5,
     "ref": 120,
     "presse": 0,
@@ -95,7 +95,7 @@
    {
     "num": 4,
     "nom": "Kiss Me Again",
-    "pmu": 8.7,
+    "pmu": 7.5,
     "journal": 8.9,
     "ref": 8.4,
     "presse": 0.72,
@@ -137,7 +137,7 @@
    {
     "num": 7,
     "nom": "Mateo Di Quattro",
-    "pmu": 47,
+    "pmu": 49,
     "journal": 57,
     "ref": 45,
     "presse": 0,
@@ -151,7 +151,7 @@
    {
     "num": 8,
     "nom": "Caviar From Mine",
-    "pmu": 30,
+    "pmu": 31,
     "journal": 13,
     "ref": 29,
     "presse": 0.24,
@@ -165,7 +165,7 @@
    {
     "num": 9,
     "nom": "Pantocrator",
-    "pmu": 16,
+    "pmu": 17,
     "journal": 11.4,
     "ref": 16,
     "presse": 0.42,
@@ -179,7 +179,7 @@
    {
     "num": 10,
     "nom": "Kompany Vincent",
-    "pmu": 19,
+    "pmu": 20,
     "journal": 15,
     "ref": 19,
     "presse": 0.44,
@@ -193,7 +193,7 @@
    {
     "num": 11,
     "nom": "Competivo",
-    "pmu": 6.9,
+    "pmu": 7.2,
     "journal": 12.8,
     "ref": 7.1,
     "presse": 0.8,
@@ -221,7 +221,7 @@
    {
     "num": 13,
     "nom": "Helios Somolli",
-    "pmu": 62,
+    "pmu": 67,
     "journal": 38.5,
     "ref": 60,
     "presse": 0.04,
