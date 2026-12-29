@@ -53,7 +53,13 @@ export const REG = {
         [0.461, 0.004, 0.004, -0.043, -0.108, -0.088, -0.041, -0.02, -0.009, -0.002],
         [0.377, -0.002, -0.017, -0.038, -0.069, -0.077, -0.071, -0.054, -0.025, 0.003]] }
   },
-  matin: .9, // une cote du matin annonce mal la cote finale : on resserre les écarts (estimation, à recalibrer avec les relevés du robot)
+  // La veille, on prévoit la cote PMU de 30 minutes avant le départ avec le journal : [cote du journal, note de presse, cheval cité par personne, numéro / 10].
+  // Appris sur 270 courses de 2026. ecart : erreur de cette prévision (écart type du logarithme). total : somme des 1 / cote, stable au PMU.
+  // etire : une prévision est toujours trop sage. Sans aucune cote du PMU, on élargit ses écarts de 10 % : les chances annoncées la veille sont alors les bonnes.
+  prevision: { trot: [.471, -1.504, .254, -.012], plat: [.398, -1.085, .134, -.148], obstacle: [.397, -1.02, .222, -.067], ecart: .3, total: 1.186, etire: 1.1 },
+  // De combien une cote du matin bouge encore avant les 30 dernières minutes : 10 % jusqu'à quatre heures du départ, puis de plus en plus en remontant vers la nuit (17 % à cinq heures, 35 % à six heures et demie).
+  // Mesuré sur la seule journée du 29/12/2026, à refaire avec les relevés du robot.
+  matin: { bouge: .1, des: 230, pas: 130, resserre: .9 }, // resserre : sans journal, on rapproche les cotes du matin de leur moyenne
   // masse = gains distribués un jour ordinaire ; semaine et couples = la même chose selon le jour (0 = dimanche). parTicket = part distribuée d'une combinaison.
   // Tout vient des 351 feuilles de résultats de la LONAB de 2026 : elle reverse environ 55 % des mises (163 F sur 300 au 4+1).
   type: {
@@ -116,35 +122,49 @@ export function partageQT(T, cO, cD, No, Nd, k) {
   return Math.max(500, fl500(d));
 }
 const payeCouple = (M, part, N) => Math.max(REG.couple.mini, pr500(part * M / Math.max(N, 1)));
-// Part de chaque cheval dans le jeu du public (somme 1). ref : cote PMU de 30 minutes avant le départ, si le robot l'a lue
+// La cote que suit le public : celle de 30 minutes avant le départ. Lue par le robot en fin de matinée (ref), prévue avant (prevue).
+const suivie = h => h.prevue > 1 ? h.prevue : h.ref > 1 ? h.ref : h.pmu;
+// Part de chaque cheval dans le jeu du public (somme 1)
 function partsPublic(chevaux, jeu) {
-  const { poids: p, parTicket } = REG.public[jeu][chevaux.some(c => c.presse > 0) ? 'presse' : 'cotes'], v = chevaux.map(c => { const l = Math.log(c.ref > 1 ? c.ref : c.pmu); return Math.exp(-p[0] * l - p[1] * (l - Math.log(12)) ** 2 / 2 - p[2] * Math.log(c.journal) - p[3] * c.num / 10 + p[4] * (c.presse || 0) + p[5] * (c.rang === 'seconde' ? 1 : 0)); }), t = somme(v), u = v.map(x => x / t);
+  const { poids: p, parTicket } = REG.public[jeu][chevaux.some(c => c.presse > 0) ? 'presse' : 'cotes'], v = chevaux.map(c => { const l = Math.log(suivie(c)); return Math.exp(-p[0] * l - p[1] * (l - Math.log(12)) ** 2 / 2 - p[2] * Math.log(c.journal) - p[3] * c.num / 10 + p[4] * (c.presse || 0) + p[5] * (c.rang === 'seconde' ? 1 : 0)); }), t = somme(v), u = v.map(x => x / t);
   return { v: u, z: (1 - somme(u.map(x => x * x))) / 2, parTicket };
 }
 
 // Jeu principal : groupes de joueurs. qDe = part du jeu sur un ensemble de m chevaux, qBonus = part qui a les quatre premiers mais pas le cinquième
-const appel = (h, p) => { const l = Math.log(h.ref > 1 ? h.ref : h.pmu); return Math.exp(-p[0] * l - p[1] * (l - Math.log(12)) ** 2 / 2 - p[2] * Math.log(h.journal) - p[3] * h.num / 10 + p[4] * (h.presse || 0) + p[5] * (h.rang === 'seconde' ? 1 : 0)); };
+const appel = (h, p) => { const l = Math.log(suivie(h)); return Math.exp(-p[0] * l - p[1] * (l - Math.log(12)) ** 2 / 2 - p[2] * Math.log(h.journal) - p[3] * h.num / 10 + p[4] * (h.presse || 0) + p[5] * (h.rang === 'seconde' ? 1 : 0)); };
 function publicPrincipal(chevaux, m) {
   const R = REG.public.principal[chevaux.some(c => c.presse > 0) ? 'presse' : 'cotes'], n = chevaux.length; let CB = 1; for (let i = 0; i < m; i++) CB = CB * (n - i) / (i + 1);
   const G = R.groupes.map(g => { const a = chevaux.map(h => appel(h, g.poids)), t = somme(a), v = a.map(x => x / t), e = [1, 0, 0, 0, 0, 0]; v.forEach(x => { for (let k = 5; k > 0; k--) e[k] += x * e[k - 1]; }); return { part: g.part, v, Z: e[m] }; }), h = R.hasard / CB;
   const qDe = M => { let q = h; for (const g of G) { let p = g.part / g.Z; for (let i = 0, x = M; x; i++, x >>= 1) if (x & 1) p *= g.v[i]; q += p; } return q; };
   const qBonus = (Q, y) => { let q = h * (n - 5); for (const g of G) { let p = g.part / g.Z, t = 1 - g.v[y]; for (let i = 0, x = Q; x; i++, x >>= 1) if (x & 1) { p *= g.v[i]; t -= g.v[i]; } q += p * Math.max(t, 0); } return q; };
-  return { R, G, h, qDe, qBonus, ecrit: chevaux.map(x => Math.exp(-R.ordre.gamma * Math.log(x.ref > 1 ? x.ref : x.pmu))), bruit: R.k / (R.k - 1) };
+  return { R, G, h, qDe, qBonus, ecrit: chevaux.map(x => Math.exp(-R.ordre.gamma * Math.log(suivie(x)))), bruit: R.k / (R.k - 1) };
 }
 // Part moyenne de la masse par gagnant quand on attend mu autres gagnants, avec un nombre de gagnants dispersé (loi binomiale négative)
 const partGagnant = (mu, k) => mu < 1e-6 ? 1 : k * (1 - (k / (k + mu)) ** (k - 1)) / (mu * (k - 1));
 
+/* ---------- cotes de la veille et du matin ---------- */
+
+// La cote que le PMU affichera 30 minutes avant le départ, vue d'avance. La veille, le journal et la presse la prévoient ; le matin, les cotes du PMU prennent le relais à mesure qu'elles se fixent.
+// chevaux : [{ num, journal, presse, pmu (absente tant que le PMU n'a pas de cote), np }]. minutes : temps avant le départ. Rend { numéro: cote }, ou null sans journal complet.
+export function prevoirCotes(chevaux, disc, minutes) {
+  const P = REG.prevision, b = P[disc], V = chevaux.filter(h => !h.np), n = V.length; if (!b || !n || !V.every(h => h.journal > 1 && h.presse != null) || !V.some(h => h.presse > 0)) return null;
+  const centrer = l => { const m = somme(l) / n; return l.map(x => x - m); }, niveler = l => { const d = Math.log(somme(l.map(x => Math.exp(-x))) / P.total); return l.map(x => x + d); };
+  const X = [V.map(h => Math.log(h.journal)), V.map(h => h.presse), V.map(h => h.presse > 0 ? 0 : 1), V.map(h => h.num / 10)].map(centrer), large = V.some(h => h.pmu > 1) ? 1 : P.etire, prevu = niveler(V.map((h, i) => large * somme(X.map((x, k) => b[k] * x[i]))));
+  const s = REG.matin.bouge * Math.exp(Math.max(0, minutes - REG.matin.des) / REG.matin.pas), poids = P.ecart ** 2 / (P.ecart ** 2 + s * s), l = niveler(V.map((h, i) => h.pmu > 1 ? poids * Math.log(h.pmu) + (1 - poids) * prevu[i] : prevu[i]));
+  return Object.fromEntries(V.map((h, i) => [h.num, Math.exp(l[i])]));
+}
+
 /* ---------- chances d'arrivée ---------- */
 
-// course : { type, disc, monte, cagO, cagD, chevaux: [{ num, nom, pmu, journal, np, faute, niveau, driver, repos }] }
-// stade : 'a' = matin, 'r' = environ 30 minutes avant le départ, 'm' = 10 à 15 minutes avant
+// course : { type, disc, monte, cagO, cagD, chevaux: [{ num, nom, pmu, prevue, journal, np, faute, niveau, driver, repos }] }
+// stade : 'a' = la veille et le matin (cotes prévues par prevoirCotes), 'r' = environ 30 minutes avant le départ, 'm' = 10 à 15 minutes avant
 export function calculer(course, stade = 'm') {
   const R = REG.type[course.type], m = R.m, cO = course.cagO || 0, cD = course.cagD || 0, js = course.date ? new Date(course.date + 'T12:00:00Z').getUTCDay() : -1, T = (R.semaine[js] || R.masse) * Math.exp(REG.hausseCagnotte * (cO + cD) / 1e8), MC = REG.couplesSemaine[js] || R.masseCouple;
-  const chevaux = course.chevaux.filter(c => !c.np && c.pmu > 1).map(c => ({ ...c, journal: c.journal > 1 ? c.journal : c.pmu })), n = chevaux.length;
+  const chevaux = course.chevaux.filter(c => !c.np && c.pmu > 1).map(c => ({ ...c, journal: c.journal > 1 ? c.journal : c.pmu, prevue: stade === 'a' ? c.prevue : undefined })), n = chevaux.length;
   if (n < m + 3) return null;
   const st = stade === 'm' ? 'm' : 'r', passe = course.disc === 'trot' && !course.monte && !course.sansPasse && chevaux.every(c => c.niveau != null);
   const B = REG.courbe[passe ? 'trotPasse' : course.disc][st], lc = REG.coudes.map(Math.log);
-  let L = chevaux.map(c => Math.log(c.pmu)); if (stade === 'a') { const moy = somme(L) / n; L = L.map(x => moy + REG.matin * (x - moy)); }
+  const prevues = chevaux.every(c => c.prevue > 1); let L = chevaux.map(c => Math.log(prevues ? c.prevue : c.pmu)); if (stade === 'a' && !prevues) { const moy = somme(L) / n; L = L.map(x => moy + REG.matin.resserre * (x - moy)); }
   const niv = passe ? somme(chevaux.map(c => c.niveau)) / n : 0, w = [], kj = course.journaux && course.journaux.length && course.origine !== 'journal' ? REG.journalChance : 0;
   const auto = course.auto === true, volte = course.auto === false, f0 = Math.min(...L) - 1, tn = (n - 14) / 4;
   const X = chevaux.map((h, i) => { const l = L[i], x = [-l, ...lc.map(a => Math.max(0, l - a))]; // une ligne de variables par cheval
@@ -432,14 +452,15 @@ export function parJeu(c, budget, but, jeux = 'tous') {
 /* ---------- un jeu écrit à la main ---------- */
 
 const X_MAXI = { 5: 3, 4: 3, 3: 2, 2: 1 }, arrangements = (L, k) => k ? L.flatMap((x, i) => arrangements([...L.slice(0, i), ...L.slice(i + 1)], k - 1).map(r => [x, ...r])) : [[]];
-// Lit des jeux écrits à la main, un par ligne, sans rien y changer. m : nombre de chevaux à trouver. partants : numéros qui courent. retires : non-partants.
+// Lit des jeux écrits à la main, un par ligne, sans rien y changer. m : nombre de chevaux à trouver. partants : numéros qui courent.
+// retires : non-partants. Les combinaisons qui en contiennent un ne sont pas comptées, et un message le dit.
 // « 5 4 11 2 9 » : un ticket. Plus de m numéros : une combinaison. « 5 4 X 2 11 / 9 6 10 » : un champ (sans rien après la barre : champ total). « gagnant 5 4 » ou « placé 5 4 » : des couplés.
 export function lireJeu(texte, m, partants, tous = false, retires = []) {
   const nom = { 5: 'Au 4+1', 4: 'Au quarté', 3: 'Au tiercé' }[m], jeux = [], erreurs = [], permis = new Set(partants);
   const un = (t, jeu) => {
     const mj = jeu === 'principal' ? m : 2, ici = jeu === 'principal' ? nom : 'En couplé', [a, b, ...plus] = t.split('/'), A = (a.match(/\d+|x/gi) || []).map(y => /x/i.test(y) ? 'X' : +y), B = ((b || '').match(/\d+/g) || []).map(Number), bases = A.filter(y => y !== 'X'), N = [...bases, ...B];
     if (plus.length) return 'Une seule barre « / » par jeu.'; if (!A.length) return 'Je ne vois aucun numéro.';
-    const absent = N.find(y => !permis.has(y)), double = N.find((y, i) => N.indexOf(y) !== i); if (absent != null) return retires.includes(absent) ? `Le ${absent} est non-partant. S'il s'est retiré après ton achat, la LONAB prévoit un gain spécial : vois le guichet.` : `Le ${absent} ne court pas.`; if (double != null) return `Le ${double} est écrit deux fois.`;
+    const np = N.filter(y => retires.includes(y) && !permis.has(y)), absent = N.find(y => !permis.has(y) && !np.includes(y)), double = N.find((y, i) => N.indexOf(y) !== i); if (absent != null) return `Le ${absent} ne court pas.`; if (double != null) return `Le ${double} est écrit deux fois.`;
     if (!bases.length) return 'Un champ a besoin d\'au moins une base.'; if (b != null && bases.length === A.length) while (A.length < mj) A.push('X'); // bases puis « / » : les X vont à la fin
     const nx = A.length - bases.length; let K, X = null, genre;
     if (nx) {
@@ -450,8 +471,13 @@ export function lireJeu(texte, m, partants, tous = false, retires = []) {
     else if (A.length < mj) return `${ici}, il faut ${mj} chevaux : il en manque ${mj - A.length}.${A.length === 2 ? ` Pour un couplé, écris « gagnant ${A.join(' ')} » ou « placé ${A.join(' ')} ».` : ''}`;
     else if (A.length === mj) { genre = 'tickets'; K = [A]; }
     else { const mx = jeu === 'principal' ? 12 : 6; if (A.length > mx) return `Une combinaison a ${mx} chevaux au plus : j'en lis ${A.length}.`; genre = 'combinaison'; X = A; K = sousEnsembles(A.length, mj).map(M => bits(M).map(i => A[i])); }
+    let note = '';
+    if (np.length) { // un cheval retiré : le reste du jeu continue de compter
+      const s = np.length > 1 ? 's' : ''; note = `Non-partant${s} dans ton jeu : le ${np.join(' et le ')}. ` + (jeu === 'principal' ? 'Je ne compte plus les combinaisons touchées. Si tu as déjà joué, garde ton ticket : elles paient un gain spécial quand leurs autres chevaux sont exactement les premiers.' : 'Si tu as déjà joué, garde ton ticket : la LONAB rembourse ces couplés.');
+      K = K.filter(k => !k.some(y => np.includes(y))); if (X) X = X.filter(y => !np.includes(y)); if (!K.length) return note;
+    }
     if (tous && jeu === 'principal') { const vus = new Map(K.map(k => [[...k].sort((x, y) => x - y).join(), k])); if (vus.size * [1, 1, 2, 6, 24, 120][mj] > 12e3) return 'Ce jeu est trop grand pour être calculé dans tous les ordres.'; K = [...vus.values()].flatMap(permutations); }
-    return { jeu, genre, tous: tous && jeu === 'principal', motif: nx ? A : null, X, combinaisons: K };
+    return { jeu, genre, tous: tous && jeu === 'principal', motif: nx ? A : null, X, combinaisons: K, note };
   };
   let L = String(texte || '').replace(/\u00a0/g, ' ').split('\n').map(l => l.trim()).filter(Boolean);
   if (L.length > 1 && L.every(l => /^(\d{1,2}|x|\/)[\s.,;:-]*$/i.test(l))) L = [L.join(' ')]; // un numéro par ligne : c'est un seul jeu
@@ -460,7 +486,7 @@ export function lireJeu(texte, m, partants, tous = false, retires = []) {
     const jeu = /gagnant/i.test(l) ? 'gagnant' : /plac[ée]/i.test(l) ? 'place' : 'principal', mj = jeu === 'principal' ? m : 2;
     const t = l.replace(/^.*F\) : /, '').replace(/\([^)]*\)/g, ' ').replace(/4\s*\+\s*1/g, ' ').replace(/,\s*x\s*parmi|,?\s*x\s*=|parmi|=/gi, ' / ').replace(/[a-zà-ÿ]{2,}/gi, w => /^x+$/i.test(w) ? w : ' ');
     const P = t.split(/[,;]/), seuls = P.length > 1 && P.every(p => !p.includes('/') && (p.match(/\d+|x/gi) || []).length === mj); // plusieurs tickets sur une ligne
-    for (const p of seuls ? P : [t]) { const r = un(p, jeu); if (typeof r === 'string') erreurs.push(L.length > 1 ? `Ligne « ${l.length > 34 ? l.slice(0, 32) + '...' : l} » non comptée. ${r}` : r); else jeux.push(r); }
+    for (const p of seuls ? P : [t]) { const r = un(p, jeu); if (typeof r === 'string') erreurs.push(L.length > 1 ? `Ligne « ${l.length > 34 ? l.slice(0, 32) + '...' : l} » non comptée. ${r}` : r); else { const { note, ...x } = r; jeux.push(x); if (note) erreurs.push(note); } }
   }
   return { jeux, erreurs };
 }
@@ -495,10 +521,12 @@ export function rapportsEstimes(c, arrivee) {
   else { r.desordre = partageQT(T, cO, cD, No, Nd, R.ratio); r.ordre = fl500(Math.max(R.ratio * r.desordre, (.4 * T + cO) / Math.max(1, unOrdre(c, a, q).mu))); }
   return r;
 }
-// Ce que rend une mise écrite en numéros. r : gains par combinaison { ordre, desordre, bonus, gagnant, a, b, c }
+// Ce que rend une mise écrite en numéros. r : gains par combinaison { ordre, desordre, bonus, gagnant, a, b, c }, et, si des chevaux ont été retirés au dernier moment, { np, venants }
 export function encaisser(jeux, arrivee, m, r) {
-  const A = arrivee.slice(0, m), quatre = A.slice(0, 4), paire = (p, x, y) => p.includes(x) && p.includes(y); let t = 0;
+  const A = arrivee.slice(0, m), quatre = A.slice(0, 4), np = r.np || [], paire = (p, x, y) => p.includes(x) && p.includes(y); let t = 0;
   for (const j of jeux) for (const k of j.combinaisons) {
+    const q = np.length ? k.filter(x => np.includes(x)).length : 0; // q chevaux de ce ticket retirés : couplé remboursé, sinon gain « venant » si les autres sont exactement les premiers
+    if (q) { t += j.jeu !== 'principal' ? REG.couple.prix : A.slice(0, m - q).every(x => k.includes(x)) ? r.venants?.[m - q] || 0 : 0; continue; }
     if (j.jeu === 'gagnant') t += paire(k, A[0], A[1]) ? r.gagnant : 0;
     else if (j.jeu === 'place') t += paire(k, A[0], A[1]) ? r.a : paire(k, A[0], A[2]) ? r.b : paire(k, A[1], A[2]) ? r.c : 0;
     else if (A.every(x => k.includes(x))) t += j.genre !== 'combinaison' && k.every((x, i) => x === A[i]) ? r.ordre : r.desordre; // une combinaison simple est comptée en désordre, par prudence

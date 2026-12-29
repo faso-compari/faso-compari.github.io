@@ -63,8 +63,14 @@ test('un jeu écrit à la main se lit comme au guichet', () => {
     ['Prix du Jour 29/12/2026, 1 100 F\n2 tickets 4+1 (600 F) : 2-4-5-9-11, 5-4-6-10-11\nCouplé gagnant (500 F) : 5-4', 5, false, ['tickets,tickets,tickets', 3, 1100]], ['placé 5 4 11', 5, false, ['combinaison', 3, 1500]], ['gagnant 5 X / 4 11 2', 5, false, ['champ', 3, 1500]],
     ['10 – x – 9 – 7 / 4 - 12', 4, false, ['champ', 2, 400]], ['5 4 11', 3, true, ['tickets', 6, 1200]], ['5 4 11 2 9', 5, true, ['tickets', 120, 36000]]]) assert.deepEqual(lu(t, m, tous), attendu, t);
   assert.deepEqual(M.lireJeu('5 X 4 2 11 / 9 6', 5, P).jeux[0].combinaisons, [[5, 9, 4, 2, 11], [5, 6, 4, 2, 11]]);
-  for (const [t, mot] of [['5 4 11', /manque 2/], ['5 4', /couplé/], ['5 4 11 2 5', /deux fois/], ['5 4 11 2 17', /ne court pas/], ['5 4 11 2 8', /non-partant/], ['5 4 X 2 11 X / 1 3', /5 places/], ['X X X X 5 / 1 2 3 4', /3 X au plus/], ['bonjour', /aucun numéro/]]) { const r = M.lireJeu(t, 5, P, false, [8]); assert.equal(r.jeux.length, 0, t); assert.match(r.erreurs[0], mot); }
+  for (const [t, mot] of [['5 4 11', /manque 2/], ['5 4', /couplé/], ['5 4 11 2 5', /deux fois/], ['5 4 11 2 17', /ne court pas/], ['5 4 11 2 8', /Non-partant dans ton jeu : le 8.*gain spécial/], ['placé 5 8', /rembourse/], ['5 4 X 2 11 X / 1 3', /5 places/], ['X X X X 5 / 1 2 3 4', /3 X au plus/], ['bonjour', /aucun numéro/]]) { const r = M.lireJeu(t, 5, P, false, [8]); assert.equal(r.jeux.length, 0, t); assert.match(r.erreurs[0], mot); }
   const deux = M.lireJeu('5 4 11 2 9\n5 4 11', 5, P); assert.equal(deux.jeux.length, 1); assert.match(deux.erreurs[0], /« 5 4 11 » non comptée/);
+});
+test('un cheval se retire : le reste du jeu compte toujours', () => {
+  const P = COTES.map((_, i) => i + 1).filter(n => n !== 8), l = t => M.lireJeu(t, 5, P, false, [8]);
+  let r = l('5 4 X 2 11 / 9 8 10'); assert.equal(r.jeux[0].combinaisons.length, 2); assert.deepEqual(r.jeux[0].X, [9, 10]); assert.match(r.erreurs[0], /Non-partant/); assert.equal('note' in r.jeux[0], false);
+  r = l('5 4 11 2 9 8'); assert.deepEqual(r.jeux[0].combinaisons, [[5, 4, 11, 2, 9]]); r = l('5 4 11 2 9\n5 4 11 2 8'); assert.equal(r.jeux.length, 1); assert.match(r.erreurs[0], /^Ligne « 5 4 11 2 8 » non comptée/);
+  const c = M.calculer(course('4+1', { chevaux: course().chevaux.map(h => ({ ...h, np: h.num === 8 })) })); assert.equal(M.detail(c, M.blocsSaisis(c, l('5 4 X 2 11 / 9 8 10').jeux)).mise, 600);
 });
 test('un jeu saisi a les mêmes chances que le même jeu proposé, et rend ce que dit la feuille', () => {
   const c = M.calculer(course()), P = c.chevaux.map(h => h.num), b = M.parJeu(c, 1500, 'perdre', 'principal').find(x => x.genre === 'champ').bloc, t = b.motif.map(i => i < 0 ? 'X' : c.chevaux[i].num).join(' ') + ' / ' + b.X.map(i => c.chevaux[i].num).join(' '), d = M.detail(c, M.blocsSaisis(c, M.lireJeu(t, 5, P).jeux)), e = M.evaluer(c, [b], 1e12, M.controle(c));
@@ -80,6 +86,19 @@ test('les gains sont comptés comme au guichet', () => {
   assert.equal(t('principal', [6, 13, 5, 2, 12]), 1e6); assert.equal(t('principal', [13, 6, 5, 2, 12]), 1e5); assert.equal(t('principal', [6, 13, 5, 2, 9]), 5000); assert.equal(t('principal', [6, 13, 5, 12, 9]), 0);
   assert.equal(M.encaisser([{ jeu: 'principal', genre: 'combinaison', combinaisons: [[6, 13, 5, 2, 12]] }], a, 5, r), 1e5); // une combinaison simple compte en désordre
   assert.equal(t('gagnant', [13, 6]), 9000); assert.equal(t('gagnant', [6, 5]), 0); assert.equal(t('place', [6, 13]), 2500); assert.equal(t('place', [5, 6]), 3000); assert.equal(t('place', [5, 13]), 4000);
+});
+test('un cheval retiré au dernier moment : gains « venants » et couplés remboursés', () => {
+  const r = L.lireResultat(FEUILLE.replace('NP:00', 'NP: 8 - 14').replace('    DESORDRE :', '    QUARTE V. :        18 500                    4\n    TIERCE V. :         3 000                    7\n    DESORDRE :'), JOUR); assert.deepEqual(r.np, [8, 14]); assert.deepEqual(r.venants, { 3: 3000, 4: 18500 }); assert.equal(r.desordre.gain, 60000);
+  const g = { np: r.np, venants: r.venants, ordre: 9e6, desordre: 6e4, bonus: 3000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }, t = (k, jeu = 'principal') => M.encaisser([{ jeu, combinaisons: [k] }], ARRIVEE, 5, g); // arrivée 6 - 13 - 5 - 2 - 12
+  assert.equal(t([2, 13, 8, 5, 6]), 18500); assert.equal(t([6, 13, 5, 12, 8]), 0); assert.equal(t([8, 6, 14, 13, 5]), 3000); assert.equal(t([6, 13, 5, 2, 9]), 3000); assert.equal(t([6, 13, 5, 2, 12]), 9e6); assert.equal(t([8, 6], 'place'), 500);
+  assert.deepEqual(L.lireResultat(FEUILLE, JOUR).np, []);
+});
+test('la veille et le matin, la cote de la fin est prévue avec le journal puis avec le PMU', () => {
+  const H = COTES.map((x, i) => ({ num: i + 1, journal: x, presse: [5, 12].includes(i) ? .9 : i === 9 ? .5 : 0 })), P = M.prevoirCotes(H, 'trot', 1200), s = o => Object.values(o).reduce((a, x) => a + 1 / x, 0); proche(s(P), M.REG.prevision.total);
+  assert.ok(P[10] < P[2] * COTES[9] / COTES[1], 'à cote de journal comparable, un cheval cité par la presse part plus bas'); assert.ok(P[11] > P[6]);
+  const pmu = COTES.map(x => 1.5 * x), avec = min => M.prevoirCotes(H.map((h, i) => ({ ...h, pmu: i === 1 ? 30 : pmu[i] })), 'trot', min), r = min => avec(min)[2] / avec(min)[8]; assert.ok(r(200) > r(420) && r(420) > P[2] / P[8], 'plus l\'arrêt approche, plus la cote du PMU compte'); proche(s(avec(200)), M.REG.prevision.total);
+  assert.equal(M.prevoirCotes(H.map(h => ({ ...h, presse: 0 })), 'trot', 1200), null); assert.equal(M.prevoirCotes(H.map((h, i) => ({ ...h, journal: i ? h.journal : null })), 'trot', 1200), null); assert.equal(M.prevoirCotes(H.map((h, i) => ({ ...h, np: !i, journal: i ? h.journal : null })), 'trot', 1200)[1], undefined);
+  const co = plus => course('4+1', { chevaux: course().chevaux.map((h, i) => ({ ...h, ...(plus ? { prevue: i === 5 ? 9 : h.pmu } : {}) })) }), top = (x, st) => M.calculer(x, st).top[5]; proche(top(co(true), 'r'), top(co(false), 'r')); assert.ok(top(co(true), 'a') < top(co(false), 'r') - .05);
 });
 test('le journal et la feuille de résultats se lisent', () => {
   const j = L.lireJournal(JOURNAL, JOUR); assert.equal(j.type, '4+1'); assert.equal(j.partants, 16); assert.equal(j.C, 4); assert.equal(j.nom, 'PRIX DES ESSAIS'); assert.equal(j.arret, '14:05'); assert.equal(j.journaux.length, 2); assert.equal(j.journaux[1][5], 4); assert.equal(L.lireJournal(JOURNAL, '2027-01-09'), null);
@@ -101,16 +120,18 @@ test('une journée entière du robot', async t => {
   let pdftotext = true; try { execFileSync('pdftotext', ['-v'], { stdio: 'ignore' }); } catch { pdftotext = false; } if (!pdftotext) return t.skip('pdftotext n\'est pas installé');
   O.ecrire('donnees/forces.json', { maj: '2027-01-06', note: '', attente: [[4, 0, .6], [6, 0, .5]], chevaux: { 'ALPHA TEST': [1, 10, '260901'] }, drivers: {} }); O.ecrire('donnees/reglages.json', { cagnotte: { [JOUR]: [50, 25] } });
   const matin = await passage(DEPART - 5 * 36e5), j = lireF('site/data/jour.json'); assert.ok(matin.sources.every(s => s.ok), JSON.stringify(matin.sources)); assert.equal(matin.attente, 20 * 60);
-  assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.type, '4+1'); assert.equal(j.course.arret, '14:05'); assert.equal(j.course.cagO, 5e7); assert.equal(j.course.chevaux.length, 16); assert.ok(j.course.chevaux.every(h => h.niveau != null && h.journal > 1)); assert.match(j.course.chevaux[0].fiche, /4 fois dans les 5 premiers sur ses 5 dernières courses\. 1 faute\./);
+  assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.type, '4+1'); assert.equal(j.course.arret, '14:05'); assert.equal(j.course.cagO, 5e7); assert.equal(j.course.chevaux.length, 16); assert.ok(j.course.chevaux.every(h => h.niveau != null && h.journal > 1 && h.prevue > 1)); assert.equal(j.course.chevaux[5].pmu, COTES[5]); assert.equal(lireF('donnees/suivi.json')[JOUR].pris, undefined); assert.match(j.course.chevaux[0].fiche, /4 fois dans les 5 premiers sur ses 5 dernières courses\. 1 faute\./);
   assert.equal(j.course.chevaux[5].presse, .95); assert.equal(j.course.chevaux[15].presse, 0); assert.equal(j.course.chevaux[2].rang, 'seconde');
   assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('donnees/forces.json').chevaux['ALPHA TEST'][1], 11);
+  // trois heures avant l'arrêt des jeux, les jeux suivis dans le bilan sont pris et ne changent plus
+  await passage(DEPART - 3 * 36e5); const plans = lireF('donnees/suivi.json')[JOUR].plans, pris = lireF('donnees/suivi.json')[JOUR].pris; assert.equal(pris, new Date(DEPART - 3 * 36e5).toISOString()); assert.equal(plans.length, 4); assert.deepEqual(plans.map(p => p.but), ['tickets', 'champ', 'combinaison', 'couples']); assert.ok(plans.every(p => p.mise <= (p.but === 'combinaison' ? 1800 : 1500)));
   // vingt minutes avant l'arrêt des jeux : une cote bouge, un cheval se retire, le relais s'enclenche
   etat.cotes = COTES.map((x, i) => i === 5 ? 2.9 : x); etat.np = [16]; const tard = await passage(DEPART - 30 * 6e4), k = lireF('site/data/jour.json'); assert.equal(tard.attente, 8 * 60); assert.equal(tard.pause, false); assert.equal(k.course.chevaux[5].pmu, 2.9); assert.equal(k.course.chevaux[15].np, true);
-  const plans = lireF('donnees/suivi.json')[JOUR].plans; assert.equal(plans.length, 4); assert.deepEqual(plans.map(p => p.but), ['tickets', 'champ', 'combinaison', 'couples']); assert.ok(plans.every(p => p.mise <= (p.but === 'combinaison' ? 1800 : 1500) && !p.jeux.some(x => x.combinaisons.flat().includes(16)))); assert.equal(k.course.auto, true);
-  // après l'arrêt des jeux, plus rien ne change dans les propositions figées
+  assert.ok(k.course.chevaux.every(h => h.prevue === undefined)); assert.equal(k.course.auto, true); const suivi = lireF('donnees/suivi.json')[JOUR]; assert.deepEqual(suivi.plans, plans); assert.equal(suivi.pris, pris); assert.equal(suivi.course.chevaux[5].pmu, 2.9); // les jeux restent, les cotes suivent
+  // après l'arrêt des jeux, plus rien ne change
   etat.cotes = COTES.map(() => 10); await passage(DEPART - 5 * 6e4); assert.deepEqual(lireF('donnees/suivi.json')[JOUR].plans, plans);
   // arrivée connue, gains estimés, puis feuille officielle
-  etat.finie = true; await passage(DEPART + 40 * 6e4); let b = lireF('site/data/bilan.json'); assert.equal(b[0].source, 'estimation'); assert.deepEqual(lireF('site/data/jour.json').arrivee, ARRIVEE);
+  etat.finie = true; await passage(DEPART + 40 * 6e4); let b = lireF('site/data/bilan.json'); assert.equal(b[0].source, 'estimation'); assert.equal(b[0].releve, pris); assert.deepEqual(lireF('site/data/jour.json').arrivee, ARRIVEE);
   etat.feuille = true; await passage(DEPART + 5 * 36e5); b = lireF('site/data/bilan.json'); assert.equal(b.length, 1); assert.equal(b[0].source, 'LONAB'); assert.equal(b[0].gains.ordre, 9e6); assert.equal(b[0].gains.c, 4000); assert.deepEqual(lireF('donnees/suivi.json'), {}); const h = JSON.parse(fs.readFileSync(path.join(dossier, 'donnees/historique.ndjson'), 'utf8').trim()); assert.equal(h.feuille.gagnant.gain, 9000); assert.equal(h.feuille.gagnant.gagnants, 2000); assert.equal(h.chevaux[5].presse, .95);
   const r = { ordre: 9e6, desordre: 6e4, bonus: 3000, gagnant: 9000, a: 2500, b: 3000, c: 4000 }; b[0].plans.forEach((p, i) => assert.equal(p.rendu, M.encaisser(plans[i].jeux, ARRIVEE, 5, r)));
 });
@@ -124,4 +145,4 @@ test('sans journal : course principale et pari du jour de la semaine', async () 
   fs.rmSync(path.join(dossier, 'donnees/journal.json'), { force: true }); fs.rmSync(path.join(dossier, 'site/data/jour.json')); etat.journal = false; etat.finie = false; etat.np = []; etat.cotes = COTES; const r = await passage(DEPART - 3 * 36e5), j = lireF('site/data/jour.json'); etat.journal = true;
   assert.equal(r.sources[0].ok, false); assert.equal(j.course.type, '4+1'); assert.equal(j.course.typeSur, false); assert.equal(j.course.nom, 'Prix des Essais'); assert.equal(j.course.arret, '14:05'); assert.ok(j.course.chevaux.every(h => h.journal > 1));
 });
-test('sans cotes PMU : les cotes du journal servent en attendant', async () => { etat.cotes = COTES.map(() => 0); fs.rmSync(path.join(dossier, 'donnees/journal.json'), { force: true }); await passage(DEPART - 6 * 36e5); const j = lireF('site/data/jour.json'); etat.cotes = COTES; assert.equal(j.course.origine, 'journal'); proche(j.course.chevaux[5].pmu, 4.5, .05); });
+test('sans cotes PMU : le site les prévoit avec le journal', async () => { etat.cotes = COTES.map(() => 0); fs.rmSync(path.join(dossier, 'donnees/journal.json'), { force: true }); await passage(DEPART - 6 * 36e5); const j = lireF('site/data/jour.json'); etat.cotes = COTES; assert.equal(j.course.origine, 'journal'); const h = j.course.chevaux[5]; proche(h.journal, 4.5, .05); proche(h.pmu, h.prevue, .05); assert.ok(h.pmu < h.journal && h.pmu > 2, 'cité en tête par la presse : prévu plus bas que le journal'); });

@@ -1,7 +1,7 @@
 // analyse.mjs : retrouve la course du jour, réunit les informations et écrit site/data/jour.json.
 import { cle, titre, lire } from './outils.mjs';
 import { passe, musique } from './forces.mjs';
-import { calculer, proposer, parJeu, enNumeros, stadeSelon } from '../site/moteur.js';
+import { calculer, proposer, parJeu, enNumeros, stadeSelon, prevoirCotes } from '../site/moteur.js';
 
 const DISC = { ATTELE: 'trot', MONTE: 'trot', PLAT: 'plat', HAIE: 'obstacle', STEEPLECHASE: 'obstacle', CROSS: 'obstacle' };
 // Sans journal, le pari se déduit du jour de la semaine (habitude observée en décembre 2026, dimanche en premier)
@@ -26,9 +26,9 @@ export function fiche(p, disc, forme) { // quelques faits, sans avis
   if (p.avis === 'POSITIF') T.push('Entourage confiant'); if (p.avis === 'NEGATIF') T.push('Entourage réservé'); return T.length ? T.join('. ') + '.' : '';
 }
 
-export function construireCourse(jour, c, liste, journal, forces) {
+export function construireCourse(jour, c, liste, journal, forces, maintenant = Date.now()) {
   const disc = DISC[c.discipline], monte = c.discipline === 'MONTE', cag = lire('donnees/reglages.json', {}).cagnotte?.[jour] || [(lire('donnees/reports.json', {})[jour] || 0) / 1e6, 0], // réglage à la main, sinon report lu sur la dernière feuille
-     avecPasse = disc === 'trot' && !monte && !!forces;
+     avecPasse = disc === 'trot' && !monte && !!forces, minutes = (c.depart - maintenant) / 6e4;
   const J = journal && journal.journaux.length ? journal.journaux : null, dep = new Date(c.depart);
   const cj = num => { const x = J ? J.map(l => l[num - 1]).filter(v => v > 0) : []; return x.length ? Math.exp(x.reduce((s, v) => s + Math.log(v), 0) / x.length) : null; };
   // Ce que le journal conseille : note de presse de 0 (cité nulle part) à 1 (premier de toutes les listes), et groupe du classement
@@ -37,8 +37,11 @@ export function construireCourse(jour, c, liste, journal, forces) {
   const chevaux = liste.map(p => {
     const f = avecPasse ? passe(forces, p, jour) : null, jn = cj(p.num), x = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
     // sans journal, on devine ses cotes : le journal imprime des écarts plus serrés que le PMU
-    return { num: p.num, nom: titre(p.nom), pmu: sansPmu ? jn && x(jn, 1) : p.cote, journal: jn ? x(jn, 1) : p.cote && !sansPmu ? x(Math.exp(.73 * (Math.log(p.cote) - moy) + 2.9), 1) : null, ...(p.ref && !sansPmu ? { ref: p.ref } : {}), ...(note(p.num) != null ? { presse: note(p.num) } : {}), ...(rang(p.num) ? { rang: GROUPE[rang(p.num)] } : {}), ...(p.np ? { np: true } : {}), ...(f || {}), fiche: fiche(p, disc, f) };
+    return { num: p.num, nom: titre(p.nom), pmu: sansPmu ? jn && x(jn, 1) : p.cote, journal: jn ? x(jn, 1) : p.cote && !sansPmu ? x(Math.exp(.73 * (Math.log(p.cote) - moy) + 2.9), 1) : null, ...(p.ref && !sansPmu && minutes <= 31 ? { ref: p.ref } : {}), ...(note(p.num) != null ? { presse: note(p.num) } : {}), ...(rang(p.num) ? { rang: GROUPE[rang(p.num)] } : {}), ...(p.np ? { np: true } : {}), ...(f || {}), fiche: fiche(p, disc, f) };
   });
+  // La veille et le matin, le calcul se sert de la cote prévue pour la fin, pas de la cote affichée
+  const prevues = sansPmu || minutes > 75 ? prevoirCotes(chevaux.map((h, i) => ({ ...h, pmu: liste[i].cote })), disc, minutes) : null;
+  if (prevues) for (const h of chevaux) if (prevues[h.num]) { h.prevue = Math.round(100 * prevues[h.num]) / 100; if (sansPmu) h.pmu = Math.round(10 * prevues[h.num]) / 10; }
   return { date: jour, type: journal ? journal.type : SEMAINE[new Date(jour + 'T12:00:00Z').getUTCDay()], typeSur: !!journal, R: c.R, C: c.C, nom: titre(c.nom), hippodrome: titre(c.hippodrome), distance: c.distance, disc, monte, ...(c.auto != null ? { auto: c.auto } : {}),
     depart: dep.toISOString(), arret: journal?.arret || new Date(dep - 6e5).toISOString().slice(11, 16), cagO: (cag[0] || 0) * 1e6, cagD: (cag[1] || 0) * 1e6, origine: sansPmu ? 'journal' : 'pmu', ...(J ? { journaux: J } : {}), chevaux };
 }

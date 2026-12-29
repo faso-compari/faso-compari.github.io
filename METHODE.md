@@ -10,6 +10,26 @@
 - Les coefficients sont appris sur 15 501 courses de 11 à 18 partants, de décembre 2024 à décembre 2026, avec les cotes de 30 minutes avant le départ. Entre 30 et 15 minutes avant le départ, les cotes bougent très peu (2 % en moyenne le 28 décembre 2026) : la même courbe sert jusqu'à l'arrêt des jeux.
 - La cote imprimée dans le journal ajoute un peu à la cote PMU : poids 0,13 (± 0,04), mesuré sur 270 courses de 2026. Les listes de la presse n'ajoutent rien de mesurable.
 
+**La veille et le matin**
+
+La courbe attend la cote de 30 minutes avant le départ. Un joueur qui a de la route joue bien plus tôt : le site prévoit donc cette cote.
+
+- **La veille, le PMU n'a pas encore de cotes.** Le site les prévoit avec quatre informations du journal : la cote imprimée, la place dans les listes de la presse, le fait de n'être cité nulle part, le numéro. L'erreur (écart type du logarithme) passe de 0,40 avec la cote du journal telle quelle à 0,30. Coefficients appris par discipline sur 270 courses de 2026, essayés sur des courses mises de côté.
+- **Le matin, les premières cotes du PMU reposent sur peu de paris.** Le site les mélange à cette prévision. Plus une cote risque encore de bouger, moins elle pèse : 90 % jusqu'à quatre heures du départ, 75 % à cinq heures, 40 % à six heures et demie, presque rien au milieu de la nuit.
+- **Le mouvement des cotes vient d'une seule journée, celle du 29 décembre 2026.** Écart entre un relevé et la cote de 30 minutes (écart type du logarithme) : 1,08 à 3 h 15, 0,45 à 4 h 45, 0,22 à 7 h 45, 0,11 à 9 h 15.
+
+Les mêmes 270 courses, jouées avec 1 500 F selon ce que l'on sait à chaque moment. Chance de toucher un gain, calculée avec les cotes de 30 minutes avant le départ :
+
+| Jeu choisi | Toucher souvent | Perdre le moins | Version précédente |
+|---|---|---|---|
+| 30 minutes avant le départ | 15,7 % | 10,9 % | 15,7 et 10,9 % |
+| Quatre heures avant l'arrêt des jeux | 15,5 % | 10,8 % | non mesuré |
+| Six heures avant l'arrêt des jeux | 15,0 % | 10,6 % | 14,2 et 8,6 % |
+| La nuit, vers 5 h | 14,7 % | 10,8 % | 11,8 et 6,8 % |
+| La veille, avec le journal seul | 14,5 % | 9,0 % | 13,3 et 6,6 % |
+
+Le matin est simulé : aux cotes connues de 30 minutes avant le départ, on ajoute un mouvement tiré au sort, de 12 % à quatre heures de l'arrêt, 30 % à six heures, 55 % la nuit. La conclusion résiste à l'erreur : si les cotes de 9 h bougeaient deux fois et demie plus que mesuré, jouer à cette heure-là coûterait encore environ un point de chance seulement.
+
 **Corrigé le 29 décembre 2026.** L'ancienne courbe n'avait que deux coudes et faisait des bosses. Au trot, elle donnait 64 % de chances de finir dans les cinq premiers aux chevaux entre 5 et 6,5 contre 1 ; ils y finissent 58 fois sur 100. En cherchant les tickets « qui paient bien », le site tombait justement sur ces erreurs : ses combinaisons préférées sortaient 0,54 à 0,79 fois ce qui était prévu. Avec la nouvelle courbe, contrôlée sur des courses qui n'ont pas servi à l'apprendre, ce rapport est de 1,02 (± 0,07).
 
 **Essayé et écarté le 28 décembre 2026.** Le passé des chevaux en plat et en obstacle (niveau, forme, jockey, entraîneur, repos, poids, place à la corde, gains par course) a été testé sur toutes les courses de 2026, avec un calcul appris sur 2025. Il ne fait pas toucher plus souvent : 37,9 % contre 38,0 % avec trois couplés placés en plat. Au trot, ajouter encore des informations n'apporte rien non plus. Le moment du relevé compte bien plus : en plat, 33 % avec les cotes de 30 minutes avant le départ, 39 % avec les cotes finales, qui arrivent après l'arrêt des jeux de la LONAB.
@@ -55,8 +75,15 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 - Le jeu saisi est calculé tel quel : aucun cheval n'est ajouté ni remplacé.
 - Prix : nombre de combinaisons fois le prix du ticket. Un champ à plusieurs X se paie dans tous les sens, comme au guichet : 3 bases + 2X sur 4 chevaux font 12 combinaisons.
 - La chance d'un gain est calculée directement, sans tirage au sort. La chance de récupérer la mise et les gains viennent de 20 000 arrivées tirées au sort.
-- Après la course, le site compte ce que le jeu a rendu, avec les gains estimés puis ceux de la LONAB. Les gains spéciaux des chevaux retirés au dernier moment ne sont pas comptés.
-- Le jeu saisi reste sur l'appareil du visiteur. Le site ne le reçoit pas.
+- Après la course, le site compte ce que le jeu a rendu, avec les gains estimés puis ceux de la LONAB.
+- **Garder.** Ce bouton met de côté le jeu vraiment joué. Il ne bouge plus quand la proposition change, et le haut de la page prévient si un de ses chevaux se retire.
+
+**Un cheval retiré après l'achat**
+
+- En 2026, la LONAB a compté un non-partant de dernière minute dans 73 courses sur 351, une sur cinq.
+- Un ticket qui contient ce cheval paie un gain « venant » si ses autres chevaux sont exactement les premiers : quarté venant au 4+1, tiercé venant au quarté, couplé venant au tiercé. Gain du milieu en 2026 : 10 500 F, 18 500 F et 4 500 F. Un couplé est remboursé.
+- Le robot lit ces gains sur la feuille officielle (relecture exacte des 350 feuilles de 2026 lisibles) et les ajoute au bilan et au jeu gardé. Ils ne sont pas dans les chances affichées avant la course.
+- Le jeu saisi et le jeu gardé restent sur l'appareil du visiteur. Le site ne les reçoit pas.
 
 ## 4. Contrôles
 
@@ -120,7 +147,7 @@ Chances annoncées et observées sur 5 168 courses françaises, avec des réglag
 
 ## 5. Ce qui reste fragile
 
-- **Les cotes du matin.** Elles annoncent mal les cotes finales. Le calcul resserre les écarts de 10 %, une estimation. Le fichier `donnees/releves.ndjson` garde chaque relevé pour mesurer cette correction après quelques semaines (réglage `matin` dans `site/moteur.js`).
+- **Les cotes du matin.** Leur mouvement est mesuré sur une seule course. Le fichier `donnees/releves.ndjson` garde chaque relevé : après une trentaine de courses, il faudra refaire cette mesure (réglages `matin` et `prevision` dans `site/moteur.js`).
 - **Les habitudes du public.** Si beaucoup de joueurs suivaient ces propositions, les jeux choisis ne seraient plus sous-joués et l'avantage disparaîtrait.
 - **L'ordre exact.** Son gain repose sur peu de gagnants : en 2026, la moitié des 4+1 en ont eu sept ou moins, et 15 courses sur 162 aucun.
 - **Sans journal lisible.** Le calcul ne connaît plus la presse : il suppose que le public suit seulement les cotes, et l'avantage de « Perdre le moins » se réduit.
