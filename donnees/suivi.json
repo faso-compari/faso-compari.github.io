@@ -1,6 +1,6 @@
 {
  "2026-12-29": {
-  "releve": "2026-12-29T05:45:34.921Z",
+  "releve": "2026-12-29T06:15:31.127Z",
   "course": {
    "date": "2026-12-29",
    "type": "4+1",
@@ -53,7 +53,7 @@
     {
      "num": 1,
      "nom": "Patton (Swe)",
-     "pmu": 6.9,
+     "pmu": 10,
      "journal": 16.5,
      "presse": 0.64,
      "rang": "seconde",
@@ -66,7 +66,7 @@
     {
      "num": 2,
      "nom": "El Dorado Bar",
-     "pmu": 21,
+     "pmu": 14,
      "journal": 6.3,
      "presse": 0.56,
      "rang": "favori",
@@ -79,7 +79,7 @@
     {
      "num": 3,
      "nom": "Heraklion Desbois",
-     "pmu": 95,
+     "pmu": 87,
      "journal": 71.5,
      "presse": 0,
      "rang": "gros",
@@ -92,7 +92,7 @@
     {
      "num": 4,
      "nom": "Kiss Me Again",
-     "pmu": 11,
+     "pmu": 12,
      "journal": 8.9,
      "presse": 0.72,
      "rang": "favori",
@@ -105,7 +105,7 @@
     {
      "num": 5,
      "nom": "Fashion Monger",
-     "pmu": 2,
+     "pmu": 2.4,
      "journal": 2.8,
      "presse": 0.98,
      "rang": "favori",
@@ -118,7 +118,7 @@
     {
      "num": 6,
      "nom": "Every Time Winner",
-     "pmu": 21,
+     "pmu": 15,
      "journal": 19,
      "presse": 0.28,
      "rang": "seconde",
@@ -131,7 +131,7 @@
     {
      "num": 7,
      "nom": "Mateo Di Quattro",
-     "pmu": 28,
+     "pmu": 25,
      "journal": 57,
      "presse": 0,
      "rang": "gros",
@@ -144,7 +144,7 @@
     {
      "num": 8,
      "nom": "Caviar From Mine",
-     "pmu": 28,
+     "pmu": 27,
      "journal": 13,
      "presse": 0.24,
      "rang": "favori",
@@ -157,7 +157,7 @@
     {
      "num": 9,
      "nom": "Pantocrator",
-     "pmu": 14,
+     "pmu": 17,
      "journal": 11.4,
      "presse": 0.42,
      "rang": "favori",
@@ -170,7 +170,7 @@
     {
      "num": 10,
      "nom": "Kompany Vincent",
-     "pmu": 14,
+     "pmu": 7.9,
      "journal": 15,
      "presse": 0.44,
      "rang": "favori",
@@ -183,7 +183,7 @@
     {
      "num": 11,
      "nom": "Competivo",
-     "pmu": 11,
+     "pmu": 8,
      "journal": 12.8,
      "presse": 0.8,
      "rang": "favori",
@@ -196,7 +196,7 @@
     {
      "num": 12,
      "nom": "Jibi du Fruitier",
-     "pmu": 32,
+     "pmu": 26,
      "journal": 30,
      "presse": 0.24,
      "rang": "outsider",
@@ -209,7 +209,7 @@
     {
      "num": 13,
      "nom": "Helios Somolli",
-     "pmu": 103,
+     "pmu": 55,
      "journal": 38.5,
      "presse": 0.04,
      "rang": "outsider",
@@ -225,21 +225,21 @@
    {
     "but": "perdre",
     "mise": 1500,
-    "pGain": 0.25,
-    "pMise": 0.06,
-    "retour": 1253,
+    "pGain": 0.275,
+    "pMise": 0.073,
+    "retour": 1333,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
        [
-        4,
-        10
+        10,
+        11
        ],
        [
-        4,
-        9
+        10,
+        2
        ]
       ]
      },
@@ -258,9 +258,9 @@
    {
     "but": "souvent",
     "mise": 1500,
-    "pGain": 0.536,
-    "pMise": 0.15,
-    "retour": 523,
+    "pGain": 0.501,
+    "pMise": 0.244,
+    "retour": 655,
     "jeux": [
      {
       "jeu": "place",
@@ -272,11 +272,11 @@
        ],
        [
         5,
-        4
+        10
        ],
        [
         5,
-        1
+        4
        ]
       ]
      }
@@ -285,9 +285,9 @@
    {
     "but": "mise",
     "mise": 1000,
-    "pGain": 0.4,
-    "pMise": 0.317,
-    "retour": 418,
+    "pGain": 0.395,
+    "pMise": 0.324,
+    "retour": 414,
     "jeux": [
      {
       "jeu": "place",
@@ -299,7 +299,7 @@
        ],
        [
         5,
-        4
+        10
        ]
       ]
      }
@@ -308,25 +308,25 @@
    {
     "but": "gros",
     "mise": 1500,
-    "pGain": 0.043,
-    "pMise": 0.043,
-    "retour": 1554,
+    "pGain": 0.071,
+    "pMise": 0.071,
+    "retour": 1629,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
        [
-        4,
-        10
+        10,
+        11
        ],
        [
-        11,
-        10
+        10,
+        2
        ],
        [
-        4,
-        9
+        10,
+        4
        ]
       ]
      }
