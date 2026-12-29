@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-29T12:39:33.779Z",
+ "genere": "2026-12-29T13:32:19.897Z",
  "releve": "2026-12-29T12:39:33.779Z",
  "course": {
   "date": "2026-12-29",
@@ -233,5 +233,12 @@
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 13 victoires en 54 courses. Driver qui fait mieux que ses cotes."
    }
   ]
- }
+ },
+ "arrivee": [
+  5,
+  2,
+  11,
+  1,
+  9
+ ]
 }

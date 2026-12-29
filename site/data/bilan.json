@@ -31,5 +31,45 @@
     "rendu": 0
    }
   ]
+ },
+ {
+  "date": "2026-12-29",
+  "nom": "Prix de Craon",
+  "type": "4+1",
+  "arrivee": [
+   5,
+   2,
+   11,
+   1,
+   9
+  ],
+  "source": "estimation",
+  "releve": "2026-12-29T12:39:33.779Z",
+  "plans": [
+   {
+    "but": "perdre",
+    "mise": 1500,
+    "pGain": 0.348,
+    "rendu": 0
+   },
+   {
+    "but": "souvent",
+    "mise": 1500,
+    "pGain": 0.606,
+    "rendu": 1500
+   },
+   {
+    "but": "mise",
+    "mise": 1500,
+    "pGain": 0.379,
+    "rendu": 3000
+   },
+   {
+    "but": "gros",
+    "mise": 1500,
+    "pGain": 0.158,
+    "rendu": 0
+   }
+  ]
  }
 ]
