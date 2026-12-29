@@ -7,55 +7,55 @@
   {
    "nom": "Perdre le moins",
    "courses": 346,
-   "mise": 519000,
-   "rendu": 403000,
+   "mise": 518800,
+   "rendu": 413000,
    "marge": 15,
-   "touche": 24,
-   "sansPlusGros": 69
+   "touche": 25,
+   "sansPlusGros": 71
   },
   {
    "nom": "Récupérer ma mise",
    "courses": 346,
-   "mise": 464300,
-   "rendu": 276000,
-   "marge": 5,
+   "mise": 463500,
+   "rendu": 282300,
+   "marge": 6,
    "touche": 36,
-   "sansPlusGros": 58
+   "sansPlusGros": 59
   },
   {
    "nom": "Toucher souvent",
    "courses": 346,
    "mise": 519000,
-   "rendu": 279800,
-   "marge": 4,
-   "touche": 40,
+   "rendu": 286000,
+   "marge": 5,
+   "touche": 41,
    "sansPlusGros": 53
   },
   {
    "nom": "Viser gros",
    "courses": 346,
-   "mise": 513100,
-   "rendu": 431000,
+   "mise": 504500,
+   "rendu": 420300,
    "marge": 18,
-   "touche": 12,
-   "sansPlusGros": 77
+   "touche": 11,
+   "sansPlusGros": 76
   },
   {
    "nom": "Couplé gagnant",
    "courses": 346,
    "mise": 519000,
-   "rendu": 374800,
+   "rendu": 376300,
    "marge": 9,
-   "touche": 20,
-   "sansPlusGros": 69
+   "touche": 21,
+   "sansPlusGros": 70
   },
   {
    "nom": "Couplé placé",
    "courses": 346,
    "mise": 519000,
-   "rendu": 279800,
-   "marge": 4,
-   "touche": 40,
+   "rendu": 286000,
+   "marge": 5,
+   "touche": 41,
    "sansPlusGros": 53
   },
   {

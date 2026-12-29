@@ -39,6 +39,7 @@ export const REG = {
   },
   paires: [-.06, .07],       // correction des paires, mesurée sur les mêmes 270 courses
   journalChance: .13,        // la cote du journal ajoute un peu à la cote PMU pour prévoir l'arrivée (270 courses de 2026) ; la presse, rien de mesurable
+  plafond: 2 / 3, sur: .5,   // dès trois couplés, un même cheval figure dans deux couplés sur trois au plus, sauf s'il a plus d'une chance sur deux de finir dans les trois premiers
   perdre: 1,                 // « Perdre le moins » : poids du retour moyen face à la chance de toucher
   hausseCagnotte: .33,       // une cagnotte de 100 millions fait monter les mises de 39 % (seize jours de 2026)
   report: .08,               // quand personne ne trouve l'ordre, le désordre reçoit 8 % de la masse et 32 % sont reportés
@@ -285,10 +286,17 @@ export function blocsPrincipaux(c, budget = Infinity) {
   for (const q of [c.m + 1, c.m + 2, c.m + 3]) { const k = combinaison(c, q); ajoute({ genre: 'combinaison', X: k.X, Ms: k.Ms }); }
   return L;
 }
+// Chance de chaque cheval de finir dans les trois premiers
+const troisPremiers = c => c.top3 = c.top3 || c.chevaux.map((h, i) => somme(c.couples.filter(x => x.M >> i & 1).map(x => x.pP)) / 2);
+// Vrai si aucun cheval ne dépasse le plafond parmi ces couplés, sur un total de k. Un cheval très probable en est dispensé.
+function reparti(c, Ms, k = Ms.length) {
+  if (k < 3) return true; const max = Math.ceil(REG.plafond * k - 1e-9), t = troisPremiers(c), u = {}; return Ms.every(M => bits(M).every(i => (u[i] = (u[i] || 0) + 1) <= max || t[i] >= REG.sur));
+}
 export function blocsCouples(c, jeu, budget = Infinity, parValeur = false) {
   const p = jeu === 'gagnant' ? 'pG' : 'pP', ev = jeu === 'gagnant' ? 'evG' : 'evP', mp = Math.max(...c.couples.map(x => x[p])), me = Math.max(...c.couples.map(x => x[ev])), wf = parValeur ? .25 : .75;
   const T = [...c.couples].filter(x => x[p] > .012).sort((a, b) => wf * b[p] / mp + (1 - wf) * b[ev] / me - wf * a[p] / mp - (1 - wf) * a[ev] / me), L = [];
-  for (const k of [1, 2, 3, 4, 5, 6]) if (k * REG.couple.prix <= budget && k <= T.length) L.push({ jeu, genre: jeu, Ms: T.slice(0, k).map(x => x.M), prix: k * REG.couple.prix });
+  const tete = k => { const R = []; for (const x of T) if (R.length < k && reparti(c, [...R, x.M], k)) R.push(x.M); return R.length === k ? R : T.slice(0, k).map(x => x.M); };
+  for (const k of [1, 2, 3, 4, 5, 6]) if (k * REG.couple.prix <= budget && k <= T.length) L.push({ jeu, genre: jeu, Ms: tete(k), prix: k * REG.couple.prix });
   return L;
 }
 
@@ -298,10 +306,10 @@ export const BUTS = ['perdre', 'souvent', 'mise', 'gros'];
 // « Perdre le moins » : des couplés ajoutés un par un, selon leur retour moyen et les chances nouvelles qu'ils apportent. Le public joue la presse, ces couplés s'en écartent.
 function couplesRentables(c, budget, jeu, poids = REG.perdre) {
   const s = recherche(c), k = Math.floor(budget / REG.couple.prix), lam = poids / Math.max(1, k), cand = c.couples.flatMap(x => [{ jeu: 'gagnant', M: x.M, p: x.pG, ev: x.evG / 500 }, { jeu: 'place', M: x.M, p: x.pP, ev: x.evP / 500 }]).filter(x => x.p > .004 && (!jeu || x.jeu === jeu)).sort((a, b) => b.p + poids * b.ev / 3 - a.p - poids * a.ev / 3).slice(0, 24 + k);
-  for (const x of cand) x.g = gainBloc(c, s, { jeu: x.jeu, Ms: [x.M] }); const vu = new Int16Array(s.nb), pris = [];
-  const apport = x => { let q = 0; for (let z = 0; z < s.nb; z++) if (x.g[z] > 0 && !vu[z]) q++; return q / s.nb + lam * x.ev; }, compter = (x, d) => { for (let z = 0; z < s.nb; z++) if (x.g[z] > 0) vu[z] += d; }, meilleur = () => cand.filter(x => !pris.includes(x)).reduce((a, x) => { const v = apport(x); return !a || v > a[0] ? [v, x] : a; }, null);
+  for (const x of cand) x.g = gainBloc(c, s, { jeu: x.jeu, Ms: [x.M] }); const vu = new Int16Array(s.nb), pris = [], libre = x => reparti(c, [...pris.map(y => y.M), x.M], k);
+  const apport = x => { let q = 0; for (let z = 0; z < s.nb; z++) if (x.g[z] > 0 && !vu[z]) q++; return q / s.nb + lam * x.ev; }, compter = (x, d) => { for (let z = 0; z < s.nb; z++) if (x.g[z] > 0) vu[z] += d; }, meilleur = () => cand.filter(x => !pris.includes(x) && libre(x)).reduce((a, x) => { const v = apport(x); return !a || v > a[0] ? [v, x] : a; }, null);
   while (pris.length < k) { const b = meilleur(); if (!b) break; pris.push(b[1]); compter(b[1], 1); }
-  for (let tour = 0; tour < 2; tour++) for (let i = 0; i < pris.length; i++) { const [x] = pris.splice(i, 1); compter(x, -1); const b = meilleur(); pris.splice(i, 0, b[1]); compter(b[1], 1); } // un choix peut être remplacé par un meilleur
+  for (let tour = 0; tour < 2; tour++) for (let i = 0; i < pris.length; i++) { const [x] = pris.splice(i, 1); compter(x, -1); const b = meilleur() || [0, x]; pris.splice(i, 0, b[1]); compter(b[1], 1); } // un choix peut être remplacé par un meilleur
   if (!jeu && poids > .3) { let q = 0; for (let z = 0; z < s.nb; z++) if (vu[z]) q++; if (q / s.nb < Math.min(.15, .05 * k)) return couplesRentables(c, budget, jeu, poids - .2); } // jamais moins de 15 % de chances de toucher dès 1 500 F
   return ['gagnant', 'place'].map(j => pris.filter(x => x.jeu === j).sort((a, b) => b.p - a.p)).filter(l => l.length).map(l => ({ jeu: l[0].jeu, genre: l[0].jeu, Ms: l.map(x => x.M), prix: l.length * REG.couple.prix }));
 }
@@ -313,7 +321,7 @@ export function proposer(c, budget, but) {
   }
   const gros = Math.max(20000, 10 * budget), P = [null, ...blocsPrincipaux(c, budget)], val = but === 'gros', G = [null, ...blocsCouples(c, 'gagnant', budget, val)], L = [null, ...blocsCouples(c, 'place', budget, val)], R = [];
   for (const p of P) for (const g of G) for (const l of L) {
-    const b = [p, g, l].filter(Boolean), mise = somme(b.map(x => x.prix)); if (!b.length || mise > budget || (p && g && l && mise < .8 * budget)) continue;
+    const b = [p, g, l].filter(Boolean), mise = somme(b.map(x => x.prix)); if (!b.length || mise > budget || (p && g && l && mise < .8 * budget) || (g && l && !reparti(c, [...g.Ms, ...l.Ms]))) continue;
     const e = evaluer(c, b, gros); R.push({ blocs: b, ...e, reste: budget - e.mise });
   }
   if (!R.length) return null;

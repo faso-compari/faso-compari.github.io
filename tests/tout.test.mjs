@@ -33,6 +33,11 @@ test('« perdre le moins » : le meilleur retour moyen, en couplés seulement', 
   const co = course(); co.chevaux.forEach((h, i) => { h.presse = [.1, .9, .2, 0, .5, .95, 0, .4, 0, .6, 0, .2, .85, 0, 0, 0][i]; }); const c = M.calculer(co);
   for (const b of [500, 1500, 5000]) { const p = M.proposer(c, b, 'perdre').choix; assert.equal(p.mise, b); assert.ok(p.blocs.every(x => x.jeu !== 'principal')); assert.equal(new Set(p.blocs.flatMap(x => x.Ms.map(m => x.jeu + m))).size, b / 500); for (const but of ['souvent', 'mise']) { const q = M.proposer(c, b, but).choix; assert.ok(p.retour / p.mise >= q.retour / q.mise - .01, `${b} F, ${but}`); } }
 });
+test('un même cheval ne figure dans tous les couplés que s\'il est très probable', () => {
+  for (const cote of [3.8, 2.1]) { const co = course(); co.chevaux[5].pmu = co.chevaux[5].journal = cote; const c = M.calculer(co), fort = c.couples.filter(x => x.M >> 5 & 1).reduce((t, x) => t + x.pP, 0) / 2 >= .5; // le 6, favori puis très grand favori
+  if (cote < 3) assert.ok(fort);
+  for (const but of M.BUTS) for (const b of [1500, 2500, 5000]) for (const p of [M.proposer(c, b, but).choix, ...M.proposer(c, b, but).autres]) { const K = p.blocs.filter(x => x.jeu !== 'principal').flatMap(x => M.enNumeros(c, x)); if (K.length < 3) continue; const u = {}; K.flat().forEach(n => u[n] = (u[n] || 0) + 1); for (const [n, q] of Object.entries(u)) if (n !== '6' || !fort) assert.ok(q <= Math.ceil(2 / 3 * K.length), `${cote} ${but} ${b} : ${JSON.stringify(K)}`); } }
+});
 test('un champ total couvre tous les autres chevaux', () => { const c = M.calculer(course()), t = M.parJeu(c, 10000, 'mise').find(x => x.genre === 'total').bloc; assert.equal(t.X.length, 12); assert.equal(t.prix, 3600); proche(M.chance(c, t.Ms), M.chance(c, [...t.Ms, ...t.Ms])); });
 test('la grille variée respecte ses règles', () => { const c = M.calculer(course()), g = M.choisir(c, 5, 'mixte', true), n = {}; g.forEach(s => s.idx.forEach(i => n[i] = (n[i] || 0) + 1)); assert.equal(g.length, 5); assert.ok(Math.max(...Object.values(n)) <= 3); });
 test('les gains sont comptés comme au guichet', () => {

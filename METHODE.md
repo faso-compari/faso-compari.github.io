@@ -40,6 +40,7 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 
 - Pour un montant donné, le site compare les couplés, les tickets, les champs, les combinaisons et leurs mélanges sur 5 000 arrivées tirées au sort.
 - « Perdre le moins » cherche les couplés qui paient bien par rapport à leurs chances, donc ceux que le public oublie. Dès 1 500 F, il garde au moins 15 % de chances de toucher un gain.
+- Dès trois couplés, un même cheval figure dans deux couplés sur trois au plus, sauf s'il a plus d'une chance sur deux de finir dans les trois premiers. Sur 2026, cette règle ne change ni les gains ni la fréquence, mais une proposition dépend moins souvent d'un seul cheval. Aux tickets simples, la même limite ferait baisser la chance de toucher de 15 % à 9 % : elle n'y est pas appliquée.
 - Il garde la meilleure selon le but choisi, puis recalcule ses chances sur 20 000 nouveaux tirages. Les chances affichées ne profitent donc pas du tri.
 - Il conseille parfois de miser moins que le montant saisi.
 
@@ -51,18 +52,18 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 
 | Jeu | Misé | Rendu | Pour 100 F joués | Un gain |
 |---|---|---|---|---|
-| Proposition « Perdre le moins » | 519 000 F | 403 000 F | 78 F (± 15) | 24 % |
-| Proposition « Récupérer ma mise » | 464 300 F | 276 000 F | 59 F (± 5) | 36 % |
-| Proposition « Toucher souvent » | 519 000 F | 279 800 F | 54 F (± 4) | 40 % |
-| Proposition « Viser gros » | 513 100 F | 431 000 F | 84 F (± 18) | 12 % |
-| Couplé gagnant | 519 000 F | 374 800 F | 72 F (± 9) | 20 % |
-| Couplé placé | 519 000 F | 279 800 F | 54 F (± 4) | 40 % |
+| Proposition « Perdre le moins » | 518 800 F | 413 000 F | 80 F (± 15) | 25 % |
+| Proposition « Récupérer ma mise » | 463 500 F | 282 300 F | 61 F (± 6) | 36 % |
+| Proposition « Toucher souvent » | 519 000 F | 286 000 F | 55 F (± 5) | 41 % |
+| Proposition « Viser gros » | 504 500 F | 420 300 F | 83 F (± 18) | 11 % |
+| Couplé gagnant | 519 000 F | 376 300 F | 73 F (± 9) | 21 % |
+| Couplé placé | 519 000 F | 286 000 F | 55 F (± 5) | 41 % |
 | Tickets simples | 585 800 F | 575 300 F | 98 F (± 51), 48 F sans un seul ordre exact | 14 % |
 | Champ réduit | 585 800 F | 262 000 F | 45 F (± 15) | 16 % |
 | Combinaison | 465 000 F | 158 500 F | 34 F (± 12) | 9 % |
 | Champ à 2X | 511 800 F | 138 500 F | 27 F (± 10) | 6 % |
 
-« Perdre le moins » avec une mise plus forte : 72 F pour 100 F (± 9) à 3 000 F, avec un gain dans 47 % des courses ; 67 F (± 6) à 5 000 F, avec un gain dans 62 % des courses.
+« Perdre le moins » avec une mise plus forte : 74 F pour 100 F (± 9) à 3 000 F, avec un gain dans 47 % des courses ; 67 F (± 6) à 5 000 F, avec un gain dans 62 % des courses.
 
 Ce que cela dit :
 
@@ -74,7 +75,7 @@ Ce que cela dit :
 
 ### Les chances
 
-- Sur ces 346 courses, « Récupérer ma mise » annonçait 32 % de mises récupérées, et 30 % l'ont été. « Toucher souvent » : 40 % de gains annoncés, 40 % observés. « Perdre le moins » : 29 % annoncés, 24 % observés.
+- Sur ces 346 courses, « Récupérer ma mise » annonçait 32 % de mises récupérées, et 30 % l'ont été. « Toucher souvent » : 40 % de gains annoncés, 41 % observés. « Perdre le moins » : 30 % annoncés, 25 % observés.
 - **Jour facile, jour difficile.** Le site mesure la chance de toucher un gain avec 1 500 F. En 2026, quand elle était sous 33 %, un gain est tombé 33 fois sur 100 ; au-dessus de 47 %, 56 fois sur 100. Le retour moyen, lui, ne dépend pas clairement du jour.
 - Sur 2 800 courses françaises passées, les chances annoncées et observées se tiennent à 3 points près.
 
