@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-29T10:45:39.443Z",
- "releve": "2026-12-29T10:45:39.443Z",
+ "genere": "2026-12-29T11:15:37.193Z",
+ "releve": "2026-12-29T11:15:37.193Z",
  "course": {
   "date": "2026-12-29",
   "type": "4+1",
@@ -67,7 +67,7 @@
    {
     "num": 2,
     "nom": "El Dorado Bar",
-    "pmu": 9.8,
+    "pmu": 9.1,
     "journal": 6.3,
     "ref": 9.9,
     "presse": 0.56,
@@ -81,7 +81,7 @@
    {
     "num": 3,
     "nom": "Heraklion Desbois",
-    "pmu": 114,
+    "pmu": 110,
     "journal": 71.5,
     "ref": 117,
     "presse": 0,
@@ -123,7 +123,7 @@
    {
     "num": 6,
     "nom": "Every Time Winner",
-    "pmu": 20,
+    "pmu": 19,
     "journal": 19,
     "ref": 20,
     "presse": 0.28,
@@ -137,7 +137,7 @@
    {
     "num": 7,
     "nom": "Mateo Di Quattro",
-    "pmu": 44,
+    "pmu": 45,
     "journal": 57,
     "ref": 44,
     "presse": 0,
@@ -151,7 +151,7 @@
    {
     "num": 8,
     "nom": "Caviar From Mine",
-    "pmu": 28,
+    "pmu": 29,
     "journal": 13,
     "ref": 29,
     "presse": 0.24,
@@ -179,7 +179,7 @@
    {
     "num": 10,
     "nom": "Kompany Vincent",
-    "pmu": 19,
+    "pmu": 18,
     "journal": 15,
     "ref": 19,
     "presse": 0.44,
@@ -193,7 +193,7 @@
    {
     "num": 11,
     "nom": "Competivo",
-    "pmu": 7.1,
+    "pmu": 7.3,
     "journal": 12.8,
     "ref": 7,
     "presse": 0.8,
@@ -207,7 +207,7 @@
    {
     "num": 12,
     "nom": "Jibi du Fruitier",
-    "pmu": 17,
+    "pmu": 18,
     "journal": 30,
     "ref": 18,
     "presse": 0.24,
@@ -221,7 +221,7 @@
    {
     "num": 13,
     "nom": "Helios Somolli",
-    "pmu": 55,
+    "pmu": 58,
     "journal": 38.5,
     "ref": 55,
     "presse": 0.04,
