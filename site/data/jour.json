@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-30T09:45:55.094Z",
- "releve": "2026-12-30T09:45:55.094Z",
+ "genere": "2026-12-30T10:15:36.033Z",
+ "releve": "2026-12-30T10:15:36.033Z",
  "course": {
   "date": "2026-12-30",
   "type": "4+1",
@@ -59,82 +59,82 @@
    {
     "num": 1,
     "nom": "Star Of Artaban",
-    "pmu": 39,
+    "pmu": 41,
     "journal": 26,
     "presse": 0,
     "rang": "outsider",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 14 courses.",
-    "prevue": 38.47
+    "prevue": 39.96
    },
    {
     "num": 2,
     "nom": "Boticelli",
-    "pmu": 39,
+    "pmu": 41,
     "journal": 32.5,
     "presse": 0.05,
     "rang": "gros",
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 21 courses.",
-    "prevue": 38.04
+    "prevue": 39.51
    },
    {
     "num": 3,
     "nom": "Olympic Goal",
-    "pmu": 11,
+    "pmu": 12,
     "journal": 8.9,
     "presse": 0.425,
     "rang": "favori",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses.",
-    "prevue": 11.09
+    "prevue": 11.91
    },
    {
     "num": 4,
     "nom": "Fast Raaj",
-    "pmu": 15,
+    "pmu": 14,
     "journal": 20.4,
     "presse": 0.25,
     "rang": "seconde",
     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 11 victoires en 52 courses.",
-    "prevue": 15.42
+    "prevue": 14.39
    },
    {
     "num": 5,
     "nom": "Feve",
-    "pmu": 25,
+    "pmu": 26,
     "journal": 24.5,
     "presse": 0.35,
     "rang": "outsider",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 24 courses.",
-    "prevue": 24.29
+    "prevue": 24.99
    },
    {
     "num": 6,
     "nom": "Tashanka",
-    "pmu": 48,
+    "pmu": 49,
     "journal": 21.4,
     "presse": 0,
     "rang": "seconde",
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 38 courses.",
-    "prevue": 45.68
+    "prevue": 46.21
    },
    {
     "num": 7,
     "nom": "Just Jim",
-    "pmu": 7.2,
+    "pmu": 7.6,
     "journal": 11.4,
     "presse": 0.925,
     "rang": "favori",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 15 courses.",
-    "prevue": 7.2
+    "prevue": 7.5
    },
    {
     "num": 8,
     "nom": "Lavendin",
-    "pmu": 10,
+    "pmu": 11,
     "journal": 18,
     "presse": 0.7,
     "rang": "seconde",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 7 victoires en 26 courses.",
-    "prevue": 10.08
+    "prevue": 10.91
    },
    {
     "num": 9,
@@ -144,37 +144,37 @@
     "presse": 0,
     "rang": "gros",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 27 courses.",
-    "prevue": 41.08
+    "prevue": 40.79
    },
    {
     "num": 10,
     "nom": "Piquoiseau",
-    "pmu": 8.9,
+    "pmu": 9.4,
     "journal": 9.9,
     "presse": 0.3,
     "rang": "favori",
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 17 courses.",
-    "prevue": 9.23
+    "prevue": 9.63
    },
    {
     "num": 11,
     "nom": "Guillerette",
-    "pmu": 23,
+    "pmu": 24,
     "journal": 25.5,
     "presse": 0.1,
     "rang": "outsider",
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 33 courses.",
-    "prevue": 22.99
+    "prevue": 23.72
    },
    {
     "num": 12,
     "nom": "Her Christopher",
-    "pmu": 5.2,
+    "pmu": 5.4,
     "journal": 5.9,
     "presse": 0.9,
     "rang": "favori",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 33 courses.",
-    "prevue": 5.21
+    "prevue": 5.35
    },
    {
     "num": 13,
@@ -184,7 +184,7 @@
     "presse": 0.325,
     "rang": "favori",
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses.",
-    "prevue": 13.01
+    "prevue": 12.91
    },
    {
     "num": 14,
@@ -194,27 +194,27 @@
     "presse": 0.225,
     "rang": "seconde",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 30 courses.",
-    "prevue": 14.32
+    "prevue": 14.22
    },
    {
     "num": 15,
     "nom": "Memphis Tennessee",
-    "pmu": 19,
+    "pmu": 21,
     "journal": 17,
     "presse": 0.375,
     "rang": "favori",
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses.",
-    "prevue": 18.38
+    "prevue": 19.97
    },
    {
     "num": 16,
     "nom": "Rocky Run",
-    "pmu": 9,
+    "pmu": 6.8,
     "journal": 14,
     "presse": 0.425,
     "rang": "favori",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses.",
-    "prevue": 9.24
+    "prevue": 7.13
    }
   ]
  }
