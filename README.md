@@ -77,7 +77,7 @@ Le premier nombre est la part de l'ordre, le second celle du désordre. Sans cet
 
 | Moment (heure du Burkina Faso) | Travail |
 |---|---|
-| Toutes les 30 minutes environ, jour et nuit | lit le journal de la LONAB, trouve la course, relève les cotes, refait l'analyse |
+| Toutes les 30 minutes environ, jour et nuit | lit le journal de la LONAB, trouve la course, relève les deux cotes du PMU (guichets et site internet), refait l'analyse |
 | Premier passage du jour | ajoute les courses de trot de la veille au niveau des chevaux et des drivers |
 | Une heure et demie avant l'arrêt des jeux | passe de plus en plus souvent, jusqu'à 6 minutes avant l'arrêt |
 | Trois heures avant l'arrêt des jeux | fige un jeu de chaque sorte, à 1 500 F environ : tickets, champ réduit, combinaison, couplés. Le bilan suit donc un joueur qui n'attend pas la dernière minute |
@@ -107,6 +107,7 @@ Onglet **Actions**, puis **Robot** à gauche, puis le bouton **...** à droite, 
 | Page introuvable (404) | vérifie l'étape 4, puis relance le robot |
 | Passage rouge à l'étape « configure-pages » | le site n'est pas activé : étape 4 |
 | « Programme PMU : réponse 403 » ou « connexion impossible » en bas du site | le PMU refuse la collecte. Le site garde ses dernières données et la saisie à la main marche toujours |
+| « Cotes PMU internet : indisponible » en bas du site | rien : le calcul continue avec la cote des guichets |
 | Cotes anciennes | l'enchaînement s'est arrêté. Lance le robot une fois à la main : il reprend ensuite tout seul |
 | Passages gris « cancelled » | normal : un passage plus récent a pris la suite |
 
@@ -132,6 +133,7 @@ La méthode, les contrôles et les limites sont dans [METHODE.md](METHODE.md).
 
 ## Limites et responsabilités
 
+- Le robot ne lit pas ZEturf : son fichier `robots.txt` interdit aux robots les adresses qui donnent ses cotes (lu le 30 décembre 2026).
 - Le flux du PMU est public mais non officiel. Le PMU peut le changer, le fermer ou s'opposer à la collecte. Le robot se présente sous son nom et fait une requête par seconde au plus.
 - N'ajoute ni vente de pronostics, ni promesse de gain, ni prise de paris. Les paris relèvent de la loi sur les jeux, et GitHub Pages interdit les sites commerciaux et les promesses d'argent facile.
 - Le jeu est interdit aux moins de 18 ans.

@@ -9,7 +9,8 @@ async function demander(suite) {
   if (erreur) throw erreur; return null;
 }
 export const programme = async jour => lireProgramme(await demander(jma(jour)));
-export const partants = async (jour, R, C) => lirePartants(await demander(`${jma(jour)}/R${R}/C${C}/participants`));
+// Le PMU tient deux caisses, donc deux cotes par cheval : OFFLINE (ses guichets) et INTERNET (son site)
+export const partants = async (jour, R, C, caisse = 'OFFLINE') => lirePartants(await demander(`${jma(jour)}/R${R}/C${C}/participants?specialisation=${caisse}`));
 
 // Au trot, le départ à l'autostart avantage certains numéros. null si le programme n'en dit rien.
 const autostart = c => { const t = [c.conditions, c.categorieParticularite, c.typeDepart].filter(x => typeof x === 'string').join(' '); return /ATTELE|MONTE/.test(c.discipline || '') && t ? /AUTO.?START/i.test(t) : null; };

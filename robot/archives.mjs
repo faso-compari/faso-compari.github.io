@@ -2,10 +2,20 @@
 // Lancé à la main seulement (.github/workflows/archives.yml). Il n'écrit rien : chaque document donne une ligne « @@ » dans le journal d'exécution.
 //   resultats : les feuilles de gains, ligne à ligne.
 //   journaux  : seulement les chiffres du journal hippique (cotes imprimées, classement, listes de la presse), pas ses textes.
-import { telecharger, veille } from './outils.mjs';
+//   cotes     : pour chaque quinté de l'année, les cotes du PMU dans ses deux caisses (guichets et internet), 30 minutes avant le départ et à la fin, avec l'arrivée.
+import { telecharger, veille, iso } from './outils.mjs';
+import { programme, partants } from './pmu.mjs';
 import { texteDuPdf, lireJournal, lireClassement } from './lonab.mjs';
 
-const SITE = 'https://lonab.bf', annee = process.argv[2] || '2026', quoi = process.argv[3] || 'resultats', PAGE = quoi === 'journaux' ? '/programme-pmub' : '/resultats-gains-pmub', vus = new Map();
+const annee = process.argv[2] || '2026', quoi = process.argv[3] || 'resultats';
+if (quoi === 'cotes') {
+  const fin = iso(Date.now()), net = L => Object.fromEntries(L.filter(p => !p.np && (p.ref || p.cote)).map(p => [p.num, [p.ref, p.cote]])); let n = 0;
+  for (let d = `${annee}-01-01`; d < fin && d.startsWith(annee); d = veille(d, -1)) try {
+    for (const c of (await programme(d)).filter(c => c.quinte && !c.annulee)) { const g = await partants(d, c.R, c.C), w = await partants(d, c.R, c.C, 'INTERNET'); console.log('@@' + JSON.stringify({ d, R: c.R, C: c.C, disc: c.discipline, dist: c.distance, auto: c.auto, arr: c.arrivee, g: net(g), w: net(w) })); n++; }
+  } catch (e) { console.log(`échec ${d} : ${String(e.message).split('\n')[0].slice(0, 100)}`); }
+  console.log(`${n} courses lues`); process.exit(0);
+}
+const SITE = 'https://lonab.bf', PAGE = quoi === 'journaux' ? '/programme-pmub' : '/resultats-gains-pmub', vus = new Map();
 const nom = u => decodeURIComponent(u.split('/').pop()), date = n => { const x = n.match(/(\d{1,2})[-_. ]+(\d{1,2})[-_. ]+(20\d\d)/); return x ? `${x[3]}-${x[2].padStart(2, '0')}-${x[1].padStart(2, '0')}` : null; };
 
 for (let p = 0; p < 80; p++) { // la liste peut tenir sur plusieurs pages : on s'arrête quand une page n'apporte plus rien

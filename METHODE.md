@@ -10,15 +10,27 @@
 - Les coefficients sont appris sur 15 501 courses de 11 à 18 partants, de décembre 2024 à décembre 2026, avec les cotes de 30 minutes avant le départ. Entre 30 et 15 minutes avant le départ, les cotes bougent très peu (2 % en moyenne le 28 décembre 2026) : la même courbe sert jusqu'à l'arrêt des jeux.
 - La cote imprimée dans le journal ajoute un peu à la cote PMU : poids 0,13 (± 0,04), mesuré sur 270 courses de 2026. Les listes de la presse n'ajoutent rien de mesurable.
 
+**Deux caisses, deux cotes**
+
+Le PMU tient deux caisses : celle de ses guichets et celle de son site internet. Chaque cheval a donc deux cotes. Depuis le 30 décembre 2026, le robot lit les deux.
+
+- **Elles se ressemblent.** 30 minutes avant le départ, l'écart type entre les deux est de 0,19 (logarithme), et de 0,16 à la fin, sur 727 quintés de 2025 et 2026.
+- **À la fin, la deuxième n'apporte presque rien.** Avec les cotes seules, un poids de 20 % améliore un peu la prévision de l'arrivée : + 0,006 (± 0,003) par course en logarithme de vraisemblance, dont + 0,010 au trot, + 0,012 en obstacle et rien en plat. Avec tout le calcul du site, le gain ne se voit plus : + 0,000 (± 0,003) sur 346 courses. Le site lui donne donc 20 % au trot et en obstacle, 0 % en plat.
+- **Le matin, elle devrait aider davantage.** Les premières cotes reposent sur peu de paris et les deux caisses se trompent chacune de leur côté. Dans 56 petites courses sur 68, relevées vers 7 h 50 en décembre 2026, le mélange des deux était plus proche de la cote de 30 minutes avant le départ. Aucun quinté n'était dans ces relevés : le robot les garde maintenant, pour vérifier.
+- **Le public burkinabè suit la cote des guichets.** Son jeu se calcule donc sans la deuxième.
+- **Elle sert de secours.** Si les guichets ne donnent rien à quatre heures du départ ou moins, le calcul prend la cote du site du PMU.
+
+ZEturf n'est pas lu : son fichier `robots.txt` interdit aux robots les adresses qui donnent ses cotes. CanalTurf, qui affiche plusieurs bookmakers, réserve l'usage de ses données.
+
 **La veille et le matin**
 
 La courbe attend la cote de 30 minutes avant le départ. Un joueur qui a de la route joue bien plus tôt : le site prévoit donc cette cote.
 
 - **La veille, le PMU n'a pas encore de cotes.** Le site les prévoit avec quatre informations du journal : la cote imprimée, la place dans les listes de la presse, le fait de n'être cité nulle part, le numéro. L'erreur (écart type du logarithme) passe de 0,40 avec la cote du journal telle quelle à 0,30. Coefficients appris par discipline sur 270 courses de 2026, essayés sur des courses mises de côté.
-- **Le matin, les premières cotes du PMU reposent sur peu de paris.** Le site les mélange à cette prévision. Plus une cote risque encore de bouger, moins elle pèse : 90 % jusqu'à quatre heures du départ, 75 % à cinq heures, 40 % à six heures et demie, presque rien au milieu de la nuit.
-- **Le mouvement des cotes vient d'une seule journée, celle du 29 décembre 2026.** Écart entre un relevé et la cote de 30 minutes (écart type du logarithme) : 1,08 à 3 h 15, 0,45 à 4 h 45, 0,22 à 7 h 45, 0,11 à 9 h 15.
+- **Le matin, les premières cotes du PMU reposent sur peu de paris.** Le site les mélange à cette prévision. Plus une cote risque encore de bouger, moins elle pèse. Les deux cotes du PMU comptent ensemble pour 92 % jusqu'à quatre heures du départ, 81 % à cinq heures, 56 % à six heures et demie, presque rien au milieu de la nuit.
+- **Le mouvement des cotes vient de deux journées.** Écart entre un relevé et la cote de 30 minutes (écart type du logarithme), le 29 décembre 2026 : 1,08 à 3 h 15, 0,45 à 4 h 45, 0,22 à 7 h 45, 0,11 à 9 h 15. Le 30 décembre : 0,10 à 8 h 45, 0,06 à 9 h 45.
 
-Les mêmes 270 courses, jouées avec 1 500 F selon ce que l'on sait à chaque moment. Chance de toucher un gain, calculée avec les cotes de 30 minutes avant le départ :
+Les mêmes 270 courses, jouées avec 1 500 F et la seule cote des guichets, selon ce que l'on sait à chaque moment. Chance de toucher un gain, calculée avec les cotes de 30 minutes avant le départ :
 
 | Jeu choisi | Toucher souvent | Perdre le moins | Version précédente |
 |---|---|---|---|
@@ -68,7 +80,26 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 - **Combinaisons.** Elles sont comptées en désordre seulement, par prudence.
 - **Ordre exact.** Ses chances et son gain sont affichés à part. Au 4+1, il est si rare qu'il ne compte que pour 30 % de sa valeur dans le choix des tickets.
 - « Perdre le moins » cherche le meilleur retour moyen, sans trop baisser les chances de toucher.
+- « Trouver le désordre » cherche tous les bons chevaux sur un même ticket (voir plus bas).
 - Le site conseille parfois de miser moins que le montant saisi.
+
+**Trouver le désordre**
+
+Au 4+1, une grande combinaison contient souvent les cinq bons chevaux alors que les tickets proposés ne les réunissent pas. C'est une question de prix : une combinaison de huit chevaux, c'est 56 tickets, 16 800 F. Cinq tickets ne peuvent pas la remplacer. Ce but, ajouté le 30 décembre 2026, cherche les cinq bons chevaux pour moins cher.
+
+- Il prend les groupes de chevaux les plus probables, un par ticket, jusqu'à 60 tickets. Note d'un groupe : sa chance multipliée par son gain à la puissance 0,3. Un cheval figure dans quatre tickets sur cinq au plus.
+- Au même prix, 16 800 F, ces tickets trouvent le désordre plus souvent que la combinaison de huit chevaux : 28 % contre 19 % des 161 courses au 4+1 de 2026. Avec 9 900 F, ils en trouvent déjà autant qu'elle : 18 %.
+
+Désordre trouvé au 4+1, 161 courses de 2026, réglages appris sur d'autres courses, moyenne de deux découpages :
+
+| Mise | Trouver le désordre | Toucher souvent | Perdre le moins | Annoncé pour « Trouver le désordre » |
+|---|---|---|---|---|
+| 1 500 F | 5,9 % | 3,7 % | 2,2 % | 4,9 % |
+| 3 000 F | 7,8 % | 4,7 % | 5,6 % | 7,9 % |
+| 6 000 F | 12,7 % | 8,7 % | 9,6 % | 13,4 % |
+
+- **Le prix à payer.** Avec 3 000 F, un gain quelconque tombe dans 21 % des courses, contre 29 % pour « Toucher souvent ». Le retour est le même : environ 43 F pour 100 F.
+- **Au quarté et au tiercé, ce but n'apporte rien.** Il n'y a pas de bonus : toucher, c'est déjà trouver le désordre.
 
 **Tester son propre jeu**
 
@@ -94,26 +125,33 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 | Jeu | Misé | Courses avec un gain | Rendu pour 100 F, sans l'ordre exact | Ordres exacts trouvés |
 |---|---|---|---|---|
 | **Tickets, champs et combinaisons, 1 500 F au plus par course** | | | | |
-| Perdre le moins | 420 200 F | 10 % | 49 F (± 19) | 24 000 F, 12 000 F, 355 500 F |
-| Toucher souvent | 500 500 F | 15 % | 43 F (± 17) | 8 000 F, 12 000 F |
-| Récupérer ma mise | 428 500 F | 9 % | 57 F (± 23) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
-| Viser gros | 496 700 F | 7 % | 32 F (± 11) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
+| Perdre le moins | 423 400 F | 10 % | 34 F (± 14) | 24 000 F, 12 000 F, 355 500 F |
+| Toucher souvent | 500 500 F | 16 % | 48 F (± 18) | 8 000 F, 12 000 F |
+| Trouver le désordre | 500 500 F | 15 % | 45 F (± 16) | 8 000 F, 12 000 F |
+| Récupérer ma mise | 432 200 F | 10 % | 46 F (± 20) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
+| Viser gros | 495 900 F | 8 % | 31 F (± 10) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
 | **Un seul jeu, 1 500 F au plus (combinaison : 1 800 F au plus)** | | | | |
-| Tickets simples | 499 200 F | 10 % | 32 F (± 10) | 24 000 F, 12 000 F, 355 500 F |
-| Champ réduit | 500 500 F | 12 % | 51 F (± 19) | 23 500 F, 1 705 500 F, 24 000 F, 8 000 F, 355 500 F |
-| Combinaison | 465 000 F | 9 % | 35 F (± 9) |  |
+| Tickets simples | 499 000 F | 11 % | 33 F (± 9) | 24 000 F, 12 000 F, 355 500 F |
+| Champ réduit | 500 500 F | 12 % | 42 F (± 17) | 23 500 F, 1 705 500 F, 24 000 F, 8 000 F, 355 500 F |
+| Combinaison | 465 000 F | 10 % | 39 F (± 9) |  |
 | **Couplés, 1 500 F au plus par course** | | | | |
-| Perdre le moins | 519 000 F | 25 % | 60 F (± 11) |  |
+| Perdre le moins | 519 000 F | 26 % | 66 F (± 13) |  |
 | Toucher souvent | 519 000 F | 38 % | 48 F (± 4) |  |
-| Récupérer ma mise | 469 300 F | 34 % | 52 F (± 5) |  |
-| Viser gros | 506 500 F | 10 % | 91 F (± 20) |  |
+| Récupérer ma mise | 469 500 F | 33 % | 51 F (± 5) |  |
+| Viser gros | 504 500 F | 10 % | 89 F (± 19) |  |
 
 Ce que cela dit :
 
 - **Le calcul ne devine pas mieux les arrivées que les cotes.** Il choisit des jeux qui paient mieux quand ils touchent.
-- **Toutes les propositions perdent sur la durée.** 346 courses ne suffisent pas à départager deux propositions : les marges se recouvrent.
+- **Toutes les propositions perdent sur la durée.** 346 courses ne suffisent pas à départager deux propositions : les marges se recouvrent. Un seul gros désordre déplace une ligne de 10 F.
+- **« Perdre le moins » reste conseillé par le calcul, pas par ce tableau.** Il annonce un meilleur retour parce qu'il joue des chevaux moins joués. Les gains publiés le confirment quand il touche : 0,97 fois (± 0,04) le gain prévu. Mais « Toucher souvent » reçoit un peu plus que prévu (1,10 ± 0,06) : l'écart réel entre les deux est donc plus petit que l'écart affiché.
 - **Au jeu principal, l'ordre exact prend 40 % des gains.** Sans lui, un ticket ordinaire rend environ 33 F pour 100 F. Le trouver tient de la chance.
 - **À prix égal, la combinaison est le plus mauvais achat.** Au 4+1, avec 1 800 F : un gain dans 11 % des courses pour une combinaison de six chevaux, 17 % pour six tickets, 24 % pour un champ.
+
+### Ce que change la version du 30 décembre 2026
+
+- **La cote internet ne change presque rien au résultat.** Sur les mêmes 346 courses, avec 1 500 F, « Perdre le moins » touche dans 10 % des courses avant comme après, « Toucher souvent » dans 15 puis 16 %. Le retour de « Perdre le moins » passe de 49 à 34 F pour 100 F : deux courses, le 18 janvier et le 9 octobre, font presque tout l'écart. Avec 3 000 F, il monte au contraire de 34 à 40 F. C'est du hasard, pas un progrès ni un recul.
+- **Un nouveau but, « Trouver le désordre »**, décrit plus haut.
 
 ### Ce que change la version du 29 décembre 2026
 
@@ -147,8 +185,8 @@ Chances annoncées et observées sur 5 168 courses françaises, avec des réglag
 
 ## 5. Ce qui reste fragile
 
-- **Les cotes du matin.** Leur mouvement est mesuré sur une seule course. Le fichier `donnees/releves.ndjson` garde chaque relevé : après une trentaine de courses, il faudra refaire cette mesure (réglages `matin` et `prevision` dans `site/moteur.js`).
+- **Les cotes du matin.** Leur mouvement est mesuré sur deux courses, et la cote internet du matin sur de petites courses seulement. Le fichier `donnees/releves.ndjson` garde chaque relevé des deux cotes : après une trentaine de courses, il faudra refaire ces mesures (réglages `matin`, `web` et `prevision` dans `site/moteur.js`).
 - **Les habitudes du public.** Si beaucoup de joueurs suivaient ces propositions, les jeux choisis ne seraient plus sous-joués et l'avantage disparaîtrait.
 - **L'ordre exact.** Son gain repose sur peu de gagnants : en 2026, la moitié des 4+1 en ont eu sept ou moins, et 15 courses sur 162 aucun.
 - **Sans journal lisible.** Le calcul ne connaît plus la presse : il suppose que le public suit seulement les cotes, et l'avantage de « Perdre le moins » se réduit.
-- **L'avenir.** Le public et la LONAB peuvent changer. Le fichier `Archives`, dans l'onglet Actions, relit les feuilles de résultats ou les journaux d'une année. Il faut ensuite refaire le calcul.
+- **L'avenir.** Le public et la LONAB peuvent changer. Le fichier `Archives`, dans l'onglet Actions, relit les feuilles de résultats, les journaux ou les deux cotes du PMU d'une année. Il faut ensuite refaire le calcul.

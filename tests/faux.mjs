@@ -6,9 +6,12 @@ const cheval = (i, plus = {}) => ({ numPmu: i + 1, nom: NOMS[i], driver: 'D.PILO
 const course = (R, C, nom, plus = {}) => ({ numOrdre: C, libelle: nom, heureDepart: DEPART, distance: 2700, discipline: 'ATTELE', nombreDeclaresPartants: 16, statut: 'PROGRAMMEE', paris: [{ codePari: 'SIMPLE_GAGNANT' }], ...plus });
 const reunion = (R, lieu, courses) => ({ numOfficiel: R, hippodrome: { libelleCourt: lieu }, pays: { code: 'FRA' }, courses });
 
-export const etat = { finie: false, cotes: COTES, np: [], feuille: false, journal: true, panne: false, demain: false, appels: [] };
+export const etat = { finie: false, cotes: COTES, np: [], feuille: false, journal: true, panne: false, demain: false, web: null, guichets: true, appels: [] }; // web : cotes internet (null : cette caisse ne répond rien ; 'panne' : elle refuse). guichets : false si l'autre caisse refuse
 export function reponse(url) { // null = 204
-  etat.appels.push(url); if (etat.panne) return 503; const u = url.replace(/^https:\/\/(offline|online)\.turfinfo\.api\.pmu\.fr\/rest\/client\/\d+\/programme\//, 'PMU/');
+  etat.appels.push(url); if (etat.panne) return 503;
+  if (url.endsWith('?specialisation=INTERNET')) { if (etat.web === 'panne') return 503; if (!etat.web || !url.includes('/08012027/R1/C4/')) return null; return { participants: NOMS.map((_, i) => cheval(i, etat.np.includes(i + 1) ? { statut: 'NON_PARTANT' } : { dernierRapportDirect: { rapport: etat.web[i] } })) }; }
+  if (url.endsWith('?specialisation=OFFLINE') && !etat.guichets) return 503;
+  const u = url.replace('?specialisation=OFFLINE', '').replace(/^https:\/\/(offline|online)\.turfinfo\.api\.pmu\.fr\/rest\/client\/\d+\/programme\//, 'PMU/');
   if (u === 'PMU/08012027') return { programme: { reunions: [reunion(1, 'VINCENNES', [course(1, 1, 'PRIX DU MATIN'), course(1, 4, 'PRIX DES ESSAIS', { conditions: 'Course 4. Départ à l\'autostart. 60.000. - Attelé.', paris: [{ codePari: 'QUINTE_PLUS' }], ...(etat.finie ? { arriveeDefinitive: true, ordreArrivee: ARRIVEE.map(x => [x]) } : {}) })]), reunion(2, 'CAGNES-SUR-MER', [course(2, 4, 'PRIX DE LA PLAGE', { discipline: 'PLAT' })])] } };
   if (u === 'PMU/09012027' && etat.demain) return { programme: { reunions: [reunion(1, 'VINCENNES', [course(1, 3, 'PRIX DU LENDEMAIN', { heureDepart: DEPART + 864e5, paris: [{ codePari: 'QUINTE_PLUS' }] })])] } };
   if (u === 'PMU/09012027/R1/C3/participants') return { participants: NOMS.map((_, i) => cheval(i, { dernierRapportDirect: { rapport: COTES[i] } })) };
