@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-30T12:16:10.603Z",
- "releve": "2026-12-30T12:16:10.603Z",
+ "genere": "2026-12-30T12:25:35.104Z",
+ "releve": "2026-12-30T12:25:35.104Z",
  "course": {
   "date": "2026-12-30",
   "type": "4+1",
@@ -61,6 +61,7 @@
     "nom": "Star Of Artaban",
     "pmu": 37,
     "journal": 26,
+    "ref": 37,
     "presse": 0,
     "rang": "outsider",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 14 courses."
@@ -70,6 +71,7 @@
     "nom": "Boticelli",
     "pmu": 38,
     "journal": 32.5,
+    "ref": 38,
     "presse": 0.05,
     "rang": "gros",
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 21 courses."
@@ -79,6 +81,7 @@
     "nom": "Olympic Goal",
     "pmu": 11,
     "journal": 8.9,
+    "ref": 11,
     "presse": 0.425,
     "rang": "favori",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses."
@@ -88,6 +91,7 @@
     "nom": "Fast Raaj",
     "pmu": 14,
     "journal": 20.4,
+    "ref": 14,
     "presse": 0.25,
     "rang": "seconde",
     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 11 victoires en 52 courses."
@@ -97,6 +101,7 @@
     "nom": "Feve",
     "pmu": 25,
     "journal": 24.5,
+    "ref": 25,
     "presse": 0.35,
     "rang": "outsider",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 24 courses."
@@ -104,8 +109,9 @@
    {
     "num": 6,
     "nom": "Tashanka",
-    "pmu": 45,
+    "pmu": 46,
     "journal": 21.4,
+    "ref": 46,
     "presse": 0,
     "rang": "seconde",
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 38 courses."
@@ -113,8 +119,9 @@
    {
     "num": 7,
     "nom": "Just Jim",
-    "pmu": 7.5,
+    "pmu": 7.4,
     "journal": 11.4,
+    "ref": 7.5,
     "presse": 0.925,
     "rang": "favori",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 15 courses."
@@ -124,6 +131,7 @@
     "nom": "Lavendin",
     "pmu": 11,
     "journal": 18,
+    "ref": 11,
     "presse": 0.7,
     "rang": "seconde",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 7 victoires en 26 courses."
@@ -131,8 +139,9 @@
    {
     "num": 9,
     "nom": "Abiat",
-    "pmu": 41,
+    "pmu": 43,
     "journal": 34,
+    "ref": 42,
     "presse": 0,
     "rang": "gros",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 27 courses."
@@ -140,8 +149,9 @@
    {
     "num": 10,
     "nom": "Piquoiseau",
-    "pmu": 8.6,
+    "pmu": 8.8,
     "journal": 9.9,
+    "ref": 8.8,
     "presse": 0.3,
     "rang": "favori",
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 17 courses."
@@ -151,6 +161,7 @@
     "nom": "Guillerette",
     "pmu": 23,
     "journal": 25.5,
+    "ref": 23,
     "presse": 0.1,
     "rang": "outsider",
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 33 courses."
@@ -160,6 +171,7 @@
     "nom": "Her Christopher",
     "pmu": 5.3,
     "journal": 5.9,
+    "ref": 5.2,
     "presse": 0.9,
     "rang": "favori",
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 33 courses."
@@ -169,6 +181,7 @@
     "nom": "Almaromy",
     "pmu": 15,
     "journal": 12.4,
+    "ref": 15,
     "presse": 0.325,
     "rang": "favori",
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses."
@@ -178,6 +191,7 @@
     "nom": "Hermes Wood",
     "pmu": 14,
     "journal": 20.5,
+    "ref": 14,
     "presse": 0.225,
     "rang": "seconde",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 30 courses."
@@ -187,6 +201,7 @@
     "nom": "Memphis Tennessee",
     "pmu": 17,
     "journal": 17,
+    "ref": 17,
     "presse": 0.375,
     "rang": "favori",
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses."
@@ -194,8 +209,9 @@
    {
     "num": 16,
     "nom": "Rocky Run",
-    "pmu": 8.2,
+    "pmu": 8.3,
     "journal": 14,
+    "ref": 8.3,
     "presse": 0.425,
     "rang": "favori",
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses."
