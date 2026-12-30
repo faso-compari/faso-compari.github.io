@@ -1,20 +1,20 @@
 {
- "passage": "2026-12-30T14:11:38.938Z",
+ "passage": "2026-12-30T15:12:48.111Z",
  "sources": [
   {
    "nom": "Journal LONAB",
    "ok": true,
-   "detail": "4+1, 16 partants"
+   "detail": "Quarté, 15 partants"
   },
   {
    "nom": "Programme PMU",
    "ok": true,
-   "detail": "R1C1, 51 courses au programme"
+   "detail": "R1C6, 27 courses au programme"
   },
   {
-   "nom": "Résultats",
-   "ok": true,
-   "detail": "2026-12-30 : LONAB"
+   "nom": "Cotes PMU",
+   "ok": false,
+   "detail": "pas encore ouvertes, cotes prévues avec le journal"
   }
  ]
 }
