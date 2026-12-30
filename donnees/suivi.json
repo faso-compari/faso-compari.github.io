@@ -1,6 +1,6 @@
 {
  "2026-12-30": {
-  "releve": "2026-12-30T11:40:36.354Z",
+  "releve": "2026-12-30T12:00:39.134Z",
   "course": {
    "date": "2026-12-30",
    "type": "4+1",
@@ -68,7 +68,7 @@
     {
      "num": 2,
      "nom": "Boticelli",
-     "pmu": 39,
+     "pmu": 38,
      "journal": 32.5,
      "presse": 0.05,
      "rang": "gros",
@@ -95,7 +95,7 @@
     {
      "num": 5,
      "nom": "Feve",
-     "pmu": 27,
+     "pmu": 25,
      "journal": 24.5,
      "presse": 0.35,
      "rang": "outsider",
@@ -104,7 +104,7 @@
     {
      "num": 6,
      "nom": "Tashanka",
-     "pmu": 46,
+     "pmu": 47,
      "journal": 21.4,
      "presse": 0,
      "rang": "seconde",
@@ -131,7 +131,7 @@
     {
      "num": 9,
      "nom": "Abiat",
-     "pmu": 42,
+     "pmu": 41,
      "journal": 34,
      "presse": 0,
      "rang": "gros",
@@ -140,7 +140,7 @@
     {
      "num": 10,
      "nom": "Piquoiseau",
-     "pmu": 9.1,
+     "pmu": 8.7,
      "journal": 9.9,
      "presse": 0.3,
      "rang": "favori",
@@ -185,7 +185,7 @@
     {
      "num": 15,
      "nom": "Memphis Tennessee",
-     "pmu": 18,
+     "pmu": 17,
      "journal": 17,
      "presse": 0.375,
      "rang": "favori",
@@ -194,7 +194,7 @@
     {
      "num": 16,
      "nom": "Rocky Run",
-     "pmu": 7.9,
+     "pmu": 8.2,
      "journal": 14,
      "presse": 0.425,
      "rang": "favori",
