@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-30T12:25:35.104Z",
- "releve": "2026-12-30T12:25:35.104Z",
+ "genere": "2026-12-30T12:33:34.661Z",
+ "releve": "2026-12-30T12:33:34.661Z",
  "course": {
   "date": "2026-12-30",
   "type": "4+1",
@@ -12,7 +12,7 @@
   "distance": 1900,
   "disc": "plat",
   "monte": false,
-  "depart": "2026-12-30T12:55:00.000Z",
+  "depart": "2026-12-30T12:57:00.000Z",
   "arret": "12:45",
   "cagO": 0,
   "cagD": 0,
@@ -89,7 +89,7 @@
    {
     "num": 4,
     "nom": "Fast Raaj",
-    "pmu": 14,
+    "pmu": 15,
     "journal": 20.4,
     "ref": 14,
     "presse": 0.25,
@@ -109,7 +109,7 @@
    {
     "num": 6,
     "nom": "Tashanka",
-    "pmu": 46,
+    "pmu": 47,
     "journal": 21.4,
     "ref": 46,
     "presse": 0,
@@ -149,7 +149,7 @@
    {
     "num": 10,
     "nom": "Piquoiseau",
-    "pmu": 8.8,
+    "pmu": 8.9,
     "journal": 9.9,
     "ref": 8.8,
     "presse": 0.3,
@@ -169,7 +169,7 @@
    {
     "num": 12,
     "nom": "Her Christopher",
-    "pmu": 5.3,
+    "pmu": 5.2,
     "journal": 5.9,
     "ref": 5.2,
     "presse": 0.9,
@@ -209,7 +209,7 @@
    {
     "num": 16,
     "nom": "Rocky Run",
-    "pmu": 8.3,
+    "pmu": 8.2,
     "journal": 14,
     "ref": 8.3,
     "presse": 0.425,
