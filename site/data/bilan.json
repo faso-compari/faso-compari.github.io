@@ -71,5 +71,54 @@
     "rendu": 0
    }
   ]
+ },
+ {
+  "date": "2026-12-30",
+  "nom": "Prix de Giverny",
+  "type": "4+1",
+  "arrivee": [
+   4,
+   7,
+   12,
+   14,
+   16
+  ],
+  "source": "estimation",
+  "releve": "2026-12-30T09:45:55.094Z",
+  "gains": {
+   "gagnant": 19500,
+   "a": 5000,
+   "b": 4000,
+   "c": 1500,
+   "bonus": 2000,
+   "ordre": 6628000,
+   "desordre": 47500
+  },
+  "plans": [
+   {
+    "but": "tickets",
+    "mise": 1500,
+    "pGain": 0.102,
+    "rendu": 0
+   },
+   {
+    "but": "champ",
+    "mise": 1500,
+    "pGain": 0.097,
+    "rendu": 0
+   },
+   {
+    "but": "combinaison",
+    "mise": 1800,
+    "pGain": 0.092,
+    "rendu": 0
+   },
+   {
+    "but": "couples",
+    "mise": 1500,
+    "pGain": 0.155,
+    "rendu": 0
+   }
+  ]
  }
 ]

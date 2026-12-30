@@ -1,5 +1,5 @@
 {
- "genere": "2026-12-30T12:39:37.927Z",
+ "genere": "2026-12-30T13:40:49.800Z",
  "releve": "2026-12-30T12:39:37.927Z",
  "course": {
   "date": "2026-12-30",
@@ -217,5 +217,12 @@
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses."
    }
   ]
- }
+ },
+ "arrivee": [
+  4,
+  7,
+  12,
+  14,
+  16
+ ]
 }
