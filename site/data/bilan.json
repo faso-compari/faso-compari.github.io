@@ -83,16 +83,16 @@
    14,
    16
   ],
-  "source": "estimation",
+  "source": "LONAB",
   "releve": "2026-12-30T09:45:55.094Z",
   "gains": {
-   "gagnant": 19500,
-   "a": 5000,
-   "b": 4000,
-   "c": 1500,
-   "bonus": 2000,
-   "ordre": 6628000,
-   "desordre": 47500
+   "ordre": 5622000,
+   "desordre": 30000,
+   "bonus": 1500,
+   "gagnant": 29500,
+   "a": 7000,
+   "b": 2500,
+   "c": 500
   },
   "plans": [
    {
