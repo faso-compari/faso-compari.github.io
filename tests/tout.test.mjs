@@ -101,6 +101,12 @@ test('un cheval retiré au dernier moment : gains « venants » et couplés remb
   assert.equal(t([2, 13, 8, 5, 6]), 18500); assert.equal(t([6, 13, 5, 12, 8]), 0); assert.equal(t([8, 6, 14, 13, 5]), 3000); assert.equal(t([6, 13, 5, 2, 9]), 3000); assert.equal(t([6, 13, 5, 2, 12]), 9e6); assert.equal(t([8, 6], 'place'), 500);
   assert.deepEqual(L.lireResultat(FEUILLE, JOUR).np, []);
 });
+test('« perdre le moins » garde presque toutes les chances de « toucher souvent », même au quarté et au tiercé', () => {
+  for (const type of ['4+1', 'Quarté', 'Tiercé']) for (const etale of [1, 1.6]) { const co = course(type); co.chevaux.forEach(h => { h.pmu = Math.max(1.5, h.pmu ** etale / 3 ** (etale - 1)); h.journal = h.pmu; }); const c = M.calculer(co);
+    for (const b of [600, 1500, 3000, 6000]) { const p = M.proposer(c, b, 'perdre', 'principal').choix, q = M.proposer(c, b, 'souvent', 'principal').choix; assert.ok(p.pGain >= .8 * q.pGain, `${type} ${b} ${etale} : ${p.pGain} contre ${q.pGain}`); assert.ok(p.mise >= .8 * q.mise); } }
+  const c = M.calculer(course()), s = [...c.ens.values()].filter(x => x.p > 0).sort((a, b) => b.ev - a.ev), e = x => M.evaluer(c, [M.bloc(c, 'tickets', [x])], 1e12).retour / 300, { seuil, part } = M.REG.retour; M.ticketsGloutons(c, 1);
+  const [haut, bas] = [s[0], s.findLast(x => x.ev / 300 < .2 && x.ev / 300 > .1)]; assert.ok(haut.ev / 300 > seuil); assert.ok(e(haut) < seuil + part * (haut.ev / 300 - seuil) + 1e-9 && e(haut) >= seuil); assert.ok(e(bas) <= .2); // au-dessus du seuil, seul un quart du surplus reste
+});
 test('la cote du site du PMU corrige un peu les chances, au trot et en obstacle seulement', () => {
   const w = f => ({ chevaux: course().chevaux.map((h, i) => ({ ...h, web: f(h, i) })) }), p = (x, k = 5) => M.calculer(x, 'r').top[k], seul = p(course()); proche(p(course('4+1', w(h => 1.3 * h.pmu))), seul, 1e-6); // même avis, autre niveau : rien ne change
   assert.ok(p(course('4+1', w((h, i) => i === 5 ? h.pmu / 2 : h.pmu))) > seul + .005); assert.ok(p(course('4+1', w((h, i) => i === 5 ? 2 * h.pmu : h.pmu))) < seul - .005); proche(p(course('4+1', w((h, i) => i < 4 ? h.pmu / 2 : undefined))), seul); // trop peu de cotes : ignorées

@@ -80,7 +80,7 @@ ${e.pOrdre ? `<p class="avis">Écris les chevaux${e.blocs.some(b => b.motif) ? '
   dernier = `${c.course.nom || ''} ${(c.course.date || '').split('-').reverse().join('/')}, ${nf(e.mise)} F\n` + L.map(l => `${l.titre} (${nf(l.prix)} F) : ${l.texte}`).join('\n'); $('copier').onclick = copier; carte.texte = e.blocs.map(enTexte).join('\n'); $('garderBon').onclick = () => garderJeu(carte.texte, false); boutonsGarder(); $('changer').onclick = () => { ecrireMien(carte.texte); $('tester').scrollIntoView({ behavior: doux() }); }; if (!p) $('revenir').onclick = bon;
 }
 // Le désordre ne concerne que le 4+1, le quarté et le tiercé : ce but disparaît quand on ne joue que des couplés
-function butsUtiles() { const x = jeu() === 'couples', d = $('choixDesordre'); d.hidden = x; d.querySelector('small').textContent = c.m < 5 ? `Au ${c.course.type.toLowerCase()}, c'est presque le même jeu que « Toucher souvent ».` : 'Tous les bons chevaux sur un même ticket. Utile au 4+1 à partir de 3 000 F.'; if (x && but() === 'desordre') $('but-souvent').checked = true; }
+function butsUtiles() { const x = jeu() === 'couples', d = $('choixDesordre'); d.hidden = x; d.querySelector('small').textContent = c.m < 5 ? `Au ${c.course.type.toLowerCase()}, c'est presque le même jeu que «\u00a0Toucher souvent\u00a0».` : 'Tous les bons chevaux sur un même ticket. Utile au 4+1 à partir de 3 000 F.'; if (x && but() === 'desordre') $('but-souvent').checked = true; }
 function bon() {
   butsUtiles();
   const B = budget(), prix = Math.min(c.R.prix, REG.couple.prix); $('aideMontant').textContent = +$('montant').value > MAXI ? `Limité à ${nf(MAXI)} F : au-delà, miser plus n'améliore plus rien.` : '';

@@ -9,27 +9,22 @@
     {
      "nom": "Perdre le moins",
      "courses": 346,
-     "mise": 423400,
-     "rendu": 142500,
-     "marge": 14,
+     "mise": 500400,
+     "rendu": 272300,
+     "marge": 20,
      "ordres": [
       {
-       "date": "2026-03-21",
+       "date": "2026-07-25",
        "type": "Tiercé",
-       "gain": 24000
+       "gain": 8000
       },
       {
        "date": "2026-12-12",
        "type": "Tiercé",
        "gain": 12000
-      },
-      {
-       "date": "2026-12-21",
-       "type": "Quarté",
-       "gain": 355500
       }
      ],
-     "touche": 10
+     "touche": 15
     },
     {
      "nom": "Toucher souvent",
@@ -74,39 +69,29 @@
     {
      "nom": "Récupérer ma mise",
      "courses": 346,
-     "mise": 432200,
-     "rendu": 198500,
-     "marge": 20,
+     "mise": 473100,
+     "rendu": 226800,
+     "marge": 19,
      "ordres": [
       {
-       "date": "2026-03-18",
-       "type": "4+1",
-       "gain": 1705500
-      },
-      {
-       "date": "2026-03-21",
+       "date": "2026-07-25",
        "type": "Tiercé",
-       "gain": 24000
+       "gain": 8000
       },
       {
        "date": "2026-12-12",
        "type": "Tiercé",
        "gain": 12000
-      },
-      {
-       "date": "2026-12-21",
-       "type": "Quarté",
-       "gain": 355500
       }
      ],
-     "touche": 10
+     "touche": 13
     },
     {
      "nom": "Viser gros",
      "courses": 346,
-     "mise": 495900,
-     "rendu": 154500,
-     "marge": 10,
+     "mise": 497800,
+     "rendu": 151500,
+     "marge": 9,
      "ordres": [
       {
        "date": "2026-03-18",
@@ -140,43 +125,33 @@
      "nom": "Tickets simples",
      "courses": 346,
      "mise": 499000,
-     "rendu": 165000,
-     "marge": 9,
+     "rendu": 177000,
+     "marge": 12,
      "ordres": [
       {
-       "date": "2026-03-21",
+       "date": "2026-07-25",
        "type": "Tiercé",
-       "gain": 24000
+       "gain": 8000
       },
       {
        "date": "2026-12-12",
        "type": "Tiercé",
        "gain": 12000
-      },
-      {
-       "date": "2026-12-21",
-       "type": "Quarté",
-       "gain": 355500
       }
      ],
-     "touche": 11
+     "touche": 12
     },
     {
      "nom": "Champ réduit",
      "courses": 346,
      "mise": 500500,
-     "rendu": 209000,
-     "marge": 17,
+     "rendu": 214800,
+     "marge": 16,
      "ordres": [
       {
        "date": "2026-03-02",
        "type": "Quarté",
        "gain": 23500
-      },
-      {
-       "date": "2026-03-18",
-       "type": "4+1",
-       "gain": 1705500
       },
       {
        "date": "2026-03-21",
@@ -189,19 +164,19 @@
        "gain": 8000
       },
       {
-       "date": "2026-12-21",
+       "date": "2026-11-17",
        "type": "Quarté",
-       "gain": 355500
+       "gain": 318500
       }
      ],
-     "touche": 12
+     "touche": 15
     },
     {
      "nom": "Combinaison",
      "courses": 346,
      "mise": 465000,
-     "rendu": 181300,
-     "marge": 9,
+     "rendu": 162300,
+     "marge": 8,
      "ordres": [],
      "touche": 10
     }

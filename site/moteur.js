@@ -94,6 +94,10 @@ export const REG = {
   report: .08,               // quand personne ne trouve l'ordre, le désordre reçoit 8 % de la masse et 32 % sont reportés
   poidsOrdre: .3,            // 4+1 : part de la valeur de l'ordre exact qui compte dans le choix des tickets
   plafondTicket: .8, sur5: .75, // dès cinq tickets, un cheval figure dans quatre tickets sur cinq au plus, sauf s'il finit dans les premiers plus de trois fois sur quatre
+  // Le calcul est trop beau pour les jeux qu'il juge très rentables : au-dessus de 30 F pour 100 F, seul un quart du surplus se vérifie (3 221 courses françaises et les 346 courses de 2026).
+  // Raison : en cherchant ce qui paie le mieux, on tombe sur les groupes de chevaux dont la chance ou le gain est surestimé.
+  retour: { seuil: .3, part: .25 },
+  chancePerdre: .6,          // « Perdre le moins » : poids des chances d'un gain face au retour
   desordre: .3,              // but « Trouver le désordre » : note = chance × gain^0,3. La chance baisse à peine (7,7 % au lieu de 7,9 % avec 3 000 F au 4+1), le retour monte de 38 à 44 F pour 100 F
   bruitCouple: .95,          // calage : sur 346 courses, les couplés rendent un peu moins que le calcul brut (partants retirés tard, choix trop optimistes)
   poids: { frequence: 1, mixte: .6, valeur: .15 }
@@ -378,10 +382,11 @@ function espere(c, bl) {
   else bl.Ms.forEach((M, k) => { const s = c.ens.get(M), x = bl.T && unOrdre(c, bl.T[k], s.q), d = s.evD * c.pp.bruit; e.sans += s.ev - (x && s.p ? d * Math.min(1, x.pr / s.p) : 0); if (x) { e.pO += x.pr; e.evO += x.ev; } });
   return bl.espere = e;
 }
+const calerRetour = (b, x) => { const r = x / b.prix, { seuil, part } = REG.retour; return b.jeu !== 'principal' || r <= seuil ? x : b.prix * (seuil + part * (r - seuil)); };
 export function evaluer(c, blocs, seuilGros, s = recherche(c)) {
   const mise = somme(blocs.map(b => b.prix)), G = blocs.map(b => gainBloc(c, s, b)), hits = []; let pM = 0, pX = 0;
   for (let z = 0; z < s.nb; z++) { let g = 0; for (const x of G) g += x[z]; if (g > 0) hits.push(g); if (g >= mise) pM++; if (g >= seuilGros) pX++; }
-  const E = blocs.map(b => espere(c, b)), pDes = somme([...new Set(blocs.filter(b => b.jeu === 'principal').flatMap(b => b.Ms))].map(M => c.ens.get(M).p)), retour = somme(E.map(e => e.sans)), pOrdre = somme(E.map(e => e.pO)), evO = somme(E.map(e => e.evO));
+  const E = blocs.map(b => espere(c, b)), pDes = somme([...new Set(blocs.filter(b => b.jeu === 'principal').flatMap(b => b.Ms))].map(M => c.ens.get(M).p)), retour = somme(E.map((e, k) => calerRetour(blocs[k], e.sans))), pOrdre = somme(E.map(e => e.pO)), evO = somme(E.map(e => e.evO));
   hits.sort((a, b) => a - b); return { mise, pGain: hits.length / s.nb, pMise: pM / s.nb, pGros: pX / s.nb, pDes, median: hits.length ? hits[hits.length >> 1] : 0, haut: hits.length ? hits[Math.floor(hits.length * .9)] : 0, retour, pOrdre, gainOrdre: pOrdre ? evO / pOrdre : 0, total: retour + evO };
 }
 
@@ -434,10 +439,11 @@ function couplesRentables(c, budget, jeu, poids = REG.perdre) {
   if (!jeu && poids > .3) { let q = 0; for (let z = 0; z < s.nb; z++) if (vu[z]) q++; if (q / s.nb < Math.min(.15, .05 * k)) return couplesRentables(c, budget, jeu, poids - .2); } // jamais moins de 15 % de chances de toucher dès 1 500 F
   return ['gagnant', 'place'].map(j => pris.filter(x => x.jeu === j).sort((a, b) => b.p - a.p)).filter(l => l.length).map(l => ({ jeu: l[0].jeu, genre: l[0].jeu, Ms: l.map(x => x.M), prix: l.length * REG.couple.prix }));
 }
-// Ce que chaque but cherche. Au 4+1, l'ordre exact est trop rare pour entrer dans la note.
-const noter = (c, but, r, budget, principal) => {
-  const plein = .02 * r.mise / budget, utile = (c.m < 5 ? r.total : r.retour) / r.mise;
-  return { desordre: r.pDes + 1e-3 * utile, souvent: r.pGain + .15 * r.pMise + plein, mise: r.pMise + .1 * utile, gros: 3 * r.pGros + .04 * utile + plein, perdre: utile + (principal ? 3 * r.pGain + .15 * r.mise / budget : r.pGain + plein) }[but];
+// Ce que chaque but cherche. L'ordre exact est trop rare pour entrer dans la note : au quarté et au tiercé, il poussait à jouer un seul ticket qui n'a presque aucune chance.
+// haut : la meilleure chance d'un gain parmi les jeux comparés. « Perdre le moins » s'y compare : à petite mise comme à grande, il garde presque toutes les chances.
+const noter = (c, but, r, budget, principal, haut = 1) => {
+  const plein = .02 * r.mise / budget, utile = r.retour / r.mise;
+  return { desordre: r.pDes + 1e-3 * utile, souvent: r.pGain + .15 * r.pMise + plein, mise: r.pMise + .1 * utile, gros: 3 * r.pGros + .04 * utile + plein, perdre: utile + (principal ? REG.chancePerdre * r.pGain / (haut || 1) + .15 * r.mise / budget : r.pGain + plein) }[but];
 };
 // Jusqu'à 60 tickets : autant que la plus grande combinaison du 4+1, qui trouve moins souvent le désordre pour le même prix
 const blocDesordre = (c, budget) => { const K = Math.min(60, Math.floor(budget / c.R.prix)), T = K > 0 ? ticketsDesordre(c, K) : []; return T.length ? [bloc(c, 'tickets', T)] : []; };
@@ -456,14 +462,14 @@ export function proposer(c, budget, but, jeux = 'tous') {
     const e = evaluer(c, b, gros); R.push({ blocs: b, ...e, reste: budget - e.mise });
   }
   if (!R.length) return null;
-  const note = r => r.note ??= noter(c, but, r, budget, seul);
+  const haut = Math.max(...R.map(r => r.pGain)), note = r => r.note ??= noter(c, but, r, budget, seul, haut);
   R.sort((a, b) => note(b) - note(a)); const premier = R[0], signe = r => r.blocs.map(b => b.genre).join('+'), autres = []; for (const r of R) { if (autres.length === 2) break; if ([premier, ...autres].every(x => signe(x) !== signe(r))) autres.push(r); }
   const net = r => ({ ...r, ...evaluer(c, r.blocs, gros, controle(c)) }); return { but, budget, gros, choix: net(premier), autres: autres.map(net) };
 }
 // Le même budget placé dans chaque jeu, du ticket simple au champ total. mini = prix d'entrée quand le budget ne suffit pas
 export function parJeu(c, budget, but, jeux = 'tous') {
   const pr = c.R.prix, nX = c.n - c.m + 1, P = jeux === 'couples' ? [] : [...(but === 'desordre' ? blocDesordre(c, budget) : []), ...blocsPrincipaux(c, budget)], val = but === 'gros' || but === 'perdre', gros = Math.max(20000, 10 * budget);
-  const plus = g => { const L = P.filter(b => b.genre === g), mx = Math.max(...L.map(b => b.prix)); let r = null; for (const b of L) if (b.prix === mx) { const v = noter(c, but, evaluer(c, [b], gros), budget, true); if (!r || v > r[0]) r = [v, b]; } return r && r[1]; }, couple = j => { const l = blocsCouples(c, j, budget, val); return l[l.length - 1] || null; };
+  const plus = g => { const L = P.filter(b => b.genre === g), mx = Math.max(...L.map(b => b.prix)), E = L.filter(b => b.prix === mx).map(b => [b, evaluer(c, [b], gros)]), haut = Math.max(...E.map(x => x[1].pGain)); let r = null; for (const [b, e] of E) { const v = noter(c, but, e, budget, true, haut); if (!r || v > r[0]) r = [v, b]; } return r && r[1]; }, couple = j => { const l = blocsCouples(c, j, budget, val); return l[l.length - 1] || null; };
   const L = [...(jeux === 'couples' ? [] : [['tickets', plus('tickets'), pr], ['champ', plus('champ'), 2 * pr], ['champ2', plus('champ2'), 6 * pr], ['total', plus('total'), nX * pr], ['combinaison', plus('combinaison'), combien(c.m + 1, c.m) * pr]]), ...(jeux === 'principal' ? [] : [['gagnant', couple('gagnant'), 500], ['place', couple('place'), 500]])];
   return L.map(([genre, bloc, mini]) => ({ genre, bloc, mini, ...(bloc ? evaluer(c, [bloc], gros, controle(c)) : {}) }));
 }

@@ -32,13 +32,13 @@ La courbe attend la cote de 30 minutes avant le départ. Un joueur qui a de la r
 
 Les mêmes 270 courses, jouées avec 1 500 F et la seule cote des guichets, selon ce que l'on sait à chaque moment. Chance de toucher un gain, calculée avec les cotes de 30 minutes avant le départ :
 
-| Jeu choisi | Toucher souvent | Perdre le moins | Version précédente |
-|---|---|---|---|
-| 30 minutes avant le départ | 15,7 % | 10,9 % | 15,7 et 10,9 % |
-| Quatre heures avant l'arrêt des jeux | 15,5 % | 10,8 % | non mesuré |
-| Six heures avant l'arrêt des jeux | 15,0 % | 10,6 % | 14,2 et 8,6 % |
-| La nuit, vers 5 h | 14,7 % | 10,8 % | 11,8 et 6,8 % |
-| La veille, avec le journal seul | 14,5 % | 9,0 % | 13,3 et 6,6 % |
+| Jeu choisi | Toucher souvent | Perdre le moins |
+|---|---|---|
+| 30 minutes avant le départ | 15,7 % | 15,5 % |
+| Quatre heures avant l'arrêt des jeux | 15,5 % | 15,3 % |
+| Six heures avant l'arrêt des jeux | 15,0 % | 14,8 % |
+| La nuit, vers 5 h | 14,7 % | 14,5 % |
+| La veille, avec le journal seul | 14,5 % | 14,2 % |
 
 Le matin est simulé : aux cotes connues de 30 minutes avant le départ, on ajoute un mouvement tiré au sort, de 12 % à quatre heures de l'arrêt, 30 % à six heures, 55 % la nuit. La conclusion résiste à l'erreur : si les cotes de 9 h bougeaient deux fois et demie plus que mesuré, jouer à cette heure-là coûterait encore environ un point de chance seulement.
 
@@ -79,7 +79,8 @@ Ces mesures tiennent quand on les apprend sur un semestre et qu'on les essaie su
 - **Champs.** La LONAB laisse placer le X n'importe où. Le site écrit les bases et le X à la place où l'ordre exact paie le mieux.
 - **Combinaisons.** Elles sont comptées en désordre seulement, par prudence.
 - **Ordre exact.** Ses chances et son gain sont affichés à part. Au 4+1, il est si rare qu'il ne compte que pour 30 % de sa valeur dans le choix des tickets.
-- « Perdre le moins » cherche le meilleur retour moyen, sans trop baisser les chances de toucher.
+- « Perdre le moins » garde presque toutes les chances de « Toucher souvent » et préfère, à chances égales, les chevaux moins joués, qui paient mieux.
+- Le retour affiché est ramené à ce qui se vérifie (voir « Ce que change la version du 30 décembre 2026 »).
 - « Trouver le désordre » cherche tous les bons chevaux sur un même ticket (voir plus bas).
 - Le site conseille parfois de miser moins que le montant saisi.
 
@@ -94,11 +95,11 @@ Désordre trouvé au 4+1, 161 courses de 2026, réglages appris sur d'autres cou
 
 | Mise | Trouver le désordre | Toucher souvent | Perdre le moins | Annoncé pour « Trouver le désordre » |
 |---|---|---|---|---|
-| 1 500 F | 5,9 % | 3,7 % | 2,2 % | 4,9 % |
-| 3 000 F | 7,8 % | 4,7 % | 5,6 % | 7,9 % |
-| 6 000 F | 12,7 % | 8,7 % | 9,6 % | 13,4 % |
+| 1 500 F | 5,9 % | 3,7 % | 4,0 % | 4,9 % |
+| 3 000 F | 7,8 % | 4,7 % | 5,3 % | 7,9 % |
+| 6 000 F | 12,7 % | 8,7 % | 9,0 % | 13,4 % |
 
-- **Le prix à payer.** Avec 3 000 F, un gain quelconque tombe dans 21 % des courses, contre 29 % pour « Toucher souvent ». Le retour est le même : environ 43 F pour 100 F.
+- **Le prix à payer.** Avec 3 000 F, un gain quelconque tombe dans 21 % des courses, contre 29 % pour « Toucher souvent ». Le retour, lui, ne diffère pas de façon sûre.
 - **Au quarté et au tiercé, ce but n'apporte rien.** Il n'y a pas de bonus : toucher, c'est déjà trouver le désordre.
 
 **Tester son propre jeu**
@@ -125,15 +126,15 @@ Désordre trouvé au 4+1, 161 courses de 2026, réglages appris sur d'autres cou
 | Jeu | Misé | Courses avec un gain | Rendu pour 100 F, sans l'ordre exact | Ordres exacts trouvés |
 |---|---|---|---|---|
 | **Tickets, champs et combinaisons, 1 500 F au plus par course** | | | | |
-| Perdre le moins | 423 400 F | 10 % | 34 F (± 14) | 24 000 F, 12 000 F, 355 500 F |
+| Perdre le moins | 500 400 F | 15 % | 54 F (± 20) | 8 000 F, 12 000 F |
 | Toucher souvent | 500 500 F | 16 % | 48 F (± 18) | 8 000 F, 12 000 F |
 | Trouver le désordre | 500 500 F | 15 % | 45 F (± 16) | 8 000 F, 12 000 F |
-| Récupérer ma mise | 432 200 F | 10 % | 46 F (± 20) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
-| Viser gros | 495 900 F | 8 % | 31 F (± 10) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
+| Récupérer ma mise | 473 100 F | 13 % | 48 F (± 19) | 8 000 F, 12 000 F |
+| Viser gros | 497 800 F | 8 % | 30 F (± 9) | 1 705 500 F, 24 000 F, 12 000 F, 355 500 F |
 | **Un seul jeu, 1 500 F au plus (combinaison : 1 800 F au plus)** | | | | |
-| Tickets simples | 499 000 F | 11 % | 33 F (± 9) | 24 000 F, 12 000 F, 355 500 F |
-| Champ réduit | 500 500 F | 12 % | 42 F (± 17) | 23 500 F, 1 705 500 F, 24 000 F, 8 000 F, 355 500 F |
-| Combinaison | 465 000 F | 10 % | 39 F (± 9) |  |
+| Tickets simples | 499 000 F | 12 % | 35 F (± 12) | 8 000 F, 12 000 F |
+| Champ réduit | 500 500 F | 15 % | 43 F (± 16) | 23 500 F, 24 000 F, 8 000 F, 318 500 F |
+| Combinaison | 465 000 F | 10 % | 35 F (± 8) |  |
 | **Couplés, 1 500 F au plus par course** | | | | |
 | Perdre le moins | 519 000 F | 26 % | 66 F (± 13) |  |
 | Toucher souvent | 519 000 F | 38 % | 48 F (± 4) |  |
@@ -144,14 +145,39 @@ Ce que cela dit :
 
 - **Le calcul ne devine pas mieux les arrivées que les cotes.** Il choisit des jeux qui paient mieux quand ils touchent.
 - **Toutes les propositions perdent sur la durée.** 346 courses ne suffisent pas à départager deux propositions : les marges se recouvrent. Un seul gros désordre déplace une ligne de 10 F.
-- **« Perdre le moins » reste conseillé par le calcul, pas par ce tableau.** Il annonce un meilleur retour parce qu'il joue des chevaux moins joués. Les gains publiés le confirment quand il touche : 0,97 fois (± 0,04) le gain prévu. Mais « Toucher souvent » reçoit un peu plus que prévu (1,10 ± 0,06) : l'écart réel entre les deux est donc plus petit que l'écart affiché.
+- **Quand un jeu touche, il paie ce qui était prévu.** Somme des gains publiés divisée par la somme des gains prévus : 1,06 (± 0,06) pour « Perdre le moins », 1,10 (± 0,06) pour « Toucher souvent ».
 - **Au jeu principal, l'ordre exact prend 40 % des gains.** Sans lui, un ticket ordinaire rend environ 33 F pour 100 F. Le trouver tient de la chance.
-- **À prix égal, la combinaison est le plus mauvais achat.** Au 4+1, avec 1 800 F : un gain dans 11 % des courses pour une combinaison de six chevaux, 17 % pour six tickets, 24 % pour un champ.
+- **À prix égal, la combinaison et le champ à 2X touchent moins souvent.** Au 4+1, avec 1 800 F : un gain dans 12 % des courses pour une combinaison de six chevaux et 10 % pour un champ à 2X, contre 17 % pour six tickets et 24 % pour un champ réduit.
 
 ### Ce que change la version du 30 décembre 2026
 
-- **La cote internet ne change presque rien au résultat.** Sur les mêmes 346 courses, avec 1 500 F, « Perdre le moins » touche dans 10 % des courses avant comme après, « Toucher souvent » dans 15 puis 16 %. Le retour de « Perdre le moins » passe de 49 à 34 F pour 100 F : deux courses, le 18 janvier et le 9 octobre, font presque tout l'écart. Avec 3 000 F, il monte au contraire de 34 à 40 F. C'est du hasard, pas un progrès ni un recul.
-- **Un nouveau but, « Trouver le désordre »**, décrit plus haut.
+**1. Le retour calculé était trop beau.** Les jeux que le calcul jugeait les plus rentables ne tenaient pas leurs promesses :
+
+| Retour calculé pour 100 F | Obtenu sur 3 221 courses françaises (gains estimés) | Obtenu sur 346 courses de 2026 (vrais gains) |
+|---|---|---|
+| moins de 30 F | 24 F (± 2) | 16 F (± 3) |
+| 30 à 40 F | 29 F (± 2) | 34 F (± 7) |
+| 40 à 50 F | 35 F (± 4) | 33 F (± 6) |
+| 50 à 60 F | 30 F (± 5) | 39 F (± 10) |
+| 60 à 75 F | 39 F (± 10) | 48 F (± 19) |
+| 75 à 100 F | 51 F (± 20) | 19 F (± 7) |
+| plus de 100 F | 35 F (± 22) | 8 F (± 8) |
+
+Raison : en cherchant ce qui paie le mieux parmi des milliers de groupes de chevaux, on tombe surtout sur ceux dont la chance ou le gain est surestimé. Le site ramène donc le retour : au-dessus de 30 F, il ne garde qu'un quart du surplus.
+
+**2. « Perdre le moins » ne court plus après ces jeux.** Au quarté et au tiercé, ce but comptait aussi l'ordre exact en entier : une fois sur quatre, il proposait un ou deux tickets seulement, avec moins de 2 % de chances. Chance d'un gain et retour hors ordre exact, avec 1 500 F :
+
+| Courses | Un gain, avant | Un gain, après | Rendu pour 100 F, avant | Rendu pour 100 F, après |
+|---|---|---|---|---|
+| Quarté et tiercé, courses françaises | 6 % | 15 % | 22 F (± 3) | 32 F (± 3) |
+| 4+1, courses françaises | 15 % | 19 % | 38 F (± 8) | 31 F (± 4) |
+| 346 courses de 2026, vrais gains | 10 % | 15 % | 49 F (± 19) | 54 F (± 20) |
+
+Le gain sur les chances est net. Le retour ne change pas de façon sûre, sauf au quarté et au tiercé.
+
+**3. La cote internet du PMU ne change presque rien au résultat.** Sur les 346 courses, à réglage égal, elle ajoute ou retire quelques gains au hasard (voir plus haut, « Deux caisses, deux cotes »).
+
+**4. Un nouveau but, « Trouver le désordre »**, décrit plus haut.
 
 ### Ce que change la version du 29 décembre 2026
 
@@ -163,7 +189,7 @@ L'ancien et le nouveau calcul ont joué les mêmes 1 292 courses françaises, av
 | Champ réduit | 17,8 % | 16,6 % | 39 F | 44 F | 28 F | 83 F |
 | Combinaison | 13,4 % | 13,2 % | 33 F | 36 F | non comptée | non comptée |
 
-La fréquence des gains ne change pas (marge : 1 point). Le retour hors ordre exact monte un peu. L'ordre exact, quand il tombe, vaut deux à trois fois plus, parce que les chevaux sont écrits là où le public les écrit peu.
+Ces retours sont ceux du calcul d'alors, trop beaux (voir ci-dessus). La fréquence des gains ne change pas (marge : 1 point). Le retour hors ordre exact monte un peu. L'ordre exact, quand il tombe, vaut deux à trois fois plus, parce que les chevaux sont écrits là où le public les écrit peu.
 
 ### Les chances
 
