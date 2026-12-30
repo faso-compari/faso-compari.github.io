@@ -1,5 +1,5 @@
 {
- "passage": "2026-12-30T00:15:34.758Z",
+ "passage": "2026-12-30T02:45:58.621Z",
  "sources": [
   {
    "nom": "Journal LONAB",
@@ -12,14 +12,9 @@
    "detail": "R1C1, 51 courses au programme"
   },
   {
-   "nom": "Courses passées",
-   "ok": true,
-   "detail": "17 courses de trot ajoutées, à jour au 29/12/2026"
-  },
-  {
    "nom": "Cotes PMU",
-   "ok": false,
-   "detail": "pas encore ouvertes, cotes prévues avec le journal"
+   "ok": true,
+   "detail": "15 cotes"
   }
  ]
 }
