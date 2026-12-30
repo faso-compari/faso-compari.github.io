@@ -1,6 +1,6 @@
 {
  "2026-12-30": {
-  "releve": "2026-12-30T05:15:40.348Z",
+  "releve": "2026-12-30T05:45:37.777Z",
   "course": {
    "date": "2026-12-30",
    "type": "4+1",
@@ -59,162 +59,162 @@
     {
      "num": 1,
      "nom": "Star Of Artaban",
-     "pmu": 141,
+     "pmu": 66,
      "journal": 26,
      "presse": 0,
      "rang": "outsider",
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 14 courses.",
-     "prevue": 42.75
+     "prevue": 39.55
     },
     {
      "num": 2,
      "nom": "Boticelli",
-     "pmu": 32,
+     "pmu": 39,
      "journal": 32.5,
      "presse": 0.05,
      "rang": "gros",
      "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 21 courses.",
-     "prevue": 28.65
+     "prevue": 31.24
     },
     {
      "num": 3,
      "nom": "Olympic Goal",
-     "pmu": 20,
+     "pmu": 19,
      "journal": 8.9,
      "presse": 0.425,
      "rang": "favori",
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses.",
-     "prevue": 12.37
+     "prevue": 13.05
     },
     {
      "num": 4,
      "nom": "Fast Raaj",
-     "pmu": 43,
+     "pmu": 30,
      "journal": 20.4,
      "presse": 0.25,
      "rang": "seconde",
      "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 11 victoires en 52 courses.",
-     "prevue": 21.65
+     "prevue": 21.32
     },
     {
      "num": 5,
      "nom": "Feve",
-     "pmu": 34,
+     "pmu": 30,
      "journal": 24.5,
      "presse": 0.35,
      "rang": "outsider",
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 24 courses.",
-     "prevue": 19.81
+     "prevue": 20.58
     },
     {
      "num": 6,
      "nom": "Tashanka",
-     "pmu": 126,
+     "pmu": 57,
      "journal": 21.4,
      "presse": 0,
      "rang": "seconde",
      "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 38 courses.",
-     "prevue": 37.04
+     "prevue": 34.04
     },
     {
      "num": 7,
      "nom": "Just Jim",
-     "pmu": 21,
+     "pmu": 11,
      "journal": 11.4,
      "presse": 0.925,
      "rang": "favori",
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 15 courses.",
-     "prevue": 8.4
+     "prevue": 7.79
     },
     {
      "num": 8,
      "nom": "Lavendin",
-     "pmu": 21,
+     "pmu": 12,
      "journal": 18,
      "presse": 0.7,
      "rang": "seconde",
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 7 victoires en 26 courses.",
-     "prevue": 11.62
+     "prevue": 10.68
     },
     {
      "num": 9,
      "nom": "Abiat",
-     "pmu": 43,
+     "pmu": 23,
      "journal": 34,
      "presse": 0,
      "rang": "gros",
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 27 courses.",
-     "prevue": 33.05
+     "prevue": 28.73
     },
     {
      "num": 10,
      "nom": "Piquoiseau",
-     "pmu": 3.2,
+     "pmu": 4.2,
      "journal": 9.9,
      "presse": 0.3,
      "rang": "favori",
      "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 17 courses.",
-     "prevue": 8.95
+     "prevue": 8.81
     },
     {
      "num": 11,
      "nom": "Guillerette",
-     "pmu": 56,
+     "pmu": 27,
      "journal": 25.5,
      "presse": 0.1,
      "rang": "outsider",
      "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 33 courses.",
-     "prevue": 25.72
+     "prevue": 22.94
     },
     {
      "num": 12,
      "nom": "Her Christopher",
-     "pmu": 3.6,
+     "pmu": 4.8,
      "journal": 5.9,
      "presse": 0.9,
      "rang": "favori",
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 33 courses.",
-     "prevue": 4.55
+     "prevue": 4.9
     },
     {
      "num": 13,
      "nom": "Almaromy",
-     "pmu": 13,
+     "pmu": 9.9,
      "journal": 12.4,
      "presse": 0.325,
      "rang": "favori",
      "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses.",
-     "prevue": 12.17
+     "prevue": 11.49
     },
     {
      "num": 14,
      "nom": "Hermes Wood",
-     "pmu": 12,
+     "pmu": 14,
      "journal": 20.5,
      "presse": 0.225,
      "rang": "seconde",
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 30 courses.",
-     "prevue": 15.09
+     "prevue": 15.66
     },
     {
      "num": 15,
      "nom": "Memphis Tennessee",
-     "pmu": 12,
+     "pmu": 17,
      "journal": 17,
      "presse": 0.375,
      "rang": "favori",
      "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 4 victoires en 31 courses.",
-     "prevue": 12.37
+     "prevue": 13.88
     },
     {
      "num": 16,
      "nom": "Rocky Run",
-     "pmu": 14,
+     "pmu": 13,
      "journal": 14,
      "presse": 0.425,
      "rang": "favori",
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 victoires en 14 courses.",
-     "prevue": 11.37
+     "prevue": 11.57
     }
    ]
   },
@@ -222,40 +222,40 @@
    {
     "but": "tickets",
     "mise": 1500,
-    "pGain": 0.086,
+    "pGain": 0.085,
     "pMise": 0.067,
-    "retour": 866,
+    "retour": 829,
     "jeux": [
      {
       "jeu": "principal",
       "genre": "tickets",
       "combinaisons": [
        [
+        7,
         10,
-        16,
         3,
         13,
         12
        ],
        [
-        7,
+        10,
+        16,
+        13,
+        15,
+        12
+       ],
+       [
         10,
         13,
+        8,
         14,
         12
        ],
        [
         7,
         10,
-        3,
-        15,
-        12
-       ],
-       [
-        10,
         16,
-        13,
-        15,
+        14,
         12
        ],
        [
@@ -272,14 +272,21 @@
    {
     "but": "champ",
     "mise": 1500,
-    "pGain": 0.083,
-    "pMise": 0.067,
-    "retour": 921,
+    "pGain": 0.08,
+    "pMise": 0.065,
+    "retour": 898,
     "jeux": [
      {
       "jeu": "principal",
       "genre": "champ",
       "combinaisons": [
+       [
+        10,
+        13,
+        3,
+        7,
+        12
+       ],
        [
         10,
         13,
@@ -291,7 +298,7 @@
         10,
         13,
         3,
-        7,
+        8,
         12
        ],
        [
@@ -307,13 +314,6 @@
         3,
         14,
         12
-       ],
-       [
-        10,
-        13,
-        3,
-        8,
-        12
        ]
       ]
      }
@@ -324,7 +324,7 @@
     "mise": 1800,
     "pGain": 0.068,
     "pMise": 0.061,
-    "retour": 918,
+    "retour": 922,
     "jeux": [
      {
       "jeu": "principal",
@@ -333,30 +333,30 @@
        [
         10,
         12,
+        13,
+        7,
+        3
+       ],
+       [
+        10,
+        12,
+        7,
         16,
-        3,
-        7
+        3
        ],
        [
         10,
         12,
         13,
-        3,
-        7
-       ],
-       [
-        10,
-        12,
-        13,
-        16,
-        7
+        7,
+        16
        ],
        [
         12,
         13,
+        7,
         16,
-        3,
-        7
+        3
        ],
        [
         10,
@@ -368,9 +368,9 @@
        [
         10,
         13,
+        7,
         16,
-        3,
-        7
+        3
        ]
       ]
      }
@@ -379,10 +379,24 @@
    {
     "but": "couples",
     "mise": 1500,
-    "pGain": 0.248,
-    "pMise": 0.248,
-    "retour": 1185,
+    "pGain": 0.145,
+    "pMise": 0.145,
+    "retour": 1378,
     "jeux": [
+     {
+      "jeu": "gagnant",
+      "genre": "gagnant",
+      "combinaisons": [
+       [
+        10,
+        13
+       ],
+       [
+        13,
+        3
+       ]
+      ]
+     },
      {
       "jeu": "place",
       "genre": "place",
@@ -390,14 +404,6 @@
        [
         10,
         12
-       ],
-       [
-        12,
-        3
-       ],
-       [
-        10,
-        3
        ]
       ]
      }
