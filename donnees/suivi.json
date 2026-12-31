@@ -1,6 +1,6 @@
 {
  "2026-12-31": {
-  "releve": "2026-12-31T09:05:35.552Z",
+  "releve": "2026-12-31T09:35:32.714Z",
   "course": {
    "date": "2026-12-31",
    "type": "Quarté",
@@ -58,9 +58,9 @@
     {
      "num": 1,
      "nom": "Toscana Southwind",
-     "pmu": 94,
+     "pmu": 93,
      "journal": 70.5,
-     "web": 84,
+     "web": 81,
      "presse": 0,
      "rang": "gros",
      "niveau": 0.48,
@@ -68,14 +68,14 @@
      "faute": 0.265,
      "repos": false,
      "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 1 victoire en 13 courses. Driver qui fait mieux que ses cotes.",
-     "prevue": 84.87
+     "prevue": 85.61
     },
     {
      "num": 2,
      "nom": "Jesta Buissonay",
-     "pmu": 102,
+     "pmu": 98,
      "journal": 58.5,
-     "web": 132,
+     "web": 128,
      "presse": 0,
      "rang": "gros",
      "niveau": -0.17,
@@ -83,12 +83,12 @@
      "faute": 0.188,
      "repos": false,
      "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 77 courses. Pieds nus.",
-     "prevue": 97.23
+     "prevue": 96.48
     },
     {
      "num": 3,
      "nom": "Dada Del Ronco",
-     "pmu": 17,
+     "pmu": 16,
      "journal": 17,
      "web": 20,
      "presse": 0.24,
@@ -98,14 +98,14 @@
      "faute": 0.035,
      "repos": false,
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 3 victoires en 32 courses. Pieds nus.",
-     "prevue": 17.91
+     "prevue": 17.11
     },
     {
      "num": 4,
      "nom": "Kassya",
      "pmu": 14,
      "journal": 16,
-     "web": 16,
+     "web": 15,
      "presse": 0.66,
      "rang": "favori",
      "niveau": 2.23,
@@ -113,7 +113,7 @@
      "faute": 0.112,
      "repos": false,
      "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 47 courses. Pieds nus. Entourage confiant.",
-     "prevue": 13.29
+     "prevue": 13.37
     },
     {
      "num": 5,
@@ -128,14 +128,14 @@
      "faute": 0.112,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 7 victoires en 41 courses. Pieds nus.",
-     "prevue": 13.02
+     "prevue": 13.46
     },
     {
      "num": 6,
      "nom": "Jaflosa Girl",
      "pmu": 16,
      "journal": 19.5,
-     "web": 27,
+     "web": 25,
      "presse": 0.56,
      "rang": "seconde",
      "niveau": 1.32,
@@ -143,14 +143,14 @@
      "faute": 0.204,
      "repos": false,
      "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 13 victoires en 46 courses. Pieds nus.",
-     "prevue": 17.07
+     "prevue": 16.86
     },
     {
      "num": 7,
      "nom": "Coral Coger",
-     "pmu": 55,
+     "pmu": 58,
      "journal": 30.5,
-     "web": 120,
+     "web": 116,
      "presse": 0,
      "rang": "outsider",
      "niveau": 0,
@@ -158,14 +158,14 @@
      "faute": 0.05,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 6 courses. Déferré devant.",
-     "prevue": 63.38
+     "prevue": 64.68
     },
     {
      "num": 8,
      "nom": "Koufra Iris'Eyes",
-     "pmu": 15,
+     "pmu": 16,
      "journal": 23,
-     "web": 25,
+     "web": 22,
      "presse": 0.28,
      "rang": "seconde",
      "niveau": 1.84,
@@ -173,14 +173,14 @@
      "faute": 0.121,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 33 courses. Pieds nus.",
-     "prevue": 17.93
+     "prevue": 17.67
     },
     {
      "num": 9,
      "nom": "Just A Lady (Den)",
-     "pmu": 2.9,
+     "pmu": 2.7,
      "journal": 3.9,
-     "web": 2.5,
+     "web": 2.6,
      "presse": 0.96,
      "rang": "favori",
      "niveau": 1.68,
@@ -188,14 +188,14 @@
      "faute": 0.204,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 4 victoires en 12 courses. Pieds nus. Entourage confiant.",
-     "prevue": 2.82
+     "prevue": 2.73
     },
     {
      "num": 10,
      "nom": "Nilla Lane",
-     "pmu": 7.7,
+     "pmu": 7.8,
      "journal": 6.3,
-     "web": 8.8,
+     "web": 8.3,
      "presse": 0.6,
      "rang": "favori",
      "niveau": 0,
@@ -203,14 +203,14 @@
      "faute": 0.05,
      "repos": false,
      "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. Déferré derrière. Driver qui fait moins bien que ses cotes.",
-     "prevue": 7.69
+     "prevue": 7.7
     },
     {
      "num": 11,
      "nom": "Iena d'Orgeres",
-     "pmu": 94,
+     "pmu": 98,
      "journal": 63.5,
-     "web": 124,
+     "web": 119,
      "presse": 0.04,
      "rang": "gros",
      "niveau": 0.58,
@@ -218,14 +218,14 @@
      "faute": 0.121,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 82 courses. Driver qui fait moins bien que ses cotes.",
-     "prevue": 86.27
+     "prevue": 90.96
     },
     {
      "num": 12,
      "nom": "Esperia Font",
-     "pmu": 11,
+     "pmu": 12,
      "journal": 8.9,
-     "web": 19,
+     "web": 18,
      "presse": 0.42,
      "rang": "favori",
      "niveau": 0,
@@ -233,14 +233,14 @@
      "faute": 0.161,
      "repos": true,
      "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant. Reprend après plus de 90 jours.",
-     "prevue": 12.33
+     "prevue": 12.77
     },
     {
      "num": 13,
      "nom": "Joie de la Cote",
-     "pmu": 45,
+     "pmu": 50,
      "journal": 34,
-     "web": 60,
+     "web": 61,
      "presse": 0.1,
      "rang": "outsider",
      "niveau": 1.03,
@@ -248,14 +248,14 @@
      "faute": 0.035,
      "repos": false,
      "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 67 courses. Pieds nus.",
-     "prevue": 44.53
+     "prevue": 48.49
     },
     {
      "num": 14,
      "nom": "Koureas d'Ela",
-     "pmu": 5.2,
+     "pmu": 5.5,
      "journal": 7.3,
-     "web": 5.4,
+     "web": 5.5,
      "presse": 0.88,
      "rang": "favori",
      "niveau": 2.69,
@@ -263,14 +263,14 @@
      "faute": 0.035,
      "repos": false,
      "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 12 victoires en 42 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
-     "prevue": 5.11
+     "prevue": 5.35
     },
     {
      "num": 15,
      "nom": "Idole de Meat",
-     "pmu": 32,
+     "pmu": 31,
      "journal": 29,
-     "web": 34,
+     "web": 35,
      "presse": 0.04,
      "rang": "seconde",
      "niveau": 0.98,
@@ -278,7 +278,7 @@
      "faute": 0.112,
      "repos": false,
      "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 6 victoires en 73 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
-     "prevue": 32.25
+     "prevue": 31.82
     }
    ]
   },
@@ -286,9 +286,9 @@
    {
     "but": "tickets",
     "mise": 1400,
-    "pGain": 0.11,
-    "pMise": 0.102,
-    "retour": 475,
+    "pGain": 0.108,
+    "pMise": 0.101,
+    "retour": 456,
     "jeux": [
      {
       "jeu": "principal",
@@ -301,32 +301,32 @@
         14
        ],
        [
-        9,
         10,
-        4,
-        14
-       ],
-       [
-        9,
-        10,
-        5,
-        14
-       ],
-       [
         14,
+        4,
+        9
+       ],
+       [
+        10,
+        14,
+        5,
+        9
+       ],
+       [
+        9,
         4,
         8,
-        9
+        14
        ],
        [
-        14,
+        9,
         4,
         3,
-        9
+        14
        ],
        [
+        10,
         14,
-        5,
         8,
         9
        ],
@@ -343,9 +343,9 @@
    {
     "but": "champ",
     "mise": 1400,
-    "pGain": 0.112,
-    "pMise": 0.106,
-    "retour": 487,
+    "pGain": 0.091,
+    "pMise": 0.091,
+    "retour": 584,
     "jeux": [
      {
       "jeu": "principal",
@@ -353,44 +353,44 @@
       "combinaisons": [
        [
         9,
-        4,
-        5,
-        14
-       ],
-       [
-        9,
-        4,
-        10,
-        14
-       ],
-       [
-        9,
-        4,
         8,
+        4,
         14
        ],
        [
         9,
-        4,
+        8,
         3,
         14
        ],
        [
         9,
-        4,
+        8,
+        5,
+        14
+       ],
+       [
+        9,
+        8,
+        15,
+        14
+       ],
+       [
+        9,
+        8,
+        10,
+        14
+       ],
+       [
+        9,
+        8,
         6,
         14
        ],
        [
         9,
-        4,
+        8,
         12,
-        14
-       ],
-       [
-        9,
-        4,
-        15,
         14
        ]
       ]
@@ -400,9 +400,9 @@
    {
     "but": "combinaison",
     "mise": 1000,
-    "pGain": 0.065,
-    "pMise": 0.065,
-    "retour": 396,
+    "pGain": 0.057,
+    "pMise": 0.057,
+    "retour": 436,
     "jeux": [
      {
       "jeu": "principal",
@@ -412,31 +412,31 @@
         9,
         14,
         4,
-        5
-       ],
-       [
-        9,
-        14,
-        4,
         8
        ],
        [
         9,
         14,
-        5,
-        8
+        4,
+        3
        ],
        [
+        9,
         14,
-        4,
-        5,
-        8
+        8,
+        3
        ],
        [
         9,
         4,
-        5,
-        8
+        8,
+        3
+       ],
+       [
+        14,
+        4,
+        8,
+        3
        ]
       ]
      }
@@ -445,9 +445,9 @@
    {
     "but": "couples",
     "mise": 1500,
-    "pGain": 0.369,
-    "pMise": 0.099,
-    "retour": 1201,
+    "pGain": 0.193,
+    "pMise": 0.193,
+    "retour": 1512,
     "jeux": [
      {
       "jeu": "gagnant",
@@ -464,8 +464,8 @@
       "genre": "place",
       "combinaisons": [
        [
-        9,
-        14
+        14,
+        5
        ],
        [
         14,
