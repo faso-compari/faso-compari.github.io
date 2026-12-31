@@ -1,6 +1,6 @@
 {
  "2026-12-31": {
-  "releve": "2026-12-31T12:35:40.355Z",
+  "releve": "2026-12-31T13:00:40.537Z",
   "course": {
    "date": "2026-12-31",
    "type": "Quarté",
@@ -58,62 +58,58 @@
     {
      "num": 1,
      "nom": "Toscana Southwind",
-     "pmu": 96,
+     "pmu": 99,
      "journal": 70.5,
-     "web": 100,
+     "web": 106,
      "presse": 0,
      "rang": "gros",
      "niveau": 0.48,
      "driver": 0.034,
      "faute": 0.265,
      "repos": false,
-     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 1 victoire en 13 courses. Driver qui fait mieux que ses cotes.",
-     "prevue": 92.92
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 1 victoire en 13 courses. Driver qui fait mieux que ses cotes."
     },
     {
      "num": 2,
      "nom": "Jesta Buissonay",
-     "pmu": 102,
+     "pmu": 104,
      "journal": 58.5,
-     "web": 118,
+     "web": 128,
      "presse": 0,
      "rang": "gros",
      "niveau": -0.17,
      "driver": -0.03,
      "faute": 0.188,
      "repos": false,
-     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 77 courses. Pieds nus.",
-     "prevue": 99.11
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 77 courses. Pieds nus."
     },
     {
      "num": 3,
      "nom": "Dada Del Ronco",
-     "pmu": 17,
+     "pmu": 18,
      "journal": 17,
-     "web": 23,
+     "web": 24,
      "presse": 0.24,
      "rang": "favori",
      "niveau": 1.63,
      "driver": 0.018,
      "faute": 0.035,
      "repos": false,
-     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 3 victoires en 32 courses. Pieds nus.",
-     "prevue": 17.8
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 3 victoires en 32 courses. Pieds nus."
     },
     {
      "num": 4,
      "nom": "Kassya",
-     "pmu": 13,
+     "pmu": 14,
      "journal": 16,
-     "web": 15,
+     "web": 14,
      "presse": 0.66,
      "rang": "favori",
      "niveau": 2.23,
      "driver": -0.03,
      "faute": 0.112,
      "repos": false,
-     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 47 courses. Pieds nus. Entourage confiant.",
-     "prevue": 12.84
+     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 47 courses. Pieds nus. Entourage confiant."
     },
     {
      "num": 5,
@@ -127,8 +123,7 @@
      "driver": -0.016,
      "faute": 0.112,
      "repos": false,
-     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 7 victoires en 41 courses. Pieds nus.",
-     "prevue": 13.07
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 7 victoires en 41 courses. Pieds nus."
     },
     {
      "num": 6,
@@ -142,83 +137,77 @@
      "driver": -0.001,
      "faute": 0.204,
      "repos": false,
-     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 13 victoires en 46 courses. Pieds nus.",
-     "prevue": 16.41
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 13 victoires en 46 courses. Pieds nus."
     },
     {
      "num": 7,
      "nom": "Coral Coger",
-     "pmu": 66,
+     "pmu": 65,
      "journal": 30.5,
-     "web": 105,
+     "web": 101,
      "presse": 0,
      "rang": "outsider",
      "niveau": 0,
      "driver": 0.006,
      "faute": 0.05,
      "repos": false,
-     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 6 courses. Déferré devant.",
-     "prevue": 68.13
+     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 6 courses. Déferré devant."
     },
     {
      "num": 8,
      "nom": "Koufra Iris'Eyes",
      "pmu": 15,
      "journal": 23,
-     "web": 26,
+     "web": 27,
      "presse": 0.28,
      "rang": "seconde",
      "niveau": 1.84,
      "driver": 0.025,
      "faute": 0.121,
      "repos": false,
-     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 33 courses. Pieds nus.",
-     "prevue": 16.61
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 33 courses. Pieds nus."
     },
     {
      "num": 9,
      "nom": "Just A Lady (Den)",
      "pmu": 2.7,
      "journal": 3.9,
-     "web": 2.8,
+     "web": 2.9,
      "presse": 0.96,
      "rang": "favori",
      "niveau": 1.68,
      "driver": -0.03,
      "faute": 0.204,
      "repos": false,
-     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 4 victoires en 12 courses. Pieds nus. Entourage confiant.",
-     "prevue": 2.72
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 4 victoires en 12 courses. Pieds nus. Entourage confiant."
     },
     {
      "num": 10,
      "nom": "Nilla Lane",
-     "pmu": 7.9,
+     "pmu": 7.6,
      "journal": 6.3,
-     "web": 8.3,
+     "web": 8.1,
      "presse": 0.6,
      "rang": "favori",
      "niveau": 0,
      "driver": -0.054,
      "faute": 0.05,
      "repos": false,
-     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. Déferré derrière. Driver qui fait moins bien que ses cotes.",
-     "prevue": 7.78
+     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. Déferré derrière. Driver qui fait moins bien que ses cotes."
     },
     {
      "num": 11,
      "nom": "Iena d'Orgeres",
      "pmu": 112,
      "journal": 63.5,
-     "web": 120,
+     "web": 122,
      "presse": 0.04,
      "rang": "gros",
      "niveau": 0.58,
      "driver": -0.05,
      "faute": 0.121,
      "repos": false,
-     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 82 courses. Driver qui fait moins bien que ses cotes.",
-     "prevue": 104.14
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 82 courses. Driver qui fait moins bien que ses cotes."
     },
     {
      "num": 12,
@@ -232,28 +221,26 @@
      "driver": 0.009,
      "faute": 0.161,
      "repos": true,
-     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant. Reprend après plus de 90 jours.",
-     "prevue": 12.16
+     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant. Reprend après plus de 90 jours."
     },
     {
      "num": 13,
      "nom": "Joie de la Cote",
-     "pmu": 62,
+     "pmu": 63,
      "journal": 34,
-     "web": 72,
+     "web": 50,
      "presse": 0.1,
      "rang": "outsider",
      "niveau": 1.03,
      "driver": -0.01,
      "faute": 0.035,
      "repos": false,
-     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 67 courses. Pieds nus.",
-     "prevue": 59.4
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 67 courses. Pieds nus."
     },
     {
      "num": 14,
      "nom": "Koureas d'Ela",
-     "pmu": 5.7,
+     "pmu": 5.5,
      "journal": 7.3,
      "web": 5,
      "presse": 0.88,
@@ -262,23 +249,21 @@
      "driver": 0.036,
      "faute": 0.035,
      "repos": false,
-     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 12 victoires en 42 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
-     "prevue": 5.44
+     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 12 victoires en 42 courses. Pieds nus. Driver qui fait mieux que ses cotes."
     },
     {
      "num": 15,
      "nom": "Idole de Meat",
-     "pmu": 33,
+     "pmu": 34,
      "journal": 29,
-     "web": 32,
+     "web": 27,
      "presse": 0.04,
      "rang": "seconde",
      "niveau": 0.98,
      "driver": 0.047,
      "faute": 0.112,
      "repos": false,
-     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 6 victoires en 73 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
-     "prevue": 32.44
+     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 6 victoires en 73 courses. Pieds nus. Driver qui fait mieux que ses cotes."
     }
    ]
   },
