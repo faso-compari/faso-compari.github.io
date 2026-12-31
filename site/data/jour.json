@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-31T02:35:37.317Z",
- "releve": "2026-12-31T02:35:37.317Z",
+ "genere": "2026-12-31T03:05:39.497Z",
+ "releve": "2026-12-31T03:05:39.497Z",
  "course": {
   "date": "2026-12-31",
   "type": "Quarté",
@@ -58,7 +58,7 @@
    {
     "num": 1,
     "nom": "Toscana Southwind",
-    "pmu": 132,
+    "pmu": 62,
     "journal": 70.5,
     "presse": 0,
     "rang": "gros",
@@ -67,12 +67,12 @@
     "faute": 0.265,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 1 victoire en 13 courses. Driver qui fait mieux que ses cotes.",
-    "prevue": 92.93
+    "prevue": 92.34
    },
    {
     "num": 2,
     "nom": "Jesta Buissonay",
-    "pmu": 50,
+    "pmu": 54,
     "journal": 58.5,
     "presse": 0,
     "rang": "gros",
@@ -81,14 +81,14 @@
     "faute": 0.188,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 77 courses. Pieds nus.",
-    "prevue": 83.78
+    "prevue": 83.68
    },
    {
     "num": 3,
     "nom": "Dada Del Ronco",
-    "pmu": 57,
+    "pmu": 39,
     "journal": 17,
-    "web": 17,
+    "web": 20,
     "presse": 0.24,
     "rang": "favori",
     "niveau": 1.63,
@@ -101,9 +101,9 @@
    {
     "num": 4,
     "nom": "Kassya",
-    "pmu": 31,
+    "pmu": 34,
     "journal": 16,
-    "web": 11,
+    "web": 8.7,
     "presse": 0.66,
     "rang": "favori",
     "niveau": 2.23,
@@ -111,14 +111,14 @@
     "faute": 0.112,
     "repos": false,
     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 47 courses. Pieds nus. Entourage confiant.",
-    "prevue": 10.94
+    "prevue": 10.97
    },
    {
     "num": 5,
     "nom": "Key Lady",
-    "pmu": 50,
+    "pmu": 15,
     "journal": 11.4,
-    "web": 5.7,
+    "web": 6.8,
     "presse": 0.58,
     "rang": "favori",
     "niveau": 1.62,
@@ -126,14 +126,14 @@
     "faute": 0.112,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 7 victoires en 41 courses. Pieds nus.",
-    "prevue": 10.47
+    "prevue": 10.39
    },
    {
     "num": 6,
     "nom": "Jaflosa Girl",
-    "pmu": 10,
+    "pmu": 11,
     "journal": 19.5,
-    "web": 19,
+    "web": 18,
     "presse": 0.56,
     "rang": "seconde",
     "niveau": 1.32,
@@ -146,7 +146,7 @@
    {
     "num": 7,
     "nom": "Coral Coger",
-    "pmu": 50,
+    "pmu": 54,
     "journal": 30.5,
     "presse": 0,
     "rang": "outsider",
@@ -155,14 +155,14 @@
     "faute": 0.05,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 6 courses. Déferré devant.",
-    "prevue": 59.52
+    "prevue": 59.54
    },
    {
     "num": 8,
     "nom": "Koufra Iris'Eyes",
     "pmu": null,
     "journal": 23,
-    "web": 46,
+    "web": 34,
     "presse": 0.28,
     "rang": "seconde",
     "niveau": 1.84,
@@ -170,14 +170,14 @@
     "faute": 0.121,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 33 courses. Pieds nus.",
-    "prevue": 24.53
+    "prevue": 24.5
    },
    {
     "num": 9,
     "nom": "Just A Lady (Den)",
-    "pmu": 5.4,
+    "pmu": 5.7,
     "journal": 3.9,
-    "web": 4.8,
+    "web": 5.1,
     "presse": 0.96,
     "rang": "favori",
     "niveau": 1.68,
@@ -185,14 +185,14 @@
     "faute": 0.204,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 4 victoires en 12 courses. Pieds nus. Entourage confiant.",
-    "prevue": 3.18
+    "prevue": 3.19
    },
    {
     "num": 10,
     "nom": "Nilla Lane",
-    "pmu": 4.5,
+    "pmu": 4.3,
     "journal": 6.3,
-    "web": 4.6,
+    "web": 4.1,
     "presse": 0.6,
     "rang": "favori",
     "niveau": 0,
@@ -200,7 +200,7 @@
     "faute": 0.05,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. Déferré derrière. Driver qui fait moins bien que ses cotes.",
-    "prevue": 7.3
+    "prevue": 7.27
    },
    {
     "num": 11,
@@ -214,7 +214,7 @@
     "faute": 0.121,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 82 courses. Driver qui fait moins bien que ses cotes.",
-    "prevue": 60.63
+    "prevue": 60.21
    },
    {
     "num": 12,
@@ -229,14 +229,14 @@
     "faute": 0.161,
     "repos": true,
     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant. Reprend après plus de 90 jours.",
-    "prevue": 11.81
+    "prevue": 11.82
    },
    {
     "num": 13,
     "nom": "Joie de la Cote",
-    "pmu": 11,
+    "pmu": 12,
     "journal": 34,
-    "web": 20,
+    "web": 26,
     "presse": 0.1,
     "rang": "outsider",
     "niveau": 1.03,
@@ -244,12 +244,12 @@
     "faute": 0.035,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 67 courses. Pieds nus.",
-    "prevue": 39.6
+    "prevue": 39.44
    },
    {
     "num": 14,
     "nom": "Koureas d'Ela",
-    "pmu": 2.9,
+    "pmu": 3.2,
     "journal": 7.3,
     "web": 6.5,
     "presse": 0.88,
@@ -264,9 +264,9 @@
    {
     "num": 15,
     "nom": "Idole de Meat",
-    "pmu": 36,
+    "pmu": 39,
     "journal": 29,
-    "web": 325,
+    "web": 139,
     "presse": 0.04,
     "rang": "seconde",
     "niveau": 0.98,
@@ -274,7 +274,7 @@
     "faute": 0.112,
     "repos": false,
     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 6 victoires en 73 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
-    "prevue": 41.08
+    "prevue": 41.06
    }
   ]
  }
