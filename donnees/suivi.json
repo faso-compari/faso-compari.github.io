@@ -1,6 +1,6 @@
 {
  "2026-12-31": {
-  "releve": "2026-12-30T15:12:48.111Z",
+  "releve": "2026-12-31T00:05:37.813Z",
   "course": {
    "date": "2026-12-31",
    "type": "Quarté",
@@ -63,7 +63,7 @@
      "presse": 0,
      "rang": "gros",
      "niveau": 0.48,
-     "driver": 0.035,
+     "driver": 0.034,
      "faute": 0.265,
      "repos": false,
      "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 1 victoire en 13 courses. Driver qui fait mieux que ses cotes.",
@@ -119,7 +119,7 @@
      "presse": 0.58,
      "rang": "favori",
      "niveau": 1.62,
-     "driver": -0.015,
+     "driver": -0.016,
      "faute": 0.112,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 7 victoires en 41 courses. Pieds nus.",
@@ -203,7 +203,7 @@
      "presse": 0.04,
      "rang": "gros",
      "niveau": 0.58,
-     "driver": -0.051,
+     "driver": -0.05,
      "faute": 0.121,
      "repos": false,
      "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 82 courses. Driver qui fait moins bien que ses cotes.",
@@ -217,7 +217,7 @@
      "presse": 0.42,
      "rang": "favori",
      "niveau": 0,
-     "driver": 0.008,
+     "driver": 0.009,
      "faute": 0.161,
      "repos": true,
      "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant. Reprend après plus de 90 jours.",
@@ -259,7 +259,7 @@
      "presse": 0.04,
      "rang": "seconde",
      "niveau": 0.98,
-     "driver": 0.042,
+     "driver": 0.047,
      "faute": 0.112,
      "repos": false,
      "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 6 victoires en 73 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
@@ -271,9 +271,9 @@
    {
     "but": "tickets",
     "mise": 1400,
-    "pGain": 0.04,
-    "pMise": 0.04,
-    "retour": 1306,
+    "pGain": 0.104,
+    "pMise": 0.095,
+    "retour": 431,
     "jeux": [
      {
       "jeu": "principal",
@@ -281,45 +281,45 @@
       "combinaisons": [
        [
         9,
+        5,
         4,
-        15,
         14
        ],
        [
-        9,
-        8,
-        15,
-        14
+        10,
+        14,
+        4,
+        9
        ],
        [
         9,
         4,
-        8,
+        6,
+        14
+       ],
+       [
+        10,
+        14,
+        5,
+        9
+       ],
+       [
+        9,
+        5,
+        6,
         14
        ],
        [
         14,
+        4,
         8,
-        3,
         9
        ],
        [
         5,
+        6,
         4,
-        8,
-        14
-       ],
-       [
-        14,
-        8,
-        9,
-        13
-       ],
-       [
-        4,
-        8,
-        9,
-        15
+        10
        ]
       ]
      }
@@ -328,9 +328,9 @@
    {
     "but": "champ",
     "mise": 1400,
-    "pGain": 0.07,
-    "pMise": 0.069,
-    "retour": 938,
+    "pGain": 0.103,
+    "pMise": 0.096,
+    "retour": 480,
     "jeux": [
      {
       "jeu": "principal",
@@ -339,7 +339,19 @@
        [
         9,
         4,
-        15,
+        5,
+        14
+       ],
+       [
+        9,
+        4,
+        10,
+        14
+       ],
+       [
+        9,
+        4,
+        6,
         14
        ],
        [
@@ -351,31 +363,19 @@
        [
         9,
         4,
-        13,
-        14
-       ],
-       [
-        9,
-        4,
         3,
         14
        ],
        [
         9,
         4,
-        5,
+        12,
         14
        ],
        [
         9,
         4,
-        11,
-        14
-       ],
-       [
-        9,
-        4,
-        1,
+        15,
         14
        ]
       ]
@@ -387,7 +387,7 @@
     "mise": 1000,
     "pGain": 0.06,
     "pMise": 0.059,
-    "retour": 717,
+    "retour": 404,
     "jeux": [
      {
       "jeu": "principal",
@@ -432,7 +432,7 @@
     "mise": 1500,
     "pGain": 0.324,
     "pMise": 0.087,
-    "retour": 1387,
+    "retour": 1386,
     "jeux": [
      {
       "jeu": "gagnant",
