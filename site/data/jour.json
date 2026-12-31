@@ -1,6 +1,6 @@
 {
- "genere": "2026-12-31T03:36:05.238Z",
- "releve": "2026-12-31T03:36:05.238Z",
+ "genere": "2026-12-31T03:37:30.236Z",
+ "releve": "2026-12-31T03:37:30.236Z",
  "course": {
   "date": "2026-12-31",
   "type": "Quarté",
@@ -68,7 +68,7 @@
     "faute": 0.265,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 1 victoire en 13 courses. Driver qui fait mieux que ses cotes.",
-    "prevue": 94.1
+    "prevue": 94.13
    },
    {
     "num": 2,
@@ -158,7 +158,7 @@
     "faute": 0.05,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 6 courses. Déferré devant.",
-    "prevue": 61.15
+    "prevue": 61.18
    },
    {
     "num": 8,
@@ -203,7 +203,7 @@
     "faute": 0.05,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. Déferré derrière. Driver qui fait moins bien que ses cotes.",
-    "prevue": 7.24
+    "prevue": 7.23
    },
    {
     "num": 11,
@@ -217,7 +217,7 @@
     "faute": 0.121,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 82 courses. Driver qui fait moins bien que ses cotes.",
-    "prevue": 59.62
+    "prevue": 59.59
    },
    {
     "num": 12,
@@ -247,7 +247,7 @@
     "faute": 0.035,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 67 courses. Pieds nus.",
-    "prevue": 39.13
+    "prevue": 39.11
    },
    {
     "num": 14,
