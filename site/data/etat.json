@@ -1,20 +1,30 @@
 {
- "passage": "2026-12-31T15:32:07.902Z",
+ "passage": "2027-01-01T00:06:03.515Z",
  "sources": [
   {
    "nom": "Journal LONAB",
-   "ok": true,
-   "detail": "Quarté, 15 partants"
+   "ok": false,
+   "detail": "pas encore publié ou illisible"
   },
   {
    "nom": "Programme PMU",
    "ok": true,
-   "detail": "R1C6, 27 courses au programme"
+   "detail": "R1C6, 35 courses au programme"
   },
   {
-   "nom": "Résultats",
+   "nom": "Courses passées",
    "ok": true,
-   "detail": "2026-12-31 : LONAB"
+   "detail": "19 courses de trot ajoutées, à jour au 31/12/2026"
+  },
+  {
+   "nom": "Cotes PMU internet",
+   "ok": false,
+   "detail": "pas encore ouvertes"
+  },
+  {
+   "nom": "Cotes PMU",
+   "ok": false,
+   "detail": "pas assez de cotes"
   }
  ]
 }
