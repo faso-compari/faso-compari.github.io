@@ -1,6 +1,6 @@
 {
  "2027-01-01": {
-  "releve": "2027-01-01T05:35:38.011Z",
+  "releve": "2027-01-01T06:06:16.746Z",
   "course": {
    "date": "2027-01-01",
    "type": "4+1",
@@ -22,8 +22,8 @@
     {
      "num": 1,
      "nom": "Midway Lady",
-     "pmu": 11,
-     "journal": 8.9,
+     "pmu": 13,
+     "journal": 10.4,
      "web": 9.4,
      "niveau": 2.51,
      "driver": 0.006,
@@ -34,9 +34,9 @@
     {
      "num": 2,
      "nom": "Looping Day",
-     "pmu": 58,
-     "journal": 30,
-     "web": 154,
+     "pmu": 84,
+     "journal": 40.8,
+     "web": 118,
      "niveau": 0,
      "driver": 0.009,
      "faute": 0.371,
@@ -46,9 +46,9 @@
     {
      "num": 3,
      "nom": "Monzon Normand",
-     "pmu": 34,
-     "journal": 20.3,
-     "web": 30,
+     "pmu": 36,
+     "journal": 22,
+     "web": 33,
      "niveau": 1.5,
      "driver": 0.025,
      "faute": 0.265,
@@ -59,7 +59,7 @@
      "num": 4,
      "nom": "Louis Vitton Mijo",
      "pmu": 1.7,
-     "journal": 2.3,
+     "journal": 2.4,
      "web": 2.9,
      "niveau": 1.74,
      "driver": 0.036,
@@ -70,9 +70,9 @@
     {
      "num": 5,
      "nom": "L'Amourpourblanca",
-     "pmu": 31,
-     "journal": 19,
-     "web": 30,
+     "pmu": 18,
+     "journal": 13.2,
+     "web": 31,
      "niveau": 0.02,
      "driver": -0.039,
      "faute": 0.272,
@@ -82,9 +82,9 @@
     {
      "num": 6,
      "nom": "Manhattan Emge",
-     "pmu": 5.4,
-     "journal": 5.3,
-     "web": 5.7,
+     "pmu": 7.3,
+     "journal": 6.9,
+     "web": 5.9,
      "niveau": 2.03,
      "driver": -0.042,
      "faute": 0.188,
@@ -94,9 +94,9 @@
     {
      "num": 7,
      "nom": "Magnum du Choquel",
-     "pmu": 43,
-     "journal": 24.1,
-     "web": 70,
+     "pmu": 63,
+     "journal": 33.1,
+     "web": 75,
      "niveau": 1.05,
      "driver": -0.01,
      "faute": 0.265,
@@ -106,9 +106,9 @@
     {
      "num": 8,
      "nom": "Izod Zet",
-     "pmu": 49,
-     "journal": 26.5,
-     "web": 128,
+     "pmu": 72,
+     "journal": 36.4,
+     "web": 118,
      "niveau": 0.16,
      "driver": -0.023,
      "faute": 0.272,
@@ -118,8 +118,8 @@
     {
      "num": 9,
      "nom": "Lizzano d'Alouette",
-     "pmu": 139,
-     "journal": 56.8,
+     "pmu": 40,
+     "journal": 23.7,
      "web": 48,
      "niveau": 1.24,
      "driver": -0.03,
@@ -130,9 +130,9 @@
     {
      "num": 10,
      "nom": "Magico de Lou",
-     "pmu": 34,
-     "journal": 20.3,
-     "web": 36,
+     "pmu": 31,
+     "journal": 19.7,
+     "web": 26,
      "niveau": 2.15,
      "driver": -0.002,
      "faute": 0.035,
@@ -142,9 +142,9 @@
     {
      "num": 11,
      "nom": "August Zonett",
-     "pmu": 38,
-     "journal": 22,
-     "web": 154,
+     "pmu": 31,
+     "journal": 19.7,
+     "web": 165,
      "niveau": 0.97,
      "driver": -0.031,
      "faute": 0.05,
@@ -155,8 +155,8 @@
      "num": 12,
      "nom": "Preacherman",
      "pmu": 13,
-     "journal": 10.1,
-     "web": 11,
+     "journal": 10.4,
+     "web": 9.9,
      "niveau": 1.24,
      "driver": -0.007,
      "faute": 0.05,
@@ -166,9 +166,9 @@
     {
      "num": 13,
      "nom": "Make Your Day",
-     "pmu": 58,
-     "journal": 30,
-     "web": 85,
+     "pmu": 31,
+     "journal": 19.7,
+     "web": 92,
      "niveau": 1.32,
      "driver": -0.014,
      "faute": 0.112,
@@ -178,9 +178,9 @@
     {
      "num": 14,
      "nom": "Guardami",
-     "pmu": 53,
-     "journal": 28.1,
-     "web": 13,
+     "pmu": 48,
+     "journal": 27.1,
+     "web": 12,
      "niveau": 1.7,
      "driver": -0.03,
      "faute": 0.204,
@@ -190,9 +190,9 @@
     {
      "num": 15,
      "nom": "Melody de Vivoin",
-     "pmu": 87,
-     "journal": 40.3,
-     "web": 257,
+     "pmu": 84,
+     "journal": 40.8,
+     "web": 207,
      "niveau": 0.19,
      "driver": -0.002,
      "faute": 0.265,
@@ -202,9 +202,9 @@
     {
      "num": 16,
      "nom": "Goggia",
-     "pmu": 34,
-     "journal": 20.3,
-     "web": 7.5,
+     "pmu": 50,
+     "journal": 27.9,
+     "web": 8,
      "niveau": 1.84,
      "driver": -0.016,
      "faute": 0.05,
@@ -217,47 +217,47 @@
    {
     "but": "tickets",
     "mise": 1500,
-    "pGain": 0.255,
-    "pMise": 0.1,
-    "retour": 590,
+    "pGain": 0.22,
+    "pMise": 0.097,
+    "retour": 665,
     "jeux": [
      {
       "jeu": "principal",
       "genre": "tickets",
       "combinaisons": [
        [
-        4,
-        12,
-        1,
-        16,
-        6
-       ],
-       [
-        4,
-        1,
-        3,
-        10,
-        6
-       ],
-       [
         6,
         1,
-        16,
         4,
-        14
+        10,
+        12
+       ],
+       [
+        4,
+        1,
+        16,
+        3,
+        6
+       ],
+       [
+        4,
+        1,
+        14,
+        5,
+        6
        ],
        [
         1,
         4,
-        3,
+        16,
         14,
         12
        ],
        [
         6,
         4,
+        16,
         14,
-        10,
         12
        ]
       ]
@@ -267,9 +267,9 @@
    {
     "but": "champ",
     "mise": 1500,
-    "pGain": 0.231,
-    "pMise": 0.118,
-    "retour": 653,
+    "pGain": 0.182,
+    "pMise": 0.097,
+    "retour": 726,
     "jeux": [
      {
       "jeu": "principal",
@@ -286,14 +286,14 @@
         4,
         1,
         16,
-        14,
+        10,
         6
        ],
        [
         4,
         1,
         16,
-        10,
+        14,
         6
        ],
        [
@@ -317,14 +317,21 @@
    {
     "but": "combinaison",
     "mise": 1800,
-    "pGain": 0.187,
-    "pMise": 0.101,
-    "retour": 682,
+    "pGain": 0.138,
+    "pMise": 0.091,
+    "retour": 855,
     "jeux": [
      {
       "jeu": "principal",
       "genre": "combinaison",
       "combinaisons": [
+       [
+        4,
+        6,
+        1,
+        12,
+        10
+       ],
        [
         4,
         6,
@@ -336,36 +343,29 @@
         4,
         6,
         1,
-        12,
-        3
-       ],
-       [
-        4,
-        6,
-        1,
-        16,
-        3
+        10,
+        16
        ],
        [
         4,
         1,
         12,
-        16,
-        3
+        10,
+        16
        ],
        [
         4,
         6,
         12,
-        16,
-        3
+        10,
+        16
        ],
        [
         6,
         1,
         12,
-        16,
-        3
+        10,
+        16
        ]
       ]
      }
@@ -374,9 +374,9 @@
    {
     "but": "couples",
     "mise": 1500,
-    "pGain": 0.41,
-    "pMise": 0.083,
-    "retour": 2050,
+    "pGain": 0.333,
+    "pMise": 0.188,
+    "retour": 2056,
     "jeux": [
      {
       "jeu": "gagnant",
@@ -385,10 +385,6 @@
        [
         6,
         1
-       ],
-       [
-        1,
-        12
        ]
       ]
      },
@@ -398,7 +394,11 @@
       "combinaisons": [
        [
         4,
-        6
+        12
+       ],
+       [
+        6,
+        1
        ]
       ]
      }
