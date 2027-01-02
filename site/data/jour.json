@@ -1,6 +1,6 @@
 {
- "genere": "2027-01-02T16:21:32.922Z",
- "releve": "2027-01-02T16:21:32.922Z",
+ "genere": "2027-01-02T16:35:36.577Z",
+ "releve": "2027-01-02T16:35:36.577Z",
  "course": {
   "date": "2027-01-03",
   "type": "4+1",
@@ -64,7 +64,7 @@
    {
     "num": 1,
     "nom": "Idao de Tillard",
-    "pmu": 5.5,
+    "pmu": 5.4,
     "journal": 7.9,
     "presse": 0.82,
     "rang": "favori",
@@ -73,12 +73,12 @@
     "faute": 0.035,
     "repos": false,
     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 39 victoires en 64 courses.",
-    "prevue": 5.49
+    "prevue": 5.36
    },
    {
     "num": 2,
     "nom": "Go On Boy",
-    "pmu": 4.4,
+    "pmu": 4.3,
     "journal": 5.9,
     "presse": 0.86,
     "rang": "favori",
@@ -87,12 +87,12 @@
     "faute": 0.112,
     "repos": false,
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 23 victoires en 82 courses.",
-    "prevue": 4.41
+    "prevue": 4.31
    },
    {
     "num": 3,
     "nom": "Inmarosa",
-    "pmu": 6.1,
+    "pmu": 6,
     "journal": 10.4,
     "presse": 0.84,
     "rang": "favori",
@@ -101,12 +101,12 @@
     "faute": 0.035,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 84 courses. Pieds nus. Driver qui fait moins bien que ses cotes.",
-    "prevue": 6.11
+    "prevue": 5.97
    },
    {
     "num": 4,
     "nom": "Hooker Berry",
-    "pmu": 43.7,
+    "pmu": 42.6,
     "journal": 41,
     "presse": 0.08,
     "rang": "outsider",
@@ -115,12 +115,12 @@
     "faute": 0.035,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 14 victoires en 95 courses. Pieds nus.",
-    "prevue": 43.65
+    "prevue": 42.64
    },
    {
     "num": 5,
     "nom": "Iguski Sautonne",
-    "pmu": 6.3,
+    "pmu": 6.2,
     "journal": 4.9,
     "presse": 0.58,
     "rang": "favori",
@@ -129,12 +129,12 @@
     "faute": 0.204,
     "repos": false,
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 20 victoires en 68 courses. Pieds nus.",
-    "prevue": 6.34
+    "prevue": 6.19
    },
    {
     "num": 6,
     "nom": "Koctel du Dain",
-    "pmu": 33.7,
+    "pmu": 32.9,
     "journal": 39,
     "presse": 0.22,
     "rang": "outsider",
@@ -143,12 +143,12 @@
     "faute": 0.371,
     "repos": false,
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 17 victoires en 51 courses. Pieds nus. Entourage confiant.",
-    "prevue": 33.65
+    "prevue": 32.87
    },
    {
     "num": 7,
     "nom": "Jushua Tree",
-    "pmu": 12.1,
+    "pmu": 11.8,
     "journal": 12.4,
     "presse": 0.48,
     "rang": "favori",
@@ -157,12 +157,12 @@
     "faute": 0.223,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 22 victoires en 34 courses. Driver qui fait moins bien que ses cotes.",
-    "prevue": 12.07
+    "prevue": 11.79
    },
    {
     "num": 8,
     "nom": "Hokkaido Jiel",
-    "pmu": 24.1,
+    "pmu": 23.6,
     "journal": 16,
     "presse": 0.14,
     "rang": "favori",
@@ -171,12 +171,12 @@
     "faute": 0.288,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 12 victoires en 81 courses. Pieds nus.",
-    "prevue": 24.15
+    "prevue": 23.59
    },
    {
     "num": 9,
     "nom": "Josh Power",
-    "pmu": 16.3,
+    "pmu": 16,
     "journal": 13.4,
     "presse": 0.32,
     "rang": "favori",
@@ -185,12 +185,12 @@
     "faute": 0.204,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 6 victoires en 59 courses. Pieds nus. Driver qui fait moins bien que ses cotes.",
-    "prevue": 16.33
+    "prevue": 15.96
    },
    {
     "num": 10,
     "nom": "Ideal Ligneries",
-    "pmu": 27.8,
+    "pmu": 27.1,
     "journal": 25.5,
     "presse": 0.2,
     "rang": "seconde",
@@ -199,26 +199,26 @@
     "faute": 0.112,
     "repos": false,
     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 70 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
-    "prevue": 27.77
+    "prevue": 27.12
    },
    {
     "num": 11,
     "nom": "Jet Express",
-    "pmu": 36.4,
+    "pmu": 27.5,
     "journal": 27.5,
     "presse": 0.06,
     "rang": "seconde",
+    "np": true,
     "niveau": 2.38,
     "driver": 0.056,
     "faute": 0.112,
     "repos": false,
-    "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 54 courses. Driver qui fait mieux que ses cotes.",
-    "prevue": 36.35
+    "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 54 courses. Driver qui fait mieux que ses cotes."
    },
    {
     "num": 12,
     "nom": "Clarissa (Ity)",
-    "pmu": 53.7,
+    "pmu": 52.4,
     "journal": 58.5,
     "presse": 0.06,
     "rang": "gros",
@@ -227,12 +227,12 @@
     "faute": 0.161,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant.",
-    "prevue": 53.68
+    "prevue": 52.43
    },
    {
     "num": 13,
     "nom": "Lionheart",
-    "pmu": 126.8,
+    "pmu": 123.9,
     "journal": 148.5,
     "presse": 0,
     "rang": "gros",
@@ -241,12 +241,12 @@
     "faute": 0.035,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 13 victoires en 33 courses. Driver qui fait moins bien que ses cotes. Entourage réservé.",
-    "prevue": 126.85
+    "prevue": 123.91
    },
    {
     "num": 14,
     "nom": "Epic Kronos",
-    "pmu": 19.2,
+    "pmu": 18.7,
     "journal": 21,
     "presse": 0.36,
     "rang": "seconde",
@@ -255,12 +255,12 @@
     "faute": 0.045,
     "repos": true,
     "fiche": "7 fois dans les 5 premiers sur ses 7 dernières courses. 2 victoires en 5 courses. Reprend après plus de 90 jours.",
-    "prevue": 19.17
+    "prevue": 18.72
    },
    {
     "num": 15,
     "nom": "Diva Ek",
-    "pmu": 44.7,
+    "pmu": 43.7,
     "journal": 53.5,
     "presse": 0.14,
     "rang": "outsider",
@@ -269,12 +269,12 @@
     "faute": 0.045,
     "repos": true,
     "fiche": "5 fois dans les 5 premiers sur ses 7 dernières courses. 1 victoire en 6 courses. Pieds nus. Driver qui fait moins bien que ses cotes. Reprend après plus de 90 jours.",
-    "prevue": 44.72
+    "prevue": 43.68
    },
    {
     "num": 16,
     "nom": "Kamehameha",
-    "pmu": 117.5,
+    "pmu": 114.7,
     "journal": 129,
     "presse": 0,
     "rang": "gros",
@@ -283,12 +283,12 @@
     "faute": 0.121,
     "repos": false,
     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 5 victoires en 45 courses. Pieds nus.",
-    "prevue": 117.46
+    "prevue": 114.73
    },
    {
     "num": 17,
     "nom": "La Yuca",
-    "pmu": 37.4,
+    "pmu": 36.5,
     "journal": 33.5,
     "presse": 0.1,
     "rang": "seconde",
@@ -297,12 +297,12 @@
     "faute": 0.05,
     "repos": false,
     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 2 courses. Pieds nus.",
-    "prevue": 37.39
+    "prevue": 36.52
    },
    {
     "num": 18,
     "nom": "Harley Gema",
-    "pmu": 56.1,
+    "pmu": 54.8,
     "journal": 73.5,
     "presse": 0.1,
     "rang": "gros",
@@ -311,7 +311,7 @@
     "faute": 0.188,
     "repos": false,
     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 16 victoires en 81 courses. Pieds nus.",
-    "prevue": 56.1
+    "prevue": 54.8
    }
   ]
  }
