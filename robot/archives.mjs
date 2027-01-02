@@ -18,6 +18,13 @@ if (quoi === 'mises') { // où va l'argent des parieurs du PMU : par cheval et p
   } catch (e) { console.log(`échec ${d} : ${String(e.message).split('\n')[0].slice(0, 100)}`); }
   console.log(`${n} courses lues`); process.exit(0);
 }
+if (quoi === 'suivi') { // suit l'argent de chaque caisse, course par course, jusqu'au départ : dit à partir de quelle heure ces chiffres valent quelque chose. annee = durée en minutes
+  const B = { g: ['https://offline.turfinfo.api.pmu.fr/rest/client/7', 'OFFLINE'], w: ['https://online.turfinfo.api.pmu.fr/rest/client/61', 'INTERNET'] }, court = x => String(x).replace(/^E_/, ''), d = iso(Date.now()), [a, m, j] = d.split('-'), fin = Date.now() + 6e4 * Math.min(330, +annee || 60), P = (await programme(d)).filter(c => c.pays === 'FRA' && !c.annulee), finis = new Set(); console.log(`${P.length} courses en France aujourd'hui`);
+  while (Date.now() < fin) { const t0 = Date.now(); for (const c of P) { const min = (c.depart - Date.now()) / 6e4, cle = `R${c.R}C${c.C}`; if (finis.has(cle) || min > 215 || min < -25) continue; if (min < -14) finis.add(cle); else if (min < 0) continue; // un dernier relevé un quart d'heure après le départ : les masses finales
+      const x = { t: Date.now(), d, R: c.R, C: c.C, q: c.quinte ? 1 : 0, disc: c.discipline, n: c.partants, min: Math.round(min) }; for (const [k, [base, caisse]] of Object.entries(B)) { let cit = null; try { cit = await telecharger(`${base}/programme/${j}${m}${a}/${cle.replace('C', '/C')}/citations?specialisation=${caisse}`, 'json', 2); } catch {} x[k] = Object.fromEntries((cit?.listeCitations || []).map(l => [court(l.typePari), Object.fromEntries((l.participants || []).filter(p => p.statut === 'PARTANT').map(p => [p.numPmu, (p.citations || []).map(q => q.enjeu)]))])); }
+      console.log('@@' + JSON.stringify(x)); } await new Promise(r => setTimeout(r, Math.max(1000, 6e5 - (Date.now() - t0)))); } // un tour toutes les dix minutes
+  process.exit(0);
+}
 if (quoi === 'sonde') { // regarde ce que le flux du PMU donne en plus des cotes, sur quelques courses passées et sur celle du jour
   const B = ['https://offline.turfinfo.api.pmu.fr/rest/client/7', 'https://online.turfinfo.api.pmu.fr/rest/client/61'];
   const J = [iso(Date.now()), '2026-12-29', '2026-03-10'];

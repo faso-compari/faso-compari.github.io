@@ -9,14 +9,14 @@ on:
       quoi:
         description: Documents à lire
         type: choice
-        options: [resultats, journaux, cotes, sonde, mises]
+        options: [resultats, journaux, cotes, sonde, mises, suivi]
         default: resultats
 permissions:
   contents: read
 jobs:
   lire:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
