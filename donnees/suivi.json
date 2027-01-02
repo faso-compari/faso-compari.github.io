@@ -1,1 +1,511 @@
-{}
+{
+ "2027-01-03": {
+  "releve": "2027-01-02T16:21:32.922Z",
+  "course": {
+   "date": "2027-01-03",
+   "type": "4+1",
+   "typeSur": true,
+   "R": 1,
+   "C": 4,
+   "nom": "Prix de Bourgogne-Amerique Races Q5",
+   "hippodrome": "Vincennes",
+   "distance": 2100,
+   "disc": "trot",
+   "monte": false,
+   "auto": true,
+   "depart": "2027-01-03T14:15:00.000Z",
+   "arret": "14:05",
+   "cagO": 0,
+   "cagD": 0,
+   "origine": "journal",
+   "journaux": [
+    [
+     9,
+     7,
+     12,
+     40,
+     6,
+     38,
+     14,
+     17,
+     15,
+     26,
+     28,
+     57,
+     147,
+     20,
+     52,
+     128,
+     32,
+     72
+    ],
+    [
+     7,
+     5,
+     9,
+     42,
+     4,
+     40,
+     11,
+     15,
+     12,
+     25,
+     27,
+     60,
+     150,
+     22,
+     55,
+     130,
+     35,
+     75
+    ]
+   ],
+   "chevaux": [
+    {
+     "num": 1,
+     "nom": "Idao de Tillard",
+     "pmu": 5.5,
+     "journal": 7.9,
+     "presse": 0.82,
+     "rang": "favori",
+     "niveau": 3.26,
+     "driver": -0.029,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 39 victoires en 64 courses.",
+     "prevue": 5.49
+    },
+    {
+     "num": 2,
+     "nom": "Go On Boy",
+     "pmu": 4.4,
+     "journal": 5.9,
+     "presse": 0.86,
+     "rang": "favori",
+     "niveau": 2.22,
+     "driver": -0.012,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 23 victoires en 82 courses.",
+     "prevue": 4.41
+    },
+    {
+     "num": 3,
+     "nom": "Inmarosa",
+     "pmu": 6.1,
+     "journal": 10.4,
+     "presse": 0.84,
+     "rang": "favori",
+     "niveau": 2.42,
+     "driver": -0.04,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 84 courses. Pieds nus. Driver qui fait moins bien que ses cotes.",
+     "prevue": 6.11
+    },
+    {
+     "num": 4,
+     "nom": "Hooker Berry",
+     "pmu": 43.7,
+     "journal": 41,
+     "presse": 0.08,
+     "rang": "outsider",
+     "niveau": 1.82,
+     "driver": 0.003,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 14 victoires en 95 courses. Pieds nus.",
+     "prevue": 43.65
+    },
+    {
+     "num": 5,
+     "nom": "Iguski Sautonne",
+     "pmu": 6.3,
+     "journal": 4.9,
+     "presse": 0.58,
+     "rang": "favori",
+     "niveau": 1.01,
+     "driver": 0.009,
+     "faute": 0.204,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 20 victoires en 68 courses. Pieds nus.",
+     "prevue": 6.34
+    },
+    {
+     "num": 6,
+     "nom": "Koctel du Dain",
+     "pmu": 33.7,
+     "journal": 39,
+     "presse": 0.22,
+     "rang": "outsider",
+     "niveau": 1.18,
+     "driver": 0.018,
+     "faute": 0.371,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 17 victoires en 51 courses. Pieds nus. Entourage confiant.",
+     "prevue": 33.65
+    },
+    {
+     "num": 7,
+     "nom": "Jushua Tree",
+     "pmu": 12.1,
+     "journal": 12.4,
+     "presse": 0.48,
+     "rang": "favori",
+     "niveau": 2.08,
+     "driver": -0.059,
+     "faute": 0.223,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 22 victoires en 34 courses. Driver qui fait moins bien que ses cotes.",
+     "prevue": 12.07
+    },
+    {
+     "num": 8,
+     "nom": "Hokkaido Jiel",
+     "pmu": 24.1,
+     "journal": 16,
+     "presse": 0.14,
+     "rang": "favori",
+     "niveau": 0.97,
+     "driver": 0.018,
+     "faute": 0.288,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 3 fautes. 12 victoires en 81 courses. Pieds nus.",
+     "prevue": 24.15
+    },
+    {
+     "num": 9,
+     "nom": "Josh Power",
+     "pmu": 16.3,
+     "journal": 13.4,
+     "presse": 0.32,
+     "rang": "favori",
+     "niveau": 0.8,
+     "driver": -0.064,
+     "faute": 0.204,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 6 victoires en 59 courses. Pieds nus. Driver qui fait moins bien que ses cotes.",
+     "prevue": 16.33
+    },
+    {
+     "num": 10,
+     "nom": "Ideal Ligneries",
+     "pmu": 27.8,
+     "journal": 25.5,
+     "presse": 0.2,
+     "rang": "seconde",
+     "niveau": 1.68,
+     "driver": 0.032,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 70 courses. Pieds nus. Driver qui fait mieux que ses cotes.",
+     "prevue": 27.77
+    },
+    {
+     "num": 11,
+     "nom": "Jet Express",
+     "pmu": 36.4,
+     "journal": 27.5,
+     "presse": 0.06,
+     "rang": "seconde",
+     "niveau": 2.38,
+     "driver": 0.056,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 9 victoires en 54 courses. Driver qui fait mieux que ses cotes.",
+     "prevue": 36.35
+    },
+    {
+     "num": 12,
+     "nom": "Clarissa (Ity)",
+     "pmu": 53.7,
+     "journal": 58.5,
+     "presse": 0.06,
+     "rang": "gros",
+     "niveau": 0,
+     "driver": 0.012,
+     "faute": 0.161,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 1 faute. 0 victoire en 2 courses. Déferré devant.",
+     "prevue": 53.68
+    },
+    {
+     "num": 13,
+     "nom": "Lionheart",
+     "pmu": 126.8,
+     "journal": 148.5,
+     "presse": 0,
+     "rang": "gros",
+     "niveau": 1.24,
+     "driver": -0.039,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 13 victoires en 33 courses. Driver qui fait moins bien que ses cotes. Entourage réservé.",
+     "prevue": 126.85
+    },
+    {
+     "num": 14,
+     "nom": "Epic Kronos",
+     "pmu": 19.2,
+     "journal": 21,
+     "presse": 0.36,
+     "rang": "seconde",
+     "niveau": 2.58,
+     "driver": 0.016,
+     "faute": 0.045,
+     "repos": true,
+     "fiche": "7 fois dans les 5 premiers sur ses 7 dernières courses. 2 victoires en 5 courses. Reprend après plus de 90 jours.",
+     "prevue": 19.17
+    },
+    {
+     "num": 15,
+     "nom": "Diva Ek",
+     "pmu": 44.7,
+     "journal": 53.5,
+     "presse": 0.14,
+     "rang": "outsider",
+     "niveau": 2.78,
+     "driver": -0.035,
+     "faute": 0.045,
+     "repos": true,
+     "fiche": "5 fois dans les 5 premiers sur ses 7 dernières courses. 1 victoire en 6 courses. Pieds nus. Driver qui fait moins bien que ses cotes. Reprend après plus de 90 jours.",
+     "prevue": 44.72
+    },
+    {
+     "num": 16,
+     "nom": "Kamehameha",
+     "pmu": 117.5,
+     "journal": 129,
+     "presse": 0,
+     "rang": "gros",
+     "niveau": 1.4,
+     "driver": 0.026,
+     "faute": 0.121,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 5 victoires en 45 courses. Pieds nus.",
+     "prevue": 117.46
+    },
+    {
+     "num": 17,
+     "nom": "La Yuca",
+     "pmu": 37.4,
+     "journal": 33.5,
+     "presse": 0.1,
+     "rang": "seconde",
+     "niveau": 1.88,
+     "driver": -0.028,
+     "faute": 0.05,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 2 courses. Pieds nus.",
+     "prevue": 37.39
+    },
+    {
+     "num": 18,
+     "nom": "Harley Gema",
+     "pmu": 56.1,
+     "journal": 73.5,
+     "presse": 0.1,
+     "rang": "gros",
+     "niveau": 1.68,
+     "driver": -0.001,
+     "faute": 0.188,
+     "repos": false,
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 16 victoires en 81 courses. Pieds nus.",
+     "prevue": 56.1
+    }
+   ]
+  },
+  "plans": [
+   {
+    "but": "tickets",
+    "mise": 1500,
+    "pGain": 0.208,
+    "pMise": 0.109,
+    "retour": 468,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "tickets",
+      "combinaisons": [
+       [
+        5,
+        1,
+        3,
+        7,
+        2
+       ],
+       [
+        5,
+        1,
+        3,
+        14,
+        2
+       ],
+       [
+        2,
+        1,
+        3,
+        11,
+        5
+       ],
+       [
+        2,
+        1,
+        3,
+        10,
+        5
+       ],
+       [
+        9,
+        7,
+        14,
+        11,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "champ",
+    "mise": 1500,
+    "pGain": 0.239,
+    "pMise": 0.116,
+    "retour": 469,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "champ",
+      "combinaisons": [
+       [
+        5,
+        1,
+        3,
+        7,
+        2
+       ],
+       [
+        5,
+        1,
+        3,
+        14,
+        2
+       ],
+       [
+        5,
+        1,
+        3,
+        11,
+        2
+       ],
+       [
+        5,
+        1,
+        3,
+        10,
+        2
+       ],
+       [
+        5,
+        1,
+        3,
+        9,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "combinaison",
+    "mise": 1800,
+    "pGain": 0.177,
+    "pMise": 0.083,
+    "retour": 557,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "combinaison",
+      "combinaisons": [
+       [
+        2,
+        1,
+        3,
+        5,
+        7
+       ],
+       [
+        2,
+        1,
+        3,
+        5,
+        14
+       ],
+       [
+        2,
+        1,
+        3,
+        7,
+        14
+       ],
+       [
+        2,
+        1,
+        5,
+        7,
+        14
+       ],
+       [
+        1,
+        3,
+        5,
+        7,
+        14
+       ],
+       [
+        2,
+        3,
+        5,
+        7,
+        14
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "couples",
+    "mise": 1500,
+    "pGain": 0.412,
+    "pMise": 0.354,
+    "retour": 1252,
+    "jeux": [
+     {
+      "jeu": "gagnant",
+      "genre": "gagnant",
+      "combinaisons": [
+       [
+        1,
+        7
+       ]
+      ]
+     },
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

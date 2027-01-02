@@ -1,20 +1,25 @@
 {
- "passage": "2027-01-02T15:32:17.969Z",
+ "passage": "2027-01-02T16:21:32.922Z",
  "sources": [
   {
    "nom": "Journal LONAB",
    "ok": true,
-   "detail": "Tiercé, 18 partants"
+   "detail": "4+1, 18 partants"
   },
   {
    "nom": "Programme PMU",
    "ok": true,
-   "detail": "R1C4, 52 courses au programme"
+   "detail": "R1C4, 53 courses au programme"
   },
   {
-   "nom": "Résultats",
-   "ok": true,
-   "detail": "2027-01-02 : LONAB"
+   "nom": "Cotes PMU internet",
+   "ok": false,
+   "detail": "pas encore ouvertes"
+  },
+  {
+   "nom": "Cotes PMU",
+   "ok": false,
+   "detail": "pas encore ouvertes, cotes prévues avec le journal"
   }
  ]
 }
