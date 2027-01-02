@@ -422,5 +422,414 @@
     ]
    }
   ]
+ },
+ "2027-01-02": {
+  "releve": "2027-01-02T04:35:32.365Z",
+  "course": {
+   "date": "2027-01-02",
+   "type": "Tiercé",
+   "typeSur": false,
+   "R": 1,
+   "C": 4,
+   "nom": "Prix de Nozay",
+   "hippodrome": "Vincennes",
+   "distance": 2700,
+   "disc": "trot",
+   "monte": false,
+   "auto": false,
+   "depart": "2027-01-02T14:15:00.000Z",
+   "arret": "14:05",
+   "cagO": 0,
+   "cagD": 0,
+   "origine": "pmu",
+   "chevaux": [
+    {
+     "num": 1,
+     "nom": "Hokitolove",
+     "pmu": 56,
+     "journal": 26.8,
+     "web": 57,
+     "niveau": 1.12,
+     "driver": 0.016,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 73 courses. Pieds nus."
+    },
+    {
+     "num": 2,
+     "nom": "Orlando Young",
+     "pmu": 140,
+     "journal": 52.3,
+     "web": 73,
+     "niveau": 0.63,
+     "driver": 0,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 1 victoire en 11 courses. Pieds nus."
+    },
+    {
+     "num": 3,
+     "nom": "Isea du Quenne",
+     "pmu": 46,
+     "journal": 23.2,
+     "web": 73,
+     "niveau": 0.43,
+     "driver": 0.032,
+     "faute": 0.204,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 10 victoires en 95 courses. Pieds nus. Driver qui fait mieux que ses cotes."
+    },
+    {
+     "num": 4,
+     "nom": "Zenato",
+     "pmu": 35,
+     "journal": 19,
+     "web": 258,
+     "niveau": -0.06,
+     "driver": -0.014,
+     "faute": 0.05,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 6 dernières courses. 0 victoire en 1 course. Déferré devant."
+    },
+    {
+     "num": 5,
+     "nom": "Issi Top",
+     "pmu": null,
+     "journal": null,
+     "web": 43,
+     "niveau": 1.26,
+     "driver": -0.001,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 10 victoires en 74 courses."
+    },
+    {
+     "num": 6,
+     "nom": "Ideal Mossa",
+     "pmu": 281,
+     "journal": 86.9,
+     "web": 129,
+     "niveau": 0.5,
+     "driver": 0.046,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 8 victoires en 86 courses. Pieds nus. Driver qui fait mieux que ses cotes."
+    },
+    {
+     "num": 7,
+     "nom": "Hope You Can",
+     "pmu": 10,
+     "journal": 7.6,
+     "web": 30,
+     "niveau": 1.15,
+     "driver": -0.068,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "4 fois dans les 5 premiers sur ses 8 dernières courses. 6 victoires en 105 courses. Pieds nus. Driver qui fait moins bien que ses cotes."
+    },
+    {
+     "num": 8,
+     "nom": "Italica",
+     "pmu": 171,
+     "journal": 60.5,
+     "web": 16,
+     "niveau": 1.65,
+     "driver": 0.04,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "5 fois dans les 5 premiers sur ses 8 dernières courses. 10 victoires en 69 courses. Pieds nus. Driver qui fait mieux que ses cotes."
+    },
+    {
+     "num": 9,
+     "nom": "Horseris",
+     "pmu": null,
+     "journal": null,
+     "web": 258,
+     "niveau": 0.93,
+     "driver": -0.022,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 9 victoires en 97 courses. Pieds nus."
+    },
+    {
+     "num": 10,
+     "nom": "Indy de Mai",
+     "pmu": 21,
+     "journal": 13.1,
+     "web": 9.9,
+     "niveau": 1.89,
+     "driver": 0.026,
+     "faute": 0.035,
+     "repos": false,
+     "fiche": "7 fois dans les 5 premiers sur ses 8 dernières courses. 7 victoires en 75 courses."
+    },
+    {
+     "num": 11,
+     "nom": "Rossi Garline",
+     "pmu": 140,
+     "journal": 52.3,
+     "web": 103,
+     "niveau": 0.84,
+     "driver": 0.018,
+     "faute": 0.188,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 1 victoire en 29 courses. Pieds nus."
+    },
+    {
+     "num": 12,
+     "nom": "Idefix Dhelpa",
+     "pmu": 70,
+     "journal": 31.5,
+     "web": 51,
+     "niveau": 0.51,
+     "driver": 0.009,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "2 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 6 victoires en 84 courses. Pieds nus. Entourage confiant."
+    },
+    {
+     "num": 13,
+     "nom": "Adamo Dipa",
+     "pmu": 11,
+     "journal": 8.2,
+     "web": 86,
+     "niveau": 0.94,
+     "driver": -0.001,
+     "faute": 0.038,
+     "repos": false,
+     "fiche": "3 fois dans les 5 premiers sur ses 8 dernières courses. 1 victoire en 29 courses. Pieds nus."
+    },
+    {
+     "num": 14,
+     "nom": "Helali de Montceau",
+     "pmu": null,
+     "journal": null,
+     "web": 103,
+     "niveau": 0.22,
+     "driver": 0.006,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 4 victoires en 114 courses. Pieds nus."
+    },
+    {
+     "num": 15,
+     "nom": "Imperatur Am",
+     "pmu": 2.8,
+     "journal": 3,
+     "web": 2.7,
+     "niveau": 2.54,
+     "driver": -0.031,
+     "faute": 0.05,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 6 dernières courses. 2 victoires en 5 courses. Pieds nus. Driver qui fait moins bien que ses cotes."
+    },
+    {
+     "num": 16,
+     "nom": "Instinctif",
+     "pmu": 2.8,
+     "journal": 3,
+     "web": 36,
+     "niveau": 0.51,
+     "driver": 0.029,
+     "faute": 0.038,
+     "repos": false,
+     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 5 victoires en 53 courses."
+    },
+    {
+     "num": 17,
+     "nom": "Isolee du Bouillon",
+     "pmu": 56,
+     "journal": 26.8,
+     "web": 172,
+     "niveau": 0.77,
+     "driver": 0.039,
+     "faute": 0.112,
+     "repos": false,
+     "fiche": "1 fois dans les 5 premiers sur ses 8 dernières courses. 1 faute. 12 victoires en 92 courses. Pieds nus. Driver qui fait mieux que ses cotes."
+    },
+    {
+     "num": 18,
+     "nom": "In Love d'Ecajeul",
+     "pmu": 9.7,
+     "journal": 7.4,
+     "web": 2.7,
+     "niveau": 1.36,
+     "driver": -0.01,
+     "faute": 0.342,
+     "repos": false,
+     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 17 victoires en 58 courses. Entourage confiant."
+    }
+   ]
+  },
+  "plans": [
+   {
+    "but": "tickets",
+    "mise": 1400,
+    "pGain": 0.332,
+    "pMise": 0.182,
+    "retour": 561,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "tickets",
+      "combinaisons": [
+       [
+        15,
+        18,
+        16
+       ],
+       [
+        18,
+        10,
+        15
+       ],
+       [
+        18,
+        15,
+        8
+       ],
+       [
+        15,
+        10,
+        16
+       ],
+       [
+        18,
+        7,
+        15
+       ],
+       [
+        15,
+        7,
+        16
+       ],
+       [
+        10,
+        18,
+        16
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "champ",
+    "mise": 1400,
+    "pGain": 0.26,
+    "pMise": 0.173,
+    "retour": 593,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "champ",
+      "combinaisons": [
+       [
+        18,
+        15,
+        16
+       ],
+       [
+        18,
+        15,
+        10
+       ],
+       [
+        18,
+        15,
+        7
+       ],
+       [
+        18,
+        15,
+        13
+       ],
+       [
+        18,
+        15,
+        8
+       ],
+       [
+        18,
+        15,
+        1
+       ],
+       [
+        18,
+        15,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "combinaison",
+    "mise": 800,
+    "pGain": 0.22,
+    "pMise": 0.13,
+    "retour": 317,
+    "jeux": [
+     {
+      "jeu": "principal",
+      "genre": "combinaison",
+      "combinaisons": [
+       [
+        15,
+        16,
+        18
+       ],
+       [
+        15,
+        16,
+        10
+       ],
+       [
+        15,
+        18,
+        10
+       ],
+       [
+        16,
+        18,
+        10
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "but": "couples",
+    "mise": 1500,
+    "pGain": 0.434,
+    "pMise": 0.101,
+    "retour": 2556,
+    "jeux": [
+     {
+      "jeu": "gagnant",
+      "genre": "gagnant",
+      "combinaisons": [
+       [
+        18,
+        10
+       ]
+      ]
+     },
+     {
+      "jeu": "place",
+      "genre": "place",
+      "combinaisons": [
+       [
+        15,
+        16
+       ],
+       [
+        18,
+        10
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  }
 }
