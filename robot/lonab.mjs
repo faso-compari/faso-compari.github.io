@@ -13,19 +13,29 @@ export function texteDuPdf(octets) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'lonab-')), f = path.join(d, 'x.pdf');
   try { fs.writeFileSync(f, octets); return execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8', maxBuffer: 2e7, stdio: ['ignore', 'pipe', 'ignore'] }); } finally { fs.rmSync(d, { recursive: true, force: true }); }
 }
-// Cherche dans la page le lien dont le nom contient la date, avec tolérance sur la forme du nom.
-export function lienDuJour(html, jour, debut) {
-  const [a, m, j] = jour.split('-'), re = new RegExp(`href="([^"]*/${debut}[^"/]*${j}[-_ ]${m}[-_ ]${a}[^"/]*\\.pdf)"`, 'i'), x = html.match(re);
-  return x ? new URL(x[1].replace(/&amp;/g, '&'), SITE).href : null;
+// Les documents d'une page de la LONAB : adresse, date lue dans le nom du fichier, date lue dans le texte du lien.
+export function documents(html, debut) {
+  const deux = x => String(x).padStart(2, '0');
+  return String(html || '').split(/href=(?=["'])/i).slice(1).map(x => { const u = x.slice(1).split(x[0])[0].split(/[?#]/)[0], nom = decodeURIComponent(u.split('/').pop()); if (!/\.pdf$/i.test(nom) || !nom.toLowerCase().startsWith(debut.toLowerCase())) return null;
+    const t = sansAccent(x.slice(x.indexOf('>') + 1).split(/<\/a>/i)[0].slice(0, 500).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')).toUpperCase(), n = nom.match(/(\d{1,2})[-_. ]+(\d{1,2})[-_. ]+(20\d\d)/), e = [...t.matchAll(/(\d{1,2})\s*(?:ER)?\s+([A-Z]+)\s+(20\d\d)/g)].find(y => MOIS.includes(y[2]));
+    return { lien: new URL(u.replace(/&amp;/g, '&'), SITE).href, nom: n ? `${n[3]}-${deux(n[2])}-${deux(n[1])}` : null, texte: e ? `${e[3]}-${deux(MOIS.indexOf(e[2]) + 1)}-${deux(e[1])}` : null }; }).filter(Boolean);
 }
-async function document(page, jour, debut, secours) {
-  const html = await telecharger(SITE + page, 'texte', 2), lien = html && lienDuJour(html, jour, debut) || secours; if (!lien) return null;
-  const pdf = await telecharger(lien, 'octets', 2); return pdf ? texteDuPdf(pdf) : null;
+// Ceux du jour, du plus sûr au moins sûr. Début janvier, la LONAB se trompe parfois d'année dans le nom du fichier (JH_PMUB_DU_02-01-2026.pdf pour le 2 janvier 2027) : la date du texte, puis le jour et le mois seuls, rattrapent l'erreur.
+export function liensDuJour(html, jour, debut) {
+  const note = d => d.nom === jour ? 3 : d.texte === jour ? 2 : !d.texte && d.nom?.slice(5) === jour.slice(5) ? 1 : 0;
+  return [...new Set(documents(html, debut).filter(note).sort((a, b) => note(b) - note(a)).map(d => d.lien))].slice(0, 3);
 }
+async function premier(liens, lire) { for (const l of liens) { const pdf = await telecharger(l, 'octets', 2), x = pdf && lire(texteDuPdf(pdf)); if (x) return x; } return null; }
+// Rend le journal lu, { relache, suivant } si la LONAB n'a pas de course ce jour-là (aucun journal pour ce jour alors que le suivant est en ligne), ou null
 export async function journal(jour) {
-  const t = await document('/programme-pmub', jour, 'JH_PMU', `${SITE}/sites/default/files/${jour.slice(0, 7)}/JH_PMUB_DU_${jma(jour, '-')}.pdf`); return t ? lireJournal(t, jour) : null;
+  const html = await telecharger(SITE + '/programme-pmub', 'texte', 2), L = liensDuJour(html, jour, 'JH_PMU'), j = await premier([...new Set([...L, `${SITE}/sites/default/files/${jour.slice(0, 7)}/JH_PMUB_DU_${jma(jour, '-')}.pdf`])], t => lireJournal(t, jour)); if (j) return j;
+  const suivant = L.length ? null : documents(html, 'JH_PMU').map(d => d.texte || d.nom).filter(d => d > jour).sort()[0]; return suivant ? { relache: true, suivant } : null;
 }
-export async function resultat(jour) { const t = await document('/resultats-gains-pmub', jour, 'Res', null); return t ? lireResultat(t, jour) : null; }
+// arrivee : celle du PMU, si elle est connue. Elle permet d'accepter une feuille qui porte la mauvaise année.
+export async function resultat(jour, arrivee = null) {
+  const html = await telecharger(SITE + '/resultats-gains-pmub', 'texte', 2), avant = `${jour.slice(0, 4) - 1}${jour.slice(4)}`, pareil = r => r && arrivee && r.arrivee.every((x, i) => x === arrivee[i]) ? r : null;
+  return premier(liensDuJour(html, jour, 'Res'), t => lireResultat(t, jour) || pareil(lireResultat(t, avant)));
+}
 
 /* ---------- lecture du journal ---------- */
 export function lireJournal(texte, jour) {

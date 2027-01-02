@@ -41,8 +41,8 @@ function decrire(b) { // { titre, html, texte }
 /* ---------- blocs de la page ---------- */
 function entete() {
   const co = jour ? jour.course : null; if (!co) return; $('titre').textContent = `${co.type}, ${co.nom}`;
-  const j = Math.round((Date.parse(co.date) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5), quand = !co.date ? '' : j === 0 ? 'Aujourd\'hui' : j === 1 ? 'Demain' : `Le ${co.date.split('-').reverse().slice(0, 2).join('/')}`;
-  $('resume').textContent = [quand, co.hippodrome, co.distance ? nf(co.distance) + ' m' : '', { trot: 'trot', plat: 'plat', obstacle: 'obstacle' }[co.disc], c ? `${c.n} partants` : '', co.cagO || co.cagD ? `cagnotte de ${nf(((co.cagO || 0) + (co.cagD || 0)) / 1e6)} millions F` : ''].filter(Boolean).join(', '); temps();
+  const j = Math.round((Date.parse(co.date) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5), quand = !co.date ? '' : j === 0 ? 'Aujourd\'hui' : j === 1 ? 'Demain' : `Le ${co.date.split('-').reverse().slice(0, 2).join('/')}`, ferie = j > 0 && jour.relache === new Date().toISOString().slice(0, 10);
+  $('resume').textContent = (ferie ? 'Pas de course de la LONAB aujourd\'hui. ' : '') + [quand, co.hippodrome, co.distance ? nf(co.distance) + ' m' : '', { trot: 'trot', plat: 'plat', obstacle: 'obstacle' }[co.disc], c ? `${c.n} partants` : '', co.cagO || co.cagD ? `cagnotte de ${nf(((co.cagO || 0) + (co.cagD || 0)) / 1e6)} millions F` : ''].filter(Boolean).join(', '); temps();
 }
 function temps() {
   if (!jour) return; const r = arret() - Date.now(), min = Math.round(r / 6e4), h = Math.floor(min / 60), d = new Date(jour.releve), hh = x => `${String(x.getUTCHours()).padStart(2, '0')} h ${String(x.getUTCMinutes()).padStart(2, '0')}`;
@@ -54,8 +54,8 @@ function temps() {
 }
 // À quelle heure aller au guichet ? Quatre heures et demie avant l'arrêt, les cotes sont déjà presque celles de la fin (heure ramenée à la demie). min : minutes avant l'arrêt des jeux.
 function moment(min) {
-  const e = $('moment'), debut = 18e5 * Math.floor((arret() - 162e5) / 18e5), d = new Date(debut), h = `${d.getUTCHours()}\u00a0h${d.getUTCMinutes() ? '\u00a030' : ''}`, jourJ = jour.course.date === new Date().toISOString().slice(0, 10); e.hidden = manuel || !(min > 0) || min > 2880; if (e.hidden) return;
-  e.innerHTML = Date.now() < debut ? `<b>Le bon moment pour jouer\u00a0: ${jourJ ? '' : 'demain '}à partir de ${h}.</b> Si tu ne peux venir que maintenant, joue quand même\u00a0: tes chances baissent un peu, pas plus.`
+  const e = $('moment'), debut = 18e5 * Math.floor((arret() - 162e5) / 18e5), d = new Date(debut), h = `${d.getUTCHours()}\u00a0h${d.getUTCMinutes() ? '\u00a030' : ''}`, j = Math.round((Date.parse(jour.course.date) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5), jourJ = !j; e.hidden = manuel || !(min > 0) || min > 2880; if (e.hidden) return;
+  e.innerHTML = Date.now() < debut ? `<b>Le bon moment pour jouer\u00a0: ${jourJ ? '' : j === 1 ? 'demain ' : `le ${jour.course.date.split('-').reverse().slice(0, 2).join('/')} `}à partir de ${h}.</b> Si tu ne peux venir que maintenant, joue quand même\u00a0: tes chances baissent un peu, pas plus.`
     : min > 60 ? '<b>C\'est le bon moment pour jouer.</b> Attendre la fin n\'apporte presque rien, et les guichets se remplissent.'
       : '<b>Pas encore joué\u00a0? Vas-y maintenant.</b> Les cotes ne changent presque plus, et les guichets sont pleins à la fin.';
 }

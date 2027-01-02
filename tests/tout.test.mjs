@@ -126,7 +126,15 @@ test('le journal et la feuille de résultats se lisent', () => {
   const r = L.lireResultat(FEUILLE, JOUR); assert.deepEqual(r.arrivee, ARRIVEE); assert.equal(r.ordre.gain, 9000000); assert.equal(r.ordre.gagnants, 8); assert.equal(r.c.gain, 4000); assert.equal(L.lireResultat(FEUILLE, '2027-01-07'), null);
   assert.deepEqual(j.classement.favoris, [6, 13, 2, 10, 5, 8, 12]); assert.deepEqual(j.classement.secondes, [3, 1]); assert.deepEqual(j.classement.outsiders, [9, 15, 14]); assert.deepEqual(j.classement.gros, [4, 7, 11]); assert.equal(j.classement.presse.length, 2); assert.deepEqual(j.classement.presse[1], [6, 13, 5, 2, 8, 10, 12, 1, 7]);
   assert.equal(L.lireJournal(JOURNAL.replace('DU VENDREDI', 'SPECIAL DU VENDREDI'), JOUR).type, '4+1');
-  assert.match(L.lienDuJour('<a href="/f/JH_PMU_DU_06-12-2026.pdf">', '2026-12-06', 'JH_PMU'), /lonab\.bf\/f\/JH_PMU_DU/);
+  assert.match(L.liensDuJour('<a href="/f/JH_PMU_DU_06-12-2026.pdf">', '2026-12-06', 'JH_PMU')[0], /lonab\.bf\/f\/JH_PMU_DU/);
+});
+// Ce que la LONAB a vraiment mis en ligne au Nouvel An 2027 : le journal du 2 janvier porte 2026 dans son nom, et il n'y en a pas pour le 1er
+const NOUVEL_AN = `<a href="/sites/default/files/2027-01/JH_PMUB_DU_03-01-2027.pdf">journal hippique PMU'B du 03 JANVIER 2027</a> <a class="x" href="/sites/default/files/2026-12/JH_PMUB_DU_02-01-2026.pdf"><span>journal hippique PMU'B du 02&nbsp;JANVIER 2027</span></a>
+  <a href="/sites/default/files/2026-12/JH_PMUB_DU_31-12-2026.pdf">journal hippique PMU'B du 31 DÉCEMBRE 2026</a> <a href="/autre.pdf">règlement</a>`;
+test('un journal mal daté est retrouvé, un jour sans course est reconnu', async () => {
+  assert.deepEqual(L.liensDuJour(NOUVEL_AN, '2027-01-02', 'JH_PMU'), ['https://lonab.bf/sites/default/files/2026-12/JH_PMUB_DU_02-01-2026.pdf']); assert.deepEqual(L.liensDuJour(NOUVEL_AN, '2026-12-31', 'JH_PMU').length, 1); assert.deepEqual(L.liensDuJour(NOUVEL_AN, '2027-01-01', 'JH_PMU'), []);
+  assert.deepEqual(L.liensDuJour(NOUVEL_AN, '2026-01-02', 'JH_PMU').length, 1); assert.deepEqual(L.documents(NOUVEL_AN, 'JH_PMU').map(d => d.texte), ['2027-01-03', '2027-01-02', '2026-12-31']); // le nom seul ne suffit pas : c'est la date écrite dans le journal qui décide
+  etat.page = NOUVEL_AN; try { assert.deepEqual(await L.journal('2027-01-01'), { relache: true, suivant: '2027-01-02' }); assert.equal(await L.journal('2027-01-04'), null, 'pas encore publié, rien ne dit que la course n\'a pas lieu'); assert.equal(await L.journal('2027-01-02'), null, 'un lien existe mais le document est illisible : on ne conclut rien'); } finally { etat.page = null; }
 });
 test('les noms en capitales deviennent lisibles', () => { assert.equal(O.titre('PRIX TEKIDE (PRIX GEORGES PASTRE)'), 'Prix Tekide (Prix Georges Pastre)'); assert.equal(O.titre("PRIX DE L'ELEVAGE"), "Prix de l'Elevage"); assert.equal(O.titre('CAGNES-SUR-MER'), 'Cagnes-sur-Mer'); });
 test('un gagnant monte, un dernier descend', () => {
@@ -164,6 +172,14 @@ test('le soir, le site prépare la course du lendemain et garde le bilan', async
   etat.demain = true; const r = await passage(DEPART + 5.5 * 36e5), j = lireF('site/data/jour.json'); etat.demain = false;
   assert.equal(j.course.date, '2027-01-09'); assert.equal(j.course.nom, 'Prix du Lendemain'); assert.equal(j.course.type, 'Tiercé'); assert.equal(j.course.typeSur, false); assert.ok(r.attente >= 3 * 60 && r.attente <= 34 * 60);
   assert.equal(lireF('donnees/forces.json').maj, '2027-01-07'); assert.equal(lireF('site/data/bilan.json').length, 1); assert.deepEqual(Object.keys(lireF('donnees/suivi.json')), ['2027-01-09']);
+});
+test('le robot passe un jour férié, corrige un journal mal daté et ne compte pas une course supposée', async () => {
+  const garde = ['site/data/jour.json', 'site/data/bilan.json', 'donnees/suivi.json', 'donnees/journal.json'].map(f => [f, fs.existsSync(path.join(dossier, f)) ? lireF(f) : null]), veilleDeCourse = DEPART - 30 * 36e5; // le 7 janvier au matin
+  fs.rmSync(path.join(dossier, 'donnees/journal.json'), { force: true }); fs.rmSync(path.join(dossier, 'site/data/jour.json')); etat.finie = false; etat.np = []; etat.cotes = COTES;
+  etat.page = `<a href="/sites/default/files/2026-12/JH_PMUB_DU_08-01-2026.pdf">journal hippique PMU'B du 08 JANVIER 2027</a>`; const faux = { releve: '2027-01-07T09:00:00Z', course: { ...lireF('donnees/suivi.json')['2027-01-09'].course, date: '2027-01-07', typeSur: false, depart: '2027-01-06T12:00:00.000Z' }, plans: [] };
+  O.ecrire('donnees/suivi.json', { '2027-01-07': faux }); O.ecrire('site/data/bilan.json', [{ date: '2027-01-07', source: 'estimation', arrivee: [1, 2, 3, 4, 5], plans: [] }]);
+  const r = await passage(veilleDeCourse), j = lireF('site/data/jour.json'); etat.page = null; assert.equal(r.sources[0].ok, true, JSON.stringify(r.sources)); assert.equal(j.course.date, JOUR); assert.equal(j.course.typeSur, true); assert.equal(j.relache, '2027-01-07'); assert.equal(j.course.nom, 'Prix des Essais');
+  assert.deepEqual(lireF('site/data/bilan.json'), [], 'la course supposée du jour férié sort du bilan'); assert.equal(lireF('donnees/suivi.json')['2027-01-07'], undefined); for (const [f, x] of garde) x ? O.ecrire(f, x) : fs.rmSync(path.join(dossier, f), { force: true });
 });
 test('sources en panne : le site garde ses dernières données', async () => { const avant = lireF('site/data/jour.json'); etat.panne = true; const r = await passage(DEPART + 6 * 36e5); etat.panne = false; assert.ok(r.sources.some(s => !s.ok)); assert.deepEqual(lireF('site/data/jour.json'), avant); });
 test('sans journal : course principale et pari du jour de la semaine', async () => {

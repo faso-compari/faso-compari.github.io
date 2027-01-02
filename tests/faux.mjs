@@ -6,7 +6,7 @@ const cheval = (i, plus = {}) => ({ numPmu: i + 1, nom: NOMS[i], driver: 'D.PILO
 const course = (R, C, nom, plus = {}) => ({ numOrdre: C, libelle: nom, heureDepart: DEPART, distance: 2700, discipline: 'ATTELE', nombreDeclaresPartants: 16, statut: 'PROGRAMMEE', paris: [{ codePari: 'SIMPLE_GAGNANT' }], ...plus });
 const reunion = (R, lieu, courses) => ({ numOfficiel: R, hippodrome: { libelleCourt: lieu }, pays: { code: 'FRA' }, courses });
 
-export const etat = { finie: false, cotes: COTES, np: [], feuille: false, journal: true, panne: false, demain: false, web: null, guichets: true, appels: [] }; // web : cotes internet (null : cette caisse ne répond rien ; 'panne' : elle refuse). guichets : false si l'autre caisse refuse
+export const etat = { finie: false, cotes: COTES, np: [], feuille: false, journal: true, page: null, panne: false, demain: false, web: null, guichets: true, appels: [] }; // page : liste des journaux de la LONAB, si elle diffère de l'habitude. web : cotes internet (null : cette caisse ne répond rien ; 'panne' : elle refuse). guichets : false si l'autre caisse refuse
 export function reponse(url) { // null = 204
   etat.appels.push(url); if (etat.panne) return 503;
   if (url.endsWith('?specialisation=INTERNET')) { if (etat.web === 'panne') return 503; if (!etat.web || !url.includes('/08012027/R1/C4/')) return null; return { participants: NOMS.map((_, i) => cheval(i, etat.np.includes(i + 1) ? { statut: 'NON_PARTANT' } : { dernierRapportDirect: { rapport: etat.web[i] } })) }; }
@@ -18,9 +18,10 @@ export function reponse(url) { // null = 204
   if (u === 'PMU/07012027') return { programme: { reunions: [reunion(1, 'VINCENNES', [course(1, 2, 'PRIX DE LA VEILLE', { arriveeDefinitive: true })])] } };
   if (u === 'PMU/08012027/R1/C4/participants') return { participants: NOMS.map((_, i) => cheval(i, etat.np.includes(i + 1) ? { statut: 'NON_PARTANT' } : { dernierRapportDirect: { rapport: etat.cotes[i] } })) };
   if (u === 'PMU/07012027/R1/C2/participants') return { participants: NOMS.slice(0, 8).map((_, i) => cheval(i, { ordreArrivee: i < 6 ? i + 1 : undefined, dernierRapportDirect: { rapport: 3 + 2 * i } })) };
+  if (url === 'https://lonab.bf/programme-pmub' && etat.page) return etat.page;
   if (url === 'https://lonab.bf/programme-pmub') return etat.journal ? '<a href="/sites/default/files/2027-01/JH_PMUB_DU_08-01-2027.pdf">Journal</a>' : '<p>rien</p>';
   if (url === 'https://lonab.bf/resultats-gains-pmub') return etat.feuille ? '<a href="/sites/default/files/2027-01/Res41_08_01_2027.pdf">Gains</a>' : '<p>rien</p>';
-  if (/JH_PMUB_DU_08-01-2027\.pdf$/.test(url)) return etat.journal ? pdf(JOURNAL) : null; if (/Res41_08_01_2027\.pdf$/.test(url)) return pdf(FEUILLE); return null;
+  if (/JH_PMUB_DU_08-01-2026\.pdf$/.test(url)) return pdf(JOURNAL); if (/JH_PMUB_DU_08-01-2027\.pdf$/.test(url)) return etat.journal && !etat.page ? pdf(JOURNAL) : null; if (/Res41_08_01_2027\.pdf$/.test(url)) return pdf(FEUILLE); return null;
 }
 export const fauxFetch = async url => { const r = reponse(String(url)); return r === 503 ? new Response('', { status: 503 }) : r === null ? new Response(null, { status: 204 }) : r instanceof Uint8Array ? new Response(r) : typeof r === 'string' ? new Response(r) : Response.json(r); };
 

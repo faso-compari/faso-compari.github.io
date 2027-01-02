@@ -1,7 +1,7 @@
 // bilan.mjs : fige les propositions trois heures avant l'arrêt des jeux, puis note ce qu'elles ont rendu.
 import { lire, ecrire, ajouterLigne, iso, veille } from './outils.mjs';
 import { partants, programme } from './pmu.mjs';
-import { resultat } from './lonab.mjs';
+import { resultat, journal } from './lonab.mjs';
 import { calculer, encaisser, rapportsEstimes, REG } from '../site/moteur.js';
 
 const SUIVI = 'donnees/suivi.json', BILAN = 'site/data/bilan.json';
@@ -18,7 +18,11 @@ export async function relever(maintenant) {
   const s = lire(SUIVI, {}), B = lire(BILAN, []), notes = [], jour = iso(maintenant); let change = false;
   for (const [d, x] of Object.entries(s)) {
     if (new Date(x.course.depart).getTime() + 9e5 > maintenant) continue; const m = REG.type[x.course.type].m; let r = null, arrivee = null, source = null, erreur = '', feuille = null;
-    try { const l = await resultat(d); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; feuille = l; if (l.report) ecrire('donnees/reports.json', { ...lire('donnees/reports.json', {}), [l.report.date]: l.report.montant }); } } catch (e) { erreur = e.message; }
+    const i0 = B.findIndex(b => b.date === d); try { const l = await resultat(d, B[i0]?.arrivee); if (l) { r = gains(l); arrivee = l.arrivee; source = 'LONAB'; feuille = l; if (l.report) ecrire('donnees/reports.json', { ...lire('donnees/reports.json', {}), [l.report.date]: l.report.montant }); } } catch (e) { erreur = e.message; }
+    // Sans journal, la course et le pari étaient supposés : ils n'entrent dans le bilan que si la LONAB les confirme
+    if (!r && x.course.typeSur === false) { let j = null; try { j = await journal(d); } catch (e) { erreur = e.message; }
+      if (j && !j.relache && j.type === x.course.type && Math.abs(j.partants - x.course.chevaux.length) <= 2 && (!j.C || j.C === x.course.C)) { x.course.typeSur = true; change = true; }
+      else { if (i0 >= 0 && B[i0].source !== 'LONAB') { B.splice(i0, 1); change = true; } if (j || d < veille(jour, 10)) { delete s[d]; change = true; notes.push(`${d} : abandonné, ${j?.relache ? 'pas de course de la LONAB ce jour-là' : j ? 'la LONAB jouait une autre course' : 'aucune course confirmée'}`); } continue; } }
     if (!r && !B.some(b => b.date === d)) try { // pas encore de feuille : arrivée du PMU et gains estimés
       const c = (await programme(d)).find(c => c.R === x.course.R && c.C === x.course.C); if (c && c.finie) { const L = await partants(d, c.R, c.C); arrivee = c.arrivee || L.filter(p => p.place).sort((a, b) => a.place - b.place).map(p => p.num); const k = calculer(x.course, 'r'); // les cotes finales, gardées pour mesurer ce qui bouge après l'arrêt des jeux
       ajouterLigne('donnees/releves.ndjson', { date: d, finale: true, cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) }); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
