@@ -1,5 +1,5 @@
 {
- "passage": "2027-01-02T13:59:30.633Z",
+ "passage": "2027-01-02T14:30:07.301Z",
  "sources": [
   {
    "nom": "Journal LONAB",
@@ -12,14 +12,9 @@
    "detail": "R1C4, 52 courses au programme"
   },
   {
-   "nom": "Cotes PMU internet",
+   "nom": "Résultats",
    "ok": true,
-   "detail": "18 cotes"
-  },
-  {
-   "nom": "Cotes PMU",
-   "ok": true,
-   "detail": "18 cotes"
+   "detail": "2027-01-02 : estimation"
   }
  ]
 }

@@ -217,5 +217,52 @@
     "rendu": 0
    }
   ]
+ },
+ {
+  "date": "2027-01-02",
+  "nom": "Prix de Nozay",
+  "type": "Tiercé",
+  "arrivee": [
+   15,
+   12,
+   10
+  ],
+  "source": "estimation",
+  "releve": "2027-01-02T11:05:34.758Z",
+  "gains": {
+   "gagnant": 6000,
+   "a": 2000,
+   "b": 1500,
+   "c": 3000,
+   "bonus": 0,
+   "desordre": 1500,
+   "ordre": 7500
+  },
+  "plans": [
+   {
+    "but": "tickets",
+    "mise": 1400,
+    "pGain": 0.247,
+    "rendu": 1500
+   },
+   {
+    "but": "champ",
+    "mise": 1400,
+    "pGain": 0.191,
+    "rendu": 1500
+   },
+   {
+    "but": "combinaison",
+    "mise": 800,
+    "pGain": 0.168,
+    "rendu": 0
+   },
+   {
+    "but": "couples",
+    "mise": 1500,
+    "pGain": 0.376,
+    "rendu": 1500
+   }
+  ]
  }
 ]

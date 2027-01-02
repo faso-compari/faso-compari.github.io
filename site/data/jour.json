@@ -1,5 +1,5 @@
 {
- "genere": "2027-01-02T13:59:30.633Z",
+ "genere": "2027-01-02T14:30:07.301Z",
  "releve": "2027-01-02T13:59:30.633Z",
  "course": {
   "date": "2027-01-02",
@@ -254,5 +254,10 @@
     "fiche": "6 fois dans les 5 premiers sur ses 8 dernières courses. 2 fautes. 17 victoires en 58 courses. Entourage confiant."
    }
   ]
- }
+ },
+ "arrivee": [
+  15,
+  12,
+  10
+ ]
 }
