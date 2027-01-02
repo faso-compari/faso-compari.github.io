@@ -1,155 +1,172 @@
 {
- "date": "2026-12-31",
- "type": "Quarté",
- "partants": 15,
- "C": 6,
- "nom": "PRIX DE SALVANHAC",
- "entete": "\ncette representante de l'ecurie Munacone a fourni\nune belle fin de course, dans une epreuve remportee\n                                                            pour les premieres places.                                     PARIS-VINCENNES - PRIX DE SALVANHAC\npar JUST A LADY (9). Depuis le 24 decembre, elle\n                                                            11 - IENA D'ORGERES : Cette pensionnaire de\n                                                            Franck Terry a realise une rentree vraiment discrete            15 CONCURRENTS - 6eme COURSE - ATTELE\na joue de malchance et a ainsi termine avec\nd'evidentes ressources. Certainement sur la                 le 13 decembre a Cherbourg. Elle est certainement             68 000 EUROS ( ENV. 44 500 000 F CFA) - 2 700 METRES\nmontante, elle a un premier role a tenir.                   encore en cours de preparation. Elle semble\n4 - KASSYA : Troisieme du Quinte+ du 14 novembre            egalement plus performante sur les distances               Lors de sa rentree, JUST A LADY (9) a pris une bonne deuxieme place face aux males. Elle s'est\njuste derriere KEY LADY (5), cette representante            plus courtes a Vincennes e",
+ "date": "2027-01-02",
+ "type": "Tiercé",
+ "partants": 18,
+ "C": 4,
+ "nom": "PRIX DE NOZAY",
+ "entete": "\ndisparu sur faute avant de laisser des regrets. Elle\nn'est pas de tous les jours mais a le \" moteur \" pour\n                                                            Coup de Poker a fini a toute allure pour s'imposer\n                                                            tres facilement. Il reste meilleur sur les pistes plates             PARIS-VINCENNES - PRIX DE NOZAY\nrivaliser en pareille compagnie. Pour sa premiere\nassociation a Anthony Barrier, elle peut tenter les\n                                                            mais semble meilleur que jamais a l'age de 9 ans. S'il\n                                                            se fait ramener jusqu'a l'entree de la ligne droite,               18 CONCURRENTS - 4eme COURSE - ATTELE\namateurs de sensations fortes.\n4 - ZENATO : Recemment a Mons, il a eu sa chance\n                                                            il peut faire tres mal !\n                                                            13 - ADAMO DIPA : Ce male de 11 ans est absent\n                                                                                                                            59 000 EUROS ( ENV. 38 500 000 F CFA) - 2 ",
  "arret": "14:05",
  "journaux": [
   [
-   69,
+   87,
+   21,
+   25,
    57,
+   28,
+   26,
    18,
    17,
+   72,
+   12,
+   42,
    13,
-   20,
-   29,
-   22,
+   14,
+   31,
    5,
-   8,
-   62,
-   10,
-   33,
-   9,
-   28
+   22,
+   52,
+   8
   ],
   [
-   72,
+   90,
+   23,
+   27,
    60,
-   16,
+   30,
+   28,
+   20,
    15,
+   75,
+   9,
+   45,
    10,
-   19,
-   32,
-   24,
+   12,
+   33,
    3,
-   5,
-   65,
-   8,
-   35,
-   6,
-   30
+   21,
+   55,
+   6
   ]
  ],
  "classement": {
   "favoris": [
-   9,
    10,
+   15,
+   18,
    12,
-   14,
-   3,
-   5,
-   4
+   13,
+   16,
+   8
   ],
   "secondes": [
-   15,
-   8,
-   6
+   7,
+   3,
+   2
   ],
   "outsiders": [
-   13,
-   7
+   11,
+   14,
+   5,
+   6
   ],
   "gros": [
    1,
-   11,
-   2
+   4,
+   17
   ],
   "presse": [
    [
-    9,
-    5,
-    14,
-    6,
-    4,
-    10,
+    2,
     3,
+    4,
+    9,
+    11,
     12,
-    8
+    14
    ],
    [
-    14,
-    9,
     12,
+    15,
+    18,
     10,
-    4,
-    6,
+    8,
+    7,
     3,
+    13,
+    2
+   ],
+   [
+    15,
+    18,
+    10,
+    13,
+    16,
+    2,
+    12,
     8,
     11
    ],
    [
-    14,
-    9,
-    5,
+    18,
+    15,
     10,
-    12,
-    4,
     8,
-    6,
-    15
-   ],
-   [
-    9,
-    4,
-    6,
-    14,
-    5,
     13,
-    3,
-    10,
-    8
+    9,
+    12,
+    16,
+    2
    ],
    [
-    9,
-    14,
-    10,
-    4,
-    5,
-    6,
+    18,
     12,
-    8
+    15,
+    10,
+    8,
+    2,
+    16,
+    11,
+    7
+   ],
+   [
+    15,
+    18,
+    10,
+    12,
+    8,
+    2,
+    14,
+    1
    ]
   ],
   "aptitudes": {
    "forme": [
     10,
-    12,
-    14,
-    3,
-    4
-   ],
-   "classe": [
-    5,
-    9,
-    6,
     8,
+    15,
+    18,
     7
    ],
-   "progres": [
+   "classe": [
+    12,
+    7,
     3,
-    14,
     8,
-    4,
-    13
+    5
+   ],
+   "progres": [
+    13,
+    16,
+    2,
+    14,
+    11
    ],
    "regularite": [
-    4,
+    15,
     10,
-    5,
-    12,
-    14
+    18,
+    7,
+    8
    ]
   }
  }

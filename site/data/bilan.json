@@ -170,55 +170,6 @@
   ]
  },
  {
-  "date": "2027-01-01",
-  "nom": "Prix Dominik Cordeau",
-  "type": "4+1",
-  "arrivee": [
-   14,
-   16,
-   11,
-   12,
-   10
-  ],
-  "source": "estimation",
-  "releve": "2027-01-01T11:05:42.520Z",
-  "gains": {
-   "gagnant": 46000,
-   "a": 9500,
-   "b": 17000,
-   "c": 16000,
-   "bonus": 19000,
-   "ordre": 62466000,
-   "desordre": 384000
-  },
-  "plans": [
-   {
-    "but": "tickets",
-    "mise": 1500,
-    "pGain": 0.182,
-    "rendu": 0
-   },
-   {
-    "but": "champ",
-    "mise": 1500,
-    "pGain": 0.189,
-    "rendu": 0
-   },
-   {
-    "but": "combinaison",
-    "mise": 1800,
-    "pGain": 0.122,
-    "rendu": 0
-   },
-   {
-    "but": "couples",
-    "mise": 1500,
-    "pGain": 0.165,
-    "rendu": 0
-   }
-  ]
- },
- {
   "date": "2027-01-02",
   "nom": "Prix de Nozay",
   "type": "Tiercé",

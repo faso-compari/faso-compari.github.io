@@ -1,10 +1,10 @@
 {
- "passage": "2027-01-02T14:30:07.301Z",
+ "passage": "2027-01-02T15:01:41.665Z",
  "sources": [
   {
    "nom": "Journal LONAB",
-   "ok": false,
-   "detail": "pas encore publié ou illisible"
+   "ok": true,
+   "detail": "Tiercé, 18 partants"
   },
   {
    "nom": "Programme PMU",
@@ -14,7 +14,7 @@
   {
    "nom": "Résultats",
    "ok": true,
-   "detail": "2027-01-02 : estimation"
+   "detail": "2027-01-01 : abandonné, pas de course de la LONAB ce jour-là"
   }
  ]
 }
