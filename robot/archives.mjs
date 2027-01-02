@@ -8,6 +8,14 @@ import { programme, partants } from './pmu.mjs';
 import { texteDuPdf, lireJournal, lireClassement } from './lonab.mjs';
 
 const annee = process.argv[2] || '2026', quoi = process.argv[3] || 'resultats';
+if (quoi === 'sonde') { // regarde ce que le flux du PMU donne en plus des cotes, sur quelques courses passées et sur celle du jour
+  const B = ['https://offline.turfinfo.api.pmu.fr/rest/client/7', 'https://online.turfinfo.api.pmu.fr/rest/client/61'];
+  const J = [iso(Date.now()), '2026-12-29', '2026-03-10'];
+  for (const d of J) { const c = (await programme(d)).filter(c => c.quinte)[0]; if (!c) { console.log('pas de quinté', d); continue; } console.log(`=== ${d} R${c.R}C${c.C} ${c.discipline} ${c.partants} arrivée ${c.arrivee}`);
+    for (const [k, caisse] of [[0, 'OFFLINE'], [1, 'INTERNET']]) { const e = k ? 'E_' : ''; for (const r of ['combinaisons', 'citations', 'masse-enjeu-v2', ...['SIMPLE_GAGNANT', 'SIMPLE_PLACE', 'COUPLE_GAGNANT', 'COUPLE_PLACE', 'DEUX_SUR_QUATRE', 'TRIO', 'TIERCE', 'QUARTE_PLUS', 'QUINTE_PLUS'].map(x => 'rapports/' + e + x)]) { if (d === J[2] && /rapports/.test(r) && !/PLACE|QUINTE/.test(r)) continue;
+      try { const [a, m, j] = d.split('-'), x = await telecharger(`${B[k]}/programme/${j}${m}${a}/R${c.R}/C${c.C}/${r}?specialisation=${caisse}`, 'json', 2), t = JSON.stringify(x); console.log(`@@ ${caisse} ${r} ${t.length} : ${t.slice(0, 2600)}`); } catch (e) { console.log(`   ${caisse} ${r} : ${e.message}`); } } } }
+  process.exit(0);
+}
 if (quoi === 'cotes') {
   const fin = iso(Date.now()), net = L => Object.fromEntries(L.filter(p => !p.np && (p.ref || p.cote)).map(p => [p.num, [p.ref, p.cote]])); let n = 0;
   for (let d = `${annee}-01-01`; d < fin && d.startsWith(annee); d = veille(d, -1)) try {
