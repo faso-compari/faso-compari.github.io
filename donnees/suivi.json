@@ -424,7 +424,7 @@
   ]
  },
  "2027-01-02": {
-  "releve": "2027-01-02T09:05:34.040Z",
+  "releve": "2027-01-02T09:36:17.177Z",
   "course": {
    "date": "2027-01-02",
    "type": "Tiercé",
@@ -447,8 +447,8 @@
      "num": 1,
      "nom": "Hokitolove",
      "pmu": 34,
-     "journal": 23,
-     "web": 86,
+     "journal": 22.8,
+     "web": 76,
      "niveau": 1.12,
      "driver": 0.016,
      "faute": 0.035,
@@ -458,9 +458,9 @@
     {
      "num": 2,
      "nom": "Orlando Young",
-     "pmu": 49,
-     "journal": 30.1,
-     "web": 47,
+     "pmu": 43,
+     "journal": 27.1,
+     "web": 42,
      "niveau": 0.63,
      "driver": 0,
      "faute": 0.112,
@@ -470,9 +470,9 @@
     {
      "num": 3,
      "nom": "Isea du Quenne",
-     "pmu": 28,
-     "journal": 20,
-     "web": 37,
+     "pmu": 30,
+     "journal": 20.9,
+     "web": 44,
      "niveau": 0.43,
      "driver": 0.032,
      "faute": 0.204,
@@ -482,9 +482,9 @@
     {
      "num": 4,
      "nom": "Zenato",
-     "pmu": 94,
-     "journal": 48.4,
-     "web": 67,
+     "pmu": 99,
+     "journal": 49.8,
+     "web": 81,
      "niveau": -0.06,
      "driver": -0.014,
      "faute": 0.05,
@@ -494,9 +494,9 @@
     {
      "num": 5,
      "nom": "Issi Top",
-     "pmu": 43,
-     "journal": 27.4,
-     "web": 53,
+     "pmu": 41,
+     "journal": 26.2,
+     "web": 63,
      "niveau": 1.26,
      "driver": -0.001,
      "faute": 0.112,
@@ -506,9 +506,9 @@
     {
      "num": 6,
      "nom": "Ideal Mossa",
-     "pmu": 88,
-     "journal": 46.1,
-     "web": 97,
+     "pmu": 98,
+     "journal": 49.5,
+     "web": 116,
      "niveau": 0.5,
      "driver": 0.046,
      "faute": 0.112,
@@ -518,9 +518,9 @@
     {
      "num": 7,
      "nom": "Hope You Can",
-     "pmu": 19,
-     "journal": 15.1,
-     "web": 43,
+     "pmu": 20,
+     "journal": 15.5,
+     "web": 44,
      "niveau": 1.15,
      "driver": -0.068,
      "faute": 0.035,
@@ -531,8 +531,8 @@
      "num": 8,
      "nom": "Italica",
      "pmu": 12,
-     "journal": 10.8,
-     "web": 16,
+     "journal": 10.7,
+     "web": 15,
      "niveau": 1.65,
      "driver": 0.04,
      "faute": 0.035,
@@ -542,9 +542,9 @@
     {
      "num": 9,
      "nom": "Horseris",
-     "pmu": 68,
-     "journal": 38.2,
-     "web": 88,
+     "pmu": 70,
+     "journal": 38.7,
+     "web": 110,
      "niveau": 0.93,
      "driver": -0.022,
      "faute": 0.035,
@@ -554,9 +554,9 @@
     {
      "num": 10,
      "nom": "Indy de Mai",
-     "pmu": 5.9,
-     "journal": 6.4,
-     "web": 5.7,
+     "pmu": 6.2,
+     "journal": 6.6,
+     "web": 5.5,
      "niveau": 1.89,
      "driver": 0.026,
      "faute": 0.035,
@@ -566,9 +566,9 @@
     {
      "num": 11,
      "nom": "Rossi Garline",
-     "pmu": 41,
-     "journal": 26.4,
-     "web": 70,
+     "pmu": 42,
+     "journal": 26.7,
+     "web": 66,
      "niveau": 0.84,
      "driver": 0.018,
      "faute": 0.188,
@@ -580,7 +580,7 @@
      "nom": "Idefix Dhelpa",
      "pmu": 10,
      "journal": 9.4,
-     "web": 11,
+     "web": 12,
      "niveau": 0.51,
      "driver": 0.009,
      "faute": 0.112,
@@ -590,9 +590,9 @@
     {
      "num": 13,
      "nom": "Adamo Dipa",
-     "pmu": 15,
-     "journal": 12.7,
-     "web": 54,
+     "pmu": 16,
+     "journal": 13.2,
+     "web": 40,
      "niveau": 0.94,
      "driver": -0.001,
      "faute": 0.038,
@@ -602,9 +602,9 @@
     {
      "num": 14,
      "nom": "Helali de Montceau",
-     "pmu": 43,
-     "journal": 27.4,
-     "web": 100,
+     "pmu": 44,
+     "journal": 27.6,
+     "web": 92,
      "niveau": 0.22,
      "driver": 0.006,
      "faute": 0.112,
@@ -614,9 +614,9 @@
     {
      "num": 15,
      "nom": "Imperatur Am",
-     "pmu": 4,
-     "journal": 4.8,
-     "web": 3.4,
+     "pmu": 3.6,
+     "journal": 4.4,
+     "web": 3.3,
      "niveau": 2.54,
      "driver": -0.031,
      "faute": 0.05,
@@ -627,8 +627,8 @@
      "num": 16,
      "nom": "Instinctif",
      "pmu": 20,
-     "journal": 15.6,
-     "web": 25,
+     "journal": 15.5,
+     "web": 30,
      "niveau": 0.51,
      "driver": 0.029,
      "faute": 0.038,
@@ -638,9 +638,9 @@
     {
      "num": 17,
      "nom": "Isolee du Bouillon",
-     "pmu": 70,
-     "journal": 39,
-     "web": 88,
+     "pmu": 65,
+     "journal": 36.7,
+     "web": 90,
      "niveau": 0.77,
      "driver": 0.039,
      "faute": 0.112,
@@ -650,8 +650,8 @@
     {
      "num": 18,
      "nom": "In Love d'Ecajeul",
-     "pmu": 4.7,
-     "journal": 5.4,
+     "pmu": 5.2,
+     "journal": 5.8,
      "web": 4.1,
      "niveau": 1.36,
      "driver": -0.01,
@@ -665,9 +665,9 @@
    {
     "but": "tickets",
     "mise": 1400,
-    "pGain": 0.236,
-    "pMise": 0.176,
-    "retour": 413,
+    "pGain": 0.233,
+    "pMise": 0.171,
+    "retour": 426,
     "jeux": [
      {
       "jeu": "principal",
@@ -679,12 +679,12 @@
         15
        ],
        [
-        18,
+        10,
         8,
         15
        ],
        [
-        10,
+        18,
         8,
         15
        ],
@@ -715,46 +715,46 @@
    {
     "but": "champ",
     "mise": 1400,
-    "pGain": 0.18,
-    "pMise": 0.13,
-    "retour": 389,
+    "pGain": 0.187,
+    "pMise": 0.137,
+    "retour": 427,
     "jeux": [
      {
       "jeu": "principal",
       "genre": "champ",
       "combinaisons": [
        [
-        18,
         10,
+        18,
         15
        ],
        [
-        18,
+        10,
         8,
         15
        ],
        [
-        18,
+        10,
         12,
         15
        ],
        [
-        18,
+        10,
         13,
         15
        ],
        [
-        18,
+        10,
         16,
         15
        ],
        [
-        18,
+        10,
         7,
         15
        ],
        [
-        18,
+        10,
         3,
         15
        ]
@@ -765,9 +765,9 @@
    {
     "but": "combinaison",
     "mise": 800,
-    "pGain": 0.157,
+    "pGain": 0.156,
     "pMise": 0.129,
-    "retour": 252,
+    "retour": 266,
     "jeux": [
      {
       "jeu": "principal",
@@ -780,12 +780,12 @@
        ],
        [
         15,
-        18,
+        10,
         8
        ],
        [
         15,
-        10,
+        18,
         8
        ],
        [
@@ -800,14 +800,18 @@
    {
     "but": "couples",
     "mise": 1500,
-    "pGain": 0.338,
-    "pMise": 0.313,
-    "retour": 1244,
+    "pGain": 0.298,
+    "pMise": 0.203,
+    "retour": 1371,
     "jeux": [
      {
       "jeu": "gagnant",
       "genre": "gagnant",
       "combinaisons": [
+       [
+        18,
+        8
+       ],
        [
         10,
         8
@@ -819,12 +823,8 @@
       "genre": "place",
       "combinaisons": [
        [
-        18,
-        10
-       ],
-       [
         15,
-        8
+        10
        ]
       ]
      }
