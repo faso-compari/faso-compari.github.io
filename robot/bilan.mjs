@@ -2,6 +2,7 @@
 import { lire, ecrire, ajouterLigne, iso, veille } from './outils.mjs';
 import { partants, programme } from './pmu.mjs';
 import { resultat, journal } from './lonab.mjs';
+import { mises, familles, resume } from './caisses.mjs';
 import { calculer, encaisser, rapportsEstimes, REG } from '../site/moteur.js';
 
 const SUIVI = 'donnees/suivi.json', BILAN = 'site/data/bilan.json';
@@ -25,7 +26,8 @@ export async function relever(maintenant) {
       else { if (i0 >= 0 && B[i0].source !== 'LONAB') { B.splice(i0, 1); change = true; } if (j || d < veille(jour, 10)) { delete s[d]; change = true; notes.push(`${d} : abandonné, ${j?.relache ? 'pas de course de la LONAB ce jour-là' : j ? 'la LONAB jouait une autre course' : 'aucune course confirmée'}`); } continue; } }
     if (!r && !B.some(b => b.date === d)) try { // pas encore de feuille : arrivée du PMU et gains estimés
       const c = (await programme(d)).find(c => c.R === x.course.R && c.C === x.course.C); if (c && c.finie) { const L = await partants(d, c.R, c.C); arrivee = c.arrivee || L.filter(p => p.place).sort((a, b) => a.place - b.place).map(p => p.num); const k = calculer(x.course, 'r'); // les cotes finales, gardées pour mesurer ce qui bouge après l'arrêt des jeux
-      ajouterLigne('donnees/releves.ndjson', { date: d, finale: true, cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) }); r = k && rapportsEstimes(k, arrivee); source = 'estimation'; }
+      ajouterLigne('donnees/releves.ndjson', { date: d, finale: true, cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) }); r = k && rapportsEstimes(k, arrivee); source = 'estimation';
+      try { const F = familles(await mises(d, c.R, c.C), L.filter(p => !p.np).map(p => p.num)); if (Object.keys(F).length) ajouterLigne('donnees/mises.ndjson', { date: d, finale: true, arrivee: arrivee.slice(0, 7), ...resume(F, L) }); } catch {} }
     } catch (e) { erreur = e.message; }
     if (r && arrivee && arrivee.length >= m) {
       const e = { date: d, nom: x.course.nom, type: x.course.type, arrivee: arrivee.slice(0, m), source, releve: x.pris || x.releve, gains: r, plans: x.plans.map(p => ({ but: p.but, mise: p.mise, pGain: p.pGain, rendu: encaisser(p.jeux, arrivee, m, r) })) }, i = B.findIndex(b => b.date === d);

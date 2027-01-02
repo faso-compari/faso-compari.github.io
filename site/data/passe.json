@@ -9,14 +9,14 @@
     {
      "nom": "Perdre le moins",
      "courses": 346,
-     "mise": 500400,
-     "rendu": 272300,
-     "marge": 20,
+     "mise": 500500,
+     "rendu": 192800,
+     "marge": 13,
      "ordres": [
       {
-       "date": "2026-07-25",
-       "type": "Tiercé",
-       "gain": 8000
+       "date": "2026-05-28",
+       "type": "Quarté",
+       "gain": 405500
       },
       {
        "date": "2026-12-12",
@@ -30,34 +30,9 @@
      "nom": "Toucher souvent",
      "courses": 346,
      "mise": 500500,
-     "rendu": 239800,
-     "marge": 18,
+     "rendu": 221500,
+     "marge": 17,
      "ordres": [
-      {
-       "date": "2026-07-25",
-       "type": "Tiercé",
-       "gain": 8000
-      },
-      {
-       "date": "2026-12-12",
-       "type": "Tiercé",
-       "gain": 12000
-      }
-     ],
-     "touche": 16
-    },
-    {
-     "nom": "Trouver le désordre",
-     "courses": 346,
-     "mise": 500500,
-     "rendu": 224300,
-     "marge": 16,
-     "ordres": [
-      {
-       "date": "2026-07-25",
-       "type": "Tiercé",
-       "gain": 8000
-      },
       {
        "date": "2026-12-12",
        "type": "Tiercé",
@@ -67,17 +42,42 @@
      "touche": 15
     },
     {
-     "nom": "Récupérer ma mise",
+     "nom": "Trouver le désordre ou l'ordre",
      "courses": 346,
-     "mise": 473100,
-     "rendu": 226800,
-     "marge": 19,
+     "mise": 500200,
+     "rendu": 267300,
+     "marge": 17,
      "ordres": [
       {
-       "date": "2026-07-25",
+       "date": "2026-02-21",
        "type": "Tiercé",
-       "gain": 8000
+       "gain": 27500
       },
+      {
+       "date": "2026-04-04",
+       "type": "Tiercé",
+       "gain": 5000
+      },
+      {
+       "date": "2026-06-06",
+       "type": "Tiercé",
+       "gain": 5000
+      },
+      {
+       "date": "2026-07-18",
+       "type": "Tiercé",
+       "gain": 12500
+      }
+     ],
+     "touche": 17
+    },
+    {
+     "nom": "Récupérer ma mise",
+     "courses": 346,
+     "mise": 469400,
+     "rendu": 219800,
+     "marge": 18,
+     "ordres": [
       {
        "date": "2026-12-12",
        "type": "Tiercé",
@@ -89,14 +89,14 @@
     {
      "nom": "Viser gros",
      "courses": 346,
-     "mise": 497800,
-     "rendu": 151500,
-     "marge": 9,
+     "mise": 497200,
+     "rendu": 178300,
+     "marge": 11,
      "ordres": [
       {
-       "date": "2026-03-18",
-       "type": "4+1",
-       "gain": 1705500
+       "date": "2026-03-02",
+       "type": "Quarté",
+       "gain": 23500
       },
       {
        "date": "2026-03-21",
@@ -114,7 +114,7 @@
        "gain": 355500
       }
      ],
-     "touche": 8
+     "touche": 9
     }
    ]
   },
@@ -124,14 +124,14 @@
     {
      "nom": "Tickets simples",
      "courses": 346,
-     "mise": 499000,
-     "rendu": 177000,
-     "marge": 12,
+     "mise": 498600,
+     "rendu": 156800,
+     "marge": 9,
      "ordres": [
       {
-       "date": "2026-07-25",
-       "type": "Tiercé",
-       "gain": 8000
+       "date": "2026-05-28",
+       "type": "Quarté",
+       "gain": 405500
       },
       {
        "date": "2026-12-12",
@@ -139,14 +139,14 @@
        "gain": 12000
       }
      ],
-     "touche": 12
+     "touche": 13
     },
     {
      "nom": "Champ réduit",
      "courses": 346,
      "mise": 500500,
-     "rendu": 214800,
-     "marge": 16,
+     "rendu": 263300,
+     "marge": 18,
      "ordres": [
       {
        "date": "2026-03-02",
@@ -169,16 +169,16 @@
        "gain": 318500
       }
      ],
-     "touche": 15
+     "touche": 16
     },
     {
      "nom": "Combinaison",
      "courses": 346,
      "mise": 465000,
-     "rendu": 162300,
+     "rendu": 147800,
      "marge": 8,
      "ordres": [],
-     "touche": 10
+     "touche": 9
     }
    ]
   },
@@ -189,16 +189,16 @@
      "nom": "Perdre le moins",
      "courses": 346,
      "mise": 519000,
-     "rendu": 343800,
-     "marge": 13,
+     "rendu": 288300,
+     "marge": 9,
      "ordres": [],
-     "touche": 26
+     "touche": 25
     },
     {
      "nom": "Toucher souvent",
      "courses": 346,
      "mise": 519000,
-     "rendu": 247500,
+     "rendu": 247300,
      "marge": 4,
      "ordres": [],
      "touche": 38
@@ -206,8 +206,8 @@
     {
      "nom": "Récupérer ma mise",
      "courses": 346,
-     "mise": 469500,
-     "rendu": 240800,
+     "mise": 470000,
+     "rendu": 237800,
      "marge": 5,
      "ordres": [],
      "touche": 33
@@ -215,11 +215,11 @@
     {
      "nom": "Viser gros",
      "courses": 346,
-     "mise": 504500,
-     "rendu": 450000,
-     "marge": 19,
+     "mise": 501300,
+     "rendu": 383800,
+     "marge": 16,
      "ordres": [],
-     "touche": 10
+     "touche": 11
     }
    ]
   }

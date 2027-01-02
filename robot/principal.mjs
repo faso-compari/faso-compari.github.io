@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { lire, ecrire, ajouterLigne, iso, veille, jma } from './outils.mjs';
 import { programme, partants } from './pmu.mjs';
 import { journal } from './lonab.mjs';
+import { mises, familles, resume } from './caisses.mjs';
 import { lireForces, rattraper } from './forces.mjs';
 import { trouverCourse, construireCourse, plansReference } from './analyse.mjs';
 import { figer, relever } from './bilan.mjs';
@@ -36,7 +37,10 @@ export async function passage(maintenant = Date.now()) {
     let L = [], W = [], refus = null, nw = 0; try { L = await partants(jour, c.R, c.C); } catch (e) { refus = e; } try { W = await partants(jour, c.R, c.C, 'INTERNET'); } catch (e) { noter('Cotes PMU internet', false, e.message); W = null; }
     if (!L.length && W?.length) L = W.map(p => ({ ...p, cote: null, ref: null })); if (!L.length) throw refus || new Error('aucun partant reçu');
     if (W) { for (const p of L) { const w = W.find(x => x.num === p.num); if (w && !w.np && !p.np && w.cote) { p.web = w.cote; p.webRef = w.ref; nw++; } } noter('Cotes PMU internet', nw > 0, nw ? `${nw} cotes` : 'pas encore ouvertes'); }
-    course = construireCourse(jour, c, L, J, forces, maintenant); const releve = new Date(maintenant).toISOString(), nc = L.filter(p => p.cote && !p.np).length;
+    // L'argent des autres paris du PMU. Si ces caisses ne répondent pas, le calcul se contente des cotes.
+    let F = null; if (nw || L.some(p => p.cote)) try { F = familles(await mises(jour, c.R, c.C), L.filter(p => !p.np).map(p => p.num)); const t = Object.entries(F).reduce((a, [k, f]) => a + (/^(tete|mu|cp)/.test(k) ? 0 : f.total), 0); noter('Autres paris du PMU', Object.keys(F).length > 0, Object.keys(F).length ? `${Object.keys(F).length} caisses, ${Math.round(t / 1e3)} 000 €` : 'pas encore ouverts'); } catch (e) { noter('Autres paris du PMU', false, e.message); }
+    course = construireCourse(jour, c, L, J, forces, maintenant, F); const releve = new Date(maintenant).toISOString(), nc = L.filter(p => p.cote && !p.np).length;
+    if (F && Object.keys(F).length && (minutes <= 90 || minutes <= 720 && new Date(maintenant).getUTCMinutes() < 30)) ajouterLigne('donnees/mises.ndjson', { date: jour, releve, minutes: Math.round((c.depart - maintenant) / 6e4), ...resume(F, L) }); // une fois par heure, puis à chaque passage à la fin
     const plans = plansReference(course, releve); if (!plans) throw new Error('pas assez de cotes'); if (course.origine === 'pmu' || JSON.stringify(course) !== JSON.stringify(ancien?.course)) { ecrire('site/data/jour.json', { genere: releve, releve, ...(relache ? { relache } : {}), course }); figer(course, releve, plans, minutes); } // rien de neuf la nuit : rien à enregistrer
     if (nc || nw) ajouterLigne('donnees/releves.ndjson', { date: jour, releve, minutes: Math.round((c.depart - maintenant) / 6e4), cotes: Object.fromEntries(L.filter(p => !p.np && p.cote).map(p => [p.num, p.cote])), ...(L.some(p => p.ref) ? { ref: Object.fromEntries(L.filter(p => !p.np && p.ref).map(p => [p.num, p.ref])) } : {}), ...(nw ? { web: Object.fromEntries(L.filter(p => p.web).map(p => [p.num, p.web])) } : {}), ...(L.some(p => p.webRef) ? { webRef: Object.fromEntries(L.filter(p => p.webRef).map(p => [p.num, p.webRef])) } : {}) }); noter('Cotes PMU', course.origine === 'pmu', course.origine === 'pmu' ? `${nc} cotes` : 'pas encore ouvertes, cotes prévues avec le journal');
   } catch (e) { noter('Cotes PMU', false, e.message); }
