@@ -178,16 +178,16 @@
    12,
    10
   ],
-  "source": "estimation",
+  "source": "LONAB",
   "releve": "2027-01-02T11:05:34.758Z",
   "gains": {
-   "gagnant": 6000,
-   "a": 2000,
-   "b": 1500,
-   "c": 3000,
-   "bonus": 0,
+   "ordre": 9500,
    "desordre": 1500,
-   "ordre": 7500
+   "bonus": 0,
+   "gagnant": 5500,
+   "a": 1500,
+   "b": 1000,
+   "c": 3000
   },
   "plans": [
    {
@@ -212,7 +212,7 @@
     "but": "couples",
     "mise": 1500,
     "pGain": 0.376,
-    "rendu": 1500
+    "rendu": 1000
    }
   ]
  }
