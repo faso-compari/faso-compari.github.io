@@ -9,7 +9,7 @@ on:
       quoi:
         description: Documents à lire
         type: choice
-        options: [resultats, journaux, cotes, sonde]
+        options: [resultats, journaux, cotes, sonde, mises]
         default: resultats
 permissions:
   contents: read

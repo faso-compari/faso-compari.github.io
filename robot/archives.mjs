@@ -8,6 +8,16 @@ import { programme, partants } from './pmu.mjs';
 import { texteDuPdf, lireJournal, lireClassement } from './lonab.mjs';
 
 const annee = process.argv[2] || '2026', quoi = process.argv[3] || 'resultats';
+if (quoi === 'mises') { // où va l'argent des parieurs du PMU : par cheval et par place pour chaque pari (citations), et les groupes les plus joués (combinaisons), dans les deux caisses
+  const B = { g: ['https://offline.turfinfo.api.pmu.fr/rest/client/7', 'OFFLINE'], w: ['https://online.turfinfo.api.pmu.fr/rest/client/61', 'INTERNET'] }, fin = iso(Date.now()), court = x => String(x).replace(/^E_/, ''); let n = 0;
+  for (let d = `${annee}-01-01`; d < fin && d.startsWith(annee); d = veille(d, -1)) try {
+    for (const c of (await programme(d)).filter(c => c.quinte && !c.annulee)) { const [a, m, j] = d.split('-'), x = { d, R: c.R, C: c.C, disc: c.discipline, auto: c.auto, arr: c.arrivee };
+      for (const [k, [base, caisse]] of Object.entries(B)) { const lireR = async r => { try { return await telecharger(`${base}/programme/${j}${m}${a}/R${c.R}/C${c.C}/${r}?specialisation=${caisse}`, 'json', 2); } catch (e) { return null; } }, cit = await lireR('citations'), com = await lireR('combinaisons');
+        x[k] = { cit: Object.fromEntries((cit?.listeCitations || []).map(l => [court(l.typePari), { maj: l.updatetime, p: Object.fromEntries((l.participants || []).filter(p => p.statut === 'PARTANT').map(p => [p.numPmu, (p.citations || []).map(q => q.enjeu)])) }])), com: Object.fromEntries((com?.combinaisons || []).map(l => [court(l.pariType), { t: l.totalEnjeu, l: (l.listeCombinaisons || []).map(q => [q.combinaison.join('-'), q.totalEnjeu]) }])) }; }
+      console.log('@@' + JSON.stringify(x)); n++; }
+  } catch (e) { console.log(`échec ${d} : ${String(e.message).split('\n')[0].slice(0, 100)}`); }
+  console.log(`${n} courses lues`); process.exit(0);
+}
 if (quoi === 'sonde') { // regarde ce que le flux du PMU donne en plus des cotes, sur quelques courses passées et sur celle du jour
   const B = ['https://offline.turfinfo.api.pmu.fr/rest/client/7', 'https://online.turfinfo.api.pmu.fr/rest/client/61'];
   const J = [iso(Date.now()), '2026-12-29', '2026-03-10'];
